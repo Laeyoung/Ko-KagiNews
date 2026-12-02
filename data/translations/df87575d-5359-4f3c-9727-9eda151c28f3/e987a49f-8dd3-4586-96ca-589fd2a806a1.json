@@ -4,7 +4,7 @@
   "categoryUuid": "e987a49f-8dd3-4586-96ca-589fd2a806a1",
   "categorySlug": "usa",
   "model": "gemini-3.1-flash-lite",
-  "createdAt": "2026-12-02T12:18:28.366Z",
+  "createdAt": "2026-12-02T13:23:49.710Z",
   "stories": {
     "44b3d478-9389-467d-bef1-292a7bc31ecc": {
       "title": "슈머, 민주당 상원 원내대표 경선 승리… 56석 다수당 이끈다",
@@ -239,24 +239,57 @@
       "suggested_qna[0].question": "이번 폭풍은 얼마나 이례적인 것인가?",
       "suggested_qna[0].answer": "앨리슨 산토렐리(Allison Santorelli) 국립기상청 예보관은 이 정도 규모의 기상 현상은 평균적으로 10년에서 25년마다 발생한다고 밝혔다 [lemonde.fr#1].",
       "secondary_image.caption": "2026년 12월 1일, 캘리포니아주 사우전드 오크스에서 침수된 거리에 사람들이 보트에 앉아 있다."
+    },
+    "cf2ba19a-82fc-4f2d-afa4-4cf006bc4592": {
+      "title": "FAA 네트워크 장애로 150만 명 이상 승객 피해, 1만 8천 편 이상 항공편 결항",
+      "short_summary": "브라이언 베드퍼드(Bryan Bedford) 미 연방항공청(FAA) 청장은 화요일 하원 위원회에서 아칸소주 엘도라도의 라우터 설치 실패가 11월 13일 전국적인 항공 운항 중단 사태를 일으켰다고 밝혔다. 이 사태로 150만 명 이상의 승객이 영향을 받았으며 3일간 1만 8천 편 이상의 항공편이 결항했다[cybersecuritynews.com#1][finchannel.com#1]. FAA가 이륙 금지 조치를 해제한 후에도 항공사들은 결항 사태를 수습하기 위해 계속 노력했다[france24.com#1][cybersecuritynews.com#1]. 베드퍼드는 10월의 설치 시도가 실패한 후 기술자가 현장에 복귀해 구성 문제에도 불구하고 작업을 강행했다고 말했다. 광섬유 회선의 감지되지 않은 결함과 라우터 유형 간의 비호환성이 백업 구리 회선으로 메시지 폭주를 유발했다. 그 결과 발생한 불안정성으로 22개 지역 항공교통관제센터 중 17곳의 통신 및 레이더 시스템이 영향을 받았다[pbs.org#1][khou.com#1][theguardian.com#1]. 베드퍼드는 청문회에서 확인된 것과 유사한 네트워크 설계 취약점이 있는지 점검하고 있다고 밝혔다[pbs.org#1]. 계약업체인 L3해리스 테크놀로지스(L3Harris Technologies)는 재발 방지를 위한 임시 조치를 취했으며 라우터 제조사에 소프트웨어 수정을 요청했다고 전했다[abcnews.com#1][france24.com#1].",
+      "quote": "이제 비난 게임은 그만두고 문제 해결에 집중하는 게 어떻겠습니까?",
+      "quote_attribution": "PBS 뉴스아워(PBS NewsHour)",
+      "location": "미국 아칸소주 엘도라도",
+      "historical_background": "FAA는 통신 사업자들이 구형 기술에 대한 지원을 중단함에 따라 기존의 시분할 다중화(TDM) 링크를 광섬유 및 인터넷 프로토콜 시스템으로 교체하고 있다[finchannel.com#1]. 기관의 광범위한 현대화 계획에는 서버와 연결 장치 교체가 포함되어 있으며, 궁극적으로 FAA 엔터프라이즈 네트워크 서비스를 통해 네트워크를 교체할 계획이다[finchannel.com#1]. 베드퍼드는 2009년 유사한 라우터 사고 이후 도입된 안전장치들을 재검토할 필요가 있다고 말했다[finchannel.com#1].",
+      "talking_points[0]": "운항 중인 항공기: FAA가 이륙 금지 조치를 내렸을 당시 이미 비행 중이던 약 3,500대의 항공기는 안전하게 착륙했으며, 인명 구조, 법 집행 및 군용 항공편은 계속 운항했다[finchannel.com#1][cybersecuritynews.com#1].",
+      "talking_points[1]": "네트워크 안전장치: FAA는 문제를 일으킨 라우터와 다른 60개 이상의 주니퍼(Juniper) 장치에서 해당 기능을 비활성화하고 추가 설치를 중단했다[cybersecuritynews.com#1][finchannel.com#1].",
+      "talking_points[2]": "이전 설치 사례: 동일한 주니퍼 장치가 FAA 네트워크 내 다른 곳에 최소 68회 설치되었으나 보고된 문제는 없었다[pbs.org#1][abcnews.com#1].",
+      "talking_points[3]": "사이버 공격 징후 없음: FAA는 사건 이후 확보된 증거상 사이버 공격이나 외부 악의적 행위의 징후는 없다고 밝혔다[finchannel.com#1][cybersecuritynews.com#1].",
+      "talking_points[4]": "기술자 접근: 베드퍼드는 기자들에게 FAA가 해당 설치를 수행한 기술자를 인터뷰하지 못했다고 전했다[finchannel.com#1].",
+      "perspectives[0].text": "연방항공청(FAA): 베드퍼드는 FAA의 통신 시스템이 전국 어딘가에서 '매일 고장'나고 있다며, 이번 이륙 금지 조치와 9월 북동부 지역의 통신 장애를 네트워크 실패의 사례로 언급했다[pbs.org#1].",
+      "perspectives[1].text": "L3해리스 테크놀로지스: 해당 계약업체는 네트워크 복원력을 강화하기 위해 기술적 문제를 모니터링하고 감지하며 해결하는 데 투자할 것이라고 밝혔다[pbs.org#1].",
+      "perspectives[2].text": "셸던 제이콥슨(Sheldon Jacobson) 컴퓨터 과학 교수: 제이콥슨은 FAA와 L3해리스의 서로 다른 설명이 책임을 회피하려는 노력일 수 있으며, 이번 설치에서 무엇이 달랐는지에 대한 중요한 질문들은 여전히 답을 얻지 못했다고 지적했다[khou.com#1].",
+      "perspectives[3].text": "벤 수하지(Ben Szuhaj) KUNGFU.AI 수석 AI 전략가: 수하지는 여러 취약한 연결 고리가 동시에 실패할 때 연쇄적인 장애가 발생할 수 있으므로 기관과 계약업체의 설명이 모두 타당할 수 있다고 말했다[khou.com#1].",
+      "timeline[0].content": "FAA 마이그레이션 전략, 구형 통신 기술을 단계적으로 폐지하는 사업자들에 대응[finchannel.com#1]",
+      "timeline[1].content": "항공교통 현대화 이니셔티브, 통신 업그레이드를 우선순위로 지정[finchannel.com#1]",
+      "timeline[2].content": "아칸소주 라우터 설치를 위한 기술자의 첫 번째 시도 실패[pbs.org#1][finchannel.com#1]",
+      "timeline[3].content": "라우터 설치가 전국적인 운항 중단과 관제센터 전반의 불안정성을 유발[pbs.org#1][cybersecuritynews.com#1]",
+      "timeline[4].content": "베드퍼드, 하원 위원회에서 장애 원인에 대해 증언[pbs.org#1][khou.com#1]",
+      "secondary_image.caption": "11월 13일 FAA 이륙 금지 조치 당시 샌프란시스코 국제공항의 여행객들."
+    },
+    "0374d4f3-f799-4766-9042-34b23a9c8e74": {
+      "title": "오렌지카운티, 인종차별 발언 논란 존 웨인 이름 공항에서 삭제 결정",
+      "short_summary": "오렌지카운티 감독위원회는 화요일 찬성 3표, 반대 2표로 샌타애나에 위치한 카운티 공항에서 배우 존 웨인(John Wayne)의 이름을 삭제하고 이전 명칭인 '오렌지카운티 공항'으로 복원하기로 의결했다 [abcnews.com#1][bbc.co.uk#1][japantoday.com#1]. 이번 표결은 1971년 플레이보이 인터뷰에서 흑인과 아메리카 원주민에 대한 인종차별적 발언을 하고 동성애 혐오적 비속어를 사용했던 존 웨인의 과거 행적이 재조명되면서 이루어졌다 [scmp.com#1][abcnews.com#1]. 찬성 측은 공공 관문은 모든 방문객을 환영하고 지역을 대표해야 한다고 주장한 반면, 반대 측은 그의 영화 및 자선 활동을 포함한 전체적인 업적을 고려해야 한다고 맞섰다 [japantoday.com#1][dailysignal.com#1]. 공항은 존 웨인이 사망한 후인 1979년 그의 이름을 따서 명명되었으며 연간 약 1,200만 명의 승객이 이용하고 있다 [abcnews.com#1][bbc.co.uk#1]. BBC 보도에 따르면 미국 민간 항공을 관할하는 연방항공청(FAA)의 승인이 필요하지만, 공항 관계자 코말 쿠마르(Komal Kumar)는 FAA가 명칭 변경 결정은 지방 정부의 권한으로 두고 있다고 밝혔다 [bbc.co.uk#1][abcnews.com#1].",
+      "quote": "이것은 공공 자산이자 카운티 자산으로서 모든 사람을 환영하는 곳이어야 합니다",
+      "quote_attribution": "재팬 투데이(AP 통신)",
+      "location": "미국 캘리포니아주 샌타애나",
+      "talking_points[0]": "당파적 투표: 민주당 소속 더그 채피(Doug Chaffee), 비센테 사르미엔토(Vicente Sarmiento), 카트리나 폴리(Katrina Foley) 감독관이 변경을 지지한 반면, 공화당 소속 도널드 와그너(Donald Wagner)와 재닛 응우옌(Janet Nguyen)은 반대했다 [dailysignal.com#1].",
+      "talking_points[1]": "연방 차원의 대응: 공화당 켄 캘버트(Ken Calvert) 하원의원은 연방 기관이 공항의 기존 명칭을 계속 사용하도록 강제하는 '존 웨인 공항 보존법'을 발의했다 [dailysignal.com#1][japantoday.com#1].",
+      "talking_points[2]": "공항 운영: 공항의 3자리 코드인 SNA는 명칭 변경 후에도 그대로 유지될 전망이다 [gizmodo.com#1].",
+      "talking_points[3]": "비용 및 동상: 공항 관계자 코말 쿠마르는 브랜드 변경 비용에 대한 즉각적인 추산액은 없다고 밝혔으며, 제안자인 더그 채피 감독관은 공항 내 존 웨인 동상을 유지하는 것을 지지한다고 말했다 [japantoday.com#1][dailysignal.com#1].",
+      "perspectives[0].text": "도널드 와그너 오렌지카운티 감독관: 와그너는 이번 조치가 브랜드 결정이 아닌 정치적 행위라고 비판하며, 존 웨인이라는 이름이 여행객들이 이 오렌지카운티를 다른 지역과 구분하는 데 도움을 준다고 주장했다 [japantoday.com#1].",
+      "timeline[0].content": "카운티 감독위원회, 존 웨인 사후 오렌지카운티 공항 명칭 변경 [abcnews.com#1][bbc.co.uk#1]",
+      "timeline[1].content": "캘리포니아 당국, 5월 26일을 '존 웨인의 날'로 지정하려던 계획 거부 [bbc.co.uk#1]",
+      "timeline[2].content": "오렌지카운티 민주당, 존 웨인의 이름과 초상 삭제 촉구 [abcnews.com#1][bbc.co.uk#1]",
+      "timeline[3].content": "감독위원회, 존 웨인의 오렌지카운티 명예의 전당 헌액 후보 지명 거부 [abcnews.com#1][dailysignal.com#1]",
+      "timeline[4].content": "감독위원회, 찬성 3표 대 반대 2표로 오렌지카운티 공항 명칭 복원 의결 [abcnews.com#1][japantoday.com#1]",
+      "primary_image.caption": "오렌지카운티 감독위원회는 1979년 만장일치로 공항 이름을 배우 존 웨인의 이름을 따서 짓기로 결정했다. 이 결정은 그가 72세의 나이로 암 투병 끝에 사망한 지 불과 9일 만에 내려졌다.",
+      "secondary_image.caption": "1953년 5월 28일 로스앤젤레스에 나타난 배우 존 웨인 (AP 사진/해럴드 마토시안, 자료) © AP 사진/해럴드 마토시안"
     }
   },
   "stats": {
     "storyCount": 12,
-    "translated": 10,
-    "failedStoryIds": [
-      {
-        "id": "cf2ba19a-82fc-4f2d-afa4-4cf006bc4592",
-        "reason": "retry_exhausted"
-      },
-      {
-        "id": "0374d4f3-f799-4766-9042-34b23a9c8e74",
-        "reason": "retry_exhausted"
-      }
-    ],
+    "translated": 12,
+    "failedStoryIds": [],
     "tokens": {
-      "in": 15055,
-      "out": 19581
+      "in": 17688,
+      "out": 22868
     }
   }
 }

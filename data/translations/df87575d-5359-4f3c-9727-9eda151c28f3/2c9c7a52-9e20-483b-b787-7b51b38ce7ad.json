@@ -4,7 +4,7 @@
   "categoryUuid": "2c9c7a52-9e20-483b-b787-7b51b38ce7ad",
   "categorySlug": "tech",
   "model": "gemini-3.1-flash-lite",
-  "createdAt": "2026-12-02T12:30:00.542Z",
+  "createdAt": "2026-12-02T13:24:17.313Z",
   "stories": {
     "9f258ac1-1482-4412-b395-874b34eccfdf": {
       "title": "엔비디아, 의회의 대중국 판매 조사 속 칩 추적 통제 강화",
@@ -250,20 +250,30 @@
       "suggested_qna[0].question": "스페이스X는 몇 대의 카이버 갤럭시 시스템을 배치할 예정인가?",
       "suggested_qna[0].answer": "양사는 구체적인 수치를 발표하지 않았다. 더 레지스터는 스페이스X가 제안한 스타마인드 위성군에 공동 개발된 유닛이 몇 대 포함될지는 불분명하다고 보도했다 [theregister.com#1].",
       "primary_image.caption": "지구를 도는 데이터 센터 위성 일러스트레이션."
+    },
+    "42dbeca4-1de7-45f8-b5ab-4b543e19999d": {
+      "title": "애플 아이폰 18e 유출, 다이내믹 아일랜드 탑재 및 봄 출시 시사",
+      "short_summary": "유출가 소니 딕슨(Sonny Dickson)이 공유한 사진에는 애플의 다이내믹 아일랜드(Dynamic Island)와 관련된 알약 모양의 컷아웃이 있는 아이폰 18e 더미가 담겨 있어, 저가형 모델이 아이폰 16e 및 17e에 사용된 디스플레이 노치를 버릴 가능성을 시사한다. 후면 카메라 디자인은 아이폰 17e와 유사하지만, 새 모델이 돌출된 사각형 카메라 모듈을 탑재할 것이라는 별도의 보도와는 상충한다. 애플은 두 디자인 모두 확인해주지 않았다 [macrumors.com#1][9to5mac.com#1][canaltech.com.br#1]. 보도에 따르면 아이폰 18e는 2027년 2월이나 3월에 일반 아이폰 18과 함께 출시될 예정이며, 양산은 새해 무렵 시작될 것으로 보인다. 유출된 더미는 작동하지 않는 복제품이다. 16e와 17e에 다이내믹 아일랜드가 탑재될 것이라는 이전의 루머는 부정확한 것으로 판명되었으며, 18e의 디자인은 아직 확인되지 않았다 [macrumors.com#1][macworld.com#1][macerkopf.de#1].",
+      "talking_points[0]": "칩 및 메모리: 유출 정보에 따르면 아이폰 18e는 2나노 공정으로 제조된 것으로 알려진 애플의 A20 칩과 아이폰 17e의 8GB에서 증가한 9GB RAM을 사용할 가능성이 있다 [macrumors.com#1][gsmarena.com#1][vnexpress.net#1].",
+      "talking_points[1]": "디스플레이 논란: 화면이 6.3인치로 커질지 아니면 6.12인치로 유지될지에 대해서는 보도가 엇갈리고 있으며, 한 유출 정보는 60Hz 주사율을 지목하기도 했다 [macrumors.com#1][macerkopf.de#1][ubergizmo.com#1].",
+      "talking_points[2]": "기타 루머 사양: 한 공급망 관계자는 아이폰 18과 동일한 4,430mAh 배터리가 탑재될 것이라고 주장했는데, 이는 아이폰 17e보다 약 11% 더 큰 용량이다. 또한 애플의 C2 모뎀이 C1X를 대체할 것이라는 보도도 있다 [macrumors.com#1][macerkopf.de#1].",
+      "talking_points[3]": "전면 카메라: 한 보도에 따르면 이 휴대폰은 업그레이드된 2,400만 화소 전면 카메라를 탑재할 수 있다 [ubergizmo.com#1].",
+      "perspectives[0].text": "맥월드(Macworld)는 더미 모델이 개발 단계에 따라 다를 수 있으며 최종 디자인을 반영하지 않을 수도 있다고 경고했다. 또한 독자들에게 독립적인 확인이 나올 때까지 기다릴 것을 당부했다 [macworld.com#1].",
+      "timeline[0].content": "애플, 아이폰 X와 함께 노치 도입 [macrumors.com#1]",
+      "timeline[1].content": "아이폰 14 프로에서 다이내믹 아일랜드 첫 공개 [macrumors.com#1]",
+      "timeline[2].content": "애플, 일반 아이폰 15 모델에 다이내믹 아일랜드 적용 [ubergizmo.com#1]",
+      "timeline[3].content": "소니 딕슨, 아이폰 18e 더미로 추정되는 이미지 공유 [macrumors.com#1][cultofmac.com#1]",
+      "timeline[4].content": "아이폰 18e 출시 시기를 2월 또는 3월로 예상하는 보도 [macrumors.com#1][macerkopf.de#1]",
+      "primary_image.caption": "유출을 통해 후면이 변경된 아이폰 18e의 새로운 디자인이 드러났다"
     }
   },
   "stats": {
     "storyCount": 12,
-    "translated": 11,
-    "failedStoryIds": [
-      {
-        "id": "42dbeca4-1de7-45f8-b5ab-4b543e19999d",
-        "reason": "retry_exhausted"
-      }
-    ],
+    "translated": 12,
+    "failedStoryIds": [],
     "tokens": {
-      "in": 16201,
-      "out": 20575
+      "in": 17289,
+      "out": 21580
     }
   }
 }

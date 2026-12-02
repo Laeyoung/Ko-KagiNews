@@ -1,33 +1,33 @@
 {
   "version": 1,
   "batchId": "df87575d-5359-4f3c-9727-9eda151c28f3",
-  "updatedAt": "2026-12-02T12:44:34.905Z",
+  "updatedAt": "2026-12-02T13:24:21.531Z",
   "categories": {
     "dd48ec58-1170-41f2-aff4-338296277e21": {
       "slug": "ai",
       "status": "ok",
       "storyCount": 12,
-      "translated": 11,
-      "failed": 1,
+      "translated": 12,
+      "failed": 0,
       "tokens": {
-        "in": 14180,
-        "out": 17605
+        "in": 15403,
+        "out": 19145
       }
     },
     "2c9c7a52-9e20-483b-b787-7b51b38ce7ad": {
       "slug": "tech",
       "status": "ok",
       "storyCount": 12,
-      "translated": 11,
-      "failed": 1,
+      "translated": 12,
+      "failed": 0,
       "tokens": {
-        "in": 16201,
-        "out": 20575
+        "in": 17289,
+        "out": 21580
       }
     },
     "d74030b5-6940-4705-9778-f3a88c5b2744": {
       "slug": "science",
-      "status": "ok",
+      "status": "skipped",
       "storyCount": 12,
       "translated": 12,
       "failed": 0,
@@ -40,43 +40,43 @@
       "slug": "world",
       "status": "ok",
       "storyCount": 12,
-      "translated": 11,
-      "failed": 1,
+      "translated": 12,
+      "failed": 0,
       "tokens": {
-        "in": 16311,
-        "out": 20720
+        "in": 17662,
+        "out": 22420
       }
     },
     "e987a49f-8dd3-4586-96ca-589fd2a806a1": {
       "slug": "usa",
       "status": "ok",
       "storyCount": 12,
-      "translated": 10,
-      "failed": 2,
+      "translated": 12,
+      "failed": 0,
       "tokens": {
-        "in": 15055,
-        "out": 19581
+        "in": 17688,
+        "out": 22868
       }
     },
     "27423d2c-ab88-4cd4-96b7-1c688b876fc6": {
       "slug": "business",
       "status": "ok",
       "storyCount": 12,
-      "translated": 10,
-      "failed": 2,
+      "translated": 12,
+      "failed": 0,
       "tokens": {
-        "in": 15295,
-        "out": 19563
+        "in": 19691,
+        "out": 25197
       }
     }
   },
   "chaos": {
-    "status": "ok"
+    "status": "skipped"
   },
   "run": {
-    "attempted": 72,
-    "failed": 7,
-    "failureRatePct": 9.722222222222223,
+    "attempted": 7,
+    "failed": 0,
+    "failureRatePct": null,
     "unresolvedSlugs": []
   }
 }

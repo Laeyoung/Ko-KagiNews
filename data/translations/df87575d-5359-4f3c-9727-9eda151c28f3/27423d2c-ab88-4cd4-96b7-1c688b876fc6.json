@@ -4,7 +4,7 @@
   "categoryUuid": "27423d2c-ab88-4cd4-96b7-1c688b876fc6",
   "categorySlug": "business",
   "model": "gemini-3.1-flash-lite",
-  "createdAt": "2026-12-02T12:23:25.411Z",
+  "createdAt": "2026-12-02T13:24:14.250Z",
   "stories": {
     "2c943939-90a3-4e98-8f90-5db7e0112f2d": {
       "title": "버핏 96세로 별세, 버크셔 해서웨이 투자자들 승계 구도 주목",
@@ -240,24 +240,61 @@
       "timeline[3].content": "앤스로픽이 차세대 모델 학습을 6주 연기한다고 발표했다[decrypt.co#1]",
       "suggested_qna[0].question": "AI 안전에 관한 국제적 합의가 이루어질 가능성은 얼마나 되는가?",
       "suggested_qna[0].answer": "파이낸셜 타임스는 도널드 트럼프(Donald Trump)가 백악관에 있는 동안에는 그러한 합의가 이루어질 가능성이 낮다고 판단했으며, 그 이유로 초지능 경쟁에서 미국이 승리하도록 보장하겠다는 그의 의지를 꼽았다[ft.com#1]."
+    },
+    "501fb4e1-4694-4981-a58c-461f81f7f593": {
+      "title": "엔비디아, 의회의 반도체 통제 조사 속 주가 3% 가까이 상승",
+      "short_summary": "콜레트 크레스(Colette Kress) 최고재무책임자(CFO)가 수요가 공급을 계속 앞지르고 있으며 회사의 성장 계획에 변함이 없다고 밝히면서, 화요일 엔비디아 주가는 3% 가까이 상승했다. 젠슨 황(Jensen Huang) 최고경영자(CEO)는 중국으로 유입되는 첨단 반도체에 관한 의회의 질의에 약 12시간 동안 답변했다[investing.com#1][cyprus-mail.com#1]. 황 CEO는 엔비디아가 수출 통제를 준수했으며, 자신이 아는 한 싱가포르 기반 고객사인 메가스피드(Megaspeed)가 반도체를 전용하지 않았다고 말했다. 그러나 의원들은 그의 답변이 설득력이 부족했다고 평가했다[ft.com#1][investing.com#1]. 엔비디아는 워싱턴에서 GTC 개발자 컨퍼런스를 개최했으나, 보통 핵심 행사를 맡았던 황 CEO는 참석하지 않았다. 대신 회사 경영진은 우주 기반 데이터 센터용 소형 슈퍼컴퓨터와 AI 반도체 제조사 세레브라스(Cerebras)와의 파트너십을 공개했다[investing.com#1][cyprus-mail.com#1]. 회사는 국가 안보 및 수출 통제 프로그램을 확대하고 규정 준수 담당자를 채용하고 있으며, 상무부의 새로운 원격 접속 규정을 전 세계적으로 적용할 것이라고 밝혔다[euronews.com#3][mercopress.com#1]. 로이터가 인용한 소식통에 따르면 미국 당국은 형사상 수출 통제 위반 혐의에 대한 조사의 일환으로 엔비디아에 소환장을 발부했다. 엔비디아는 정부의 요청에 협조하고 있다고 밝혔다[investing.com#1][cyprus-mail.com#1]. 황 CEO는 12월 3일 목요일 상원 은행위원회에서 공개 증언할 예정이다[ft.com#3][investing.com#1].",
+      "quote": "국가 안보와 그가 직접 관할하는 반도체 사이의 교차점에 대한 고의적인 무지",
+      "quote_attribution": "가디언(The Guardian)",
+      "location": "미국 워싱턴 DC",
+      "historical_background": "미국 당국은 수출 통제 위반 가능성과 관련해 2024년부터 메가스피드를 조사해 왔다[irishnews.com#1]. 논란이 된 수출 제한 조치는 바이든 행정부 시절 도입되었다[ft.com#3].",
+      "business_angle_text": "로이터는 AI 붐이 반도체 기업의 가치 평가를 정당화할 수 있을지에 대해 투자자들의 불안감이 커지고 있다고 보도했다[investing.com#1].",
+      "talking_points[0]": "정책 변화: 엔비디아는 올해 국방 법안에 포함하려는 의회의 수출 제한 조치를 막으려는 시도를 중단했으나, 해외 반도체 판매에 대한 더 광범위한 단속은 피하고자 노력하고 있다[politico.com#1].",
+      "talking_points[1]": "규정 준수 감독: 투자자 그룹인 SOC 인베스트먼트 그룹(SOC Investment Group)은 황 CEO에게 보고하는 새로운 규정 준수 담당자들이 충분한 독립성을 가질 수 있을지 의문을 제기하며, 이러한 체계는 감독 기능으로 불충분하다고 지적했다[euronews.com#3].",
+      "talking_points[2]": "고객 노출: 뉴욕타임스는 엔비디아가 메가스피드를 내부 판매 금지 목록에 올렸음에도 불구하고 2025년에 약 8억 달러 규모의 반도체를 판매했다고 보도했다[coindesk.com#1].",
+      "talking_points[3]": "시장 민감도: 황 CEO의 엔비디아 복귀는 기술주 상승을 견인했으나, 시장 분석가들은 의회 출석과 수출 통제 변화 가능성이 추가적인 변동성을 초래할 수 있다고 경고했다[euronews.com#3].",
+      "industry_impact[0]": "AI 반도체 수출 정책: 황 CEO는 미국 공급업체를 제한할 경우 화웨이(Huawei)에 규모를 키우고 경쟁 기술 및 표준을 개발할 수 있는 보호된 내수 시장을 제공하는 결과가 될 수 있다고 주장했다[coindesk.com#1].",
+      "perspectives[0].text": "더 엄격한 수출 통제를 요구하는 하원 의원들: 공화당 위원회 지도부는 대중국 반도체 판매에 대한 강력한 제한을 지지하고 있으며, 민주당 의원들은 이번 조사를 통해 수출 규정이 편파성 없이 효과적으로 집행되었는지도 검토할 것이라고 밝혔다[politico.com#1][time.com#1].",
+      "timeline[0].content": "황 CEO는 앨리스 황(Alice Huang)과의 관계에 대한 보도 이후 사임했다[ft.com#3].",
+      "timeline[1].content": "엔비디아 이사회는 황 CEO를 최고경영자로 복귀시켰다[mercopress.com#1].",
+      "timeline[2].content": "황 CEO는 비공개 세션에서 하원 위원회 지도부의 질의에 답변했다[investing.com#1].",
+      "timeline[3].content": "황 CEO는 상원 은행위원회에서 공개 증언할 예정이다[ft.com#3].",
+      "suggested_qna[0].question": "비공개 하원 세션 이후 대중이 기대할 수 있는 것은 무엇인가?",
+      "suggested_qna[0].answer": "황 CEO 측의 검토를 거친 후 이번 주 내로 녹취록이 공개될 예정이며, 상원 공개 증언 이전에 나올 가능성이 높다[latimes.com#1].",
+      "primary_image.caption": "12월 1일 화요일, 젠슨 황 엔비디아 CEO가 의사당에 도착하고 있다. ..."
+    },
+    "2dc01125-8c5f-4b38-8090-78efc3c78c71": {
+      "title": "FAA 청장, 라우터 설치 오류가 전국 항공기 운항 중단 원인이라고 밝혀",
+      "short_summary": "브라이언 베드퍼드(Bryan Bedford) 연방항공청(FAA) 청장은 하원 위원회에서 11월 13일 발생한 전국적인 항공기 운항 중단 사태가 결함이 있는 광섬유 회선에 잘못된 라우터가 설치되면서 촉발되었다고 밝혔다. 그는 기술자가 10월 21일 아칸소주 엘도라도에서 처음 해당 장치를 설치하려 했으며, 광섬유 회선 연결에 문제가 있었음에도 11월 13일 설정을 강제로 진행했다고 설명했다 [cnbc.com#1][theguardian.com#1][thehindubusinessline.com#1]. 베드퍼드는 실패한 설정으로 인해 백업 구리 회선을 통해 메시지가 연쇄적으로 전송되었고, 이로 인해 22개 항로 관제 센터 중 17곳의 통신 및 레이더 시스템이 불안정해졌다고 말했다. FAA 계약업체인 L3해리스 테크놀로지스(L3Harris Technologies)는 별도로 이번 장애의 원인을 두 라우터 유형 간의 호환성 문제와 구리-광섬유 업그레이드 과정에서의 복합적인 요인으로 돌렸다. 이 업체는 임시 예방 조치를 취했으며 라우터 제조사에 소프트웨어 변경을 요청했다고 밝혔다 [abcnews.com#1][nypost.com#1][41nbc.com#1]. 션 더피(Sean Duffy) 교통부 장관은 작년 125억 달러의 자금을 지원받은 후 추가 예산 승인 여부를 두고 의원들이 의문을 제기함에 따라, 12월 2일 상원에서 500억 달러 규모의 FAA 자금 지원 패키지에 대한 질의에 응할 예정이다 [cnbc.com#1][abcnews.com#1].",
+      "quote": "서로 비난하는 것은 그만두고 문제를 해결하는 데 집중하는 게 어떻겠습니까?",
+      "quote_attribution": "41NBC",
+      "location": "미국 아칸소주 엘도라도",
+      "historical_background": "L3해리스는 20년 넘게 FAA 통신 네트워크를 유지 관리해 왔다 [abcnews.com#1][41nbc.com#1].",
+      "business_angle_text": "500억 달러 규모의 FAA 자금 지원 요청은 여전히 의회의 면밀한 검토 대상이다. 베드퍼드 청장은 약 100억 달러가 네트워크 업그레이드에 사용될 것이며, 나머지 대부분은 공항 관제탑과 같은 노후 시설 개선에 투입될 것이라고 말했다 [cnbc.com#1][abcnews.com#1].",
+      "talking_points[0]": "기존 설치 사례: 관계자들은 이번 업그레이드에 포함된 주니퍼(Juniper) 장치가 이전에 FAA 현장에 최소 68회 설치되었으나 보고된 문제가 없었다고 밝혔다 [abcnews.com#1][thehindubusinessline.com#1].",
+      "talking_points[1]": "시스템 상태: 베드퍼드 청장은 의원들에게 FAA 통신 시스템에서 매일 전국 어딘가에서 장애가 발생하지만, 일반적으로 이중화 시스템 덕분에 항공 여행에 차질이 빚어지지는 않는다고 설명했다 [thehindubusinessline.com#1][41nbc.com#1].",
+      "talking_points[2]": "자금 배분: 베드퍼드 청장은 요청한 500억 달러 중 약 100억 달러가 네트워크 업그레이드에 사용될 것이며, 나머지 대부분은 공항 관제탑 등 노후 시설을 위해 쓰일 것이라고 말했다 [thehindubusinessline.com#1][41nbc.com#1].",
+      "talking_points[3]": "항공편 결항: 11월 13일부터 11월 16일 오전까지 아메리칸 항공은 5,675편, 델타 항공은 3,440편을 결항했으며, 사우스웨스트 항공과 유나이티드 항공은 각각 전체 운항 일정의 16% 이상을 취소했다 [cnbc.com#1].",
+      "technical_details[0]": "기타 라우터 문제: 아칸소주 장애 발생 몇 주 전 텍사스에 설치된 라우터에서도 오작동이 있었으며, 아칸소주 장치는 활성화 후 수천 번의 연결 시도를 반복했다 [theguardian.com#1][abcnews.com#1].",
+      "technical_details[1]": "네트워크 브리지 장치: 주니퍼 장치는 구형 네트워크 구간과 신형 광섬유 연결 사이를 변환하여 전환점 양쪽의 시스템이 통신할 수 있도록 한다 [abcnews.com#1][thehindubusinessline.com#1].",
+      "business_angle_points[0]": "라우터 제조사와 네트워크 계약업체는 해당 장치와 설치에 대해 서로 다른 설명을 내놓았다. L3해리스는 라우터 제조사에 소프트웨어 변경을 요청했다고 밝혔다 [abcnews.com#1][nypost.com#1].",
+      "perspectives[0].text": "L3해리스 테크놀로지스: 계약업체는 네트워크 복원력을 강화하기 위해 기술적 문제에 대한 모니터링, 탐지 및 해결 역량에 투자할 것이라고 밝혔다 [abcnews.com#1][nypost.com#1].",
+      "perspectives[1].text": "휴렛팩커드 엔터프라이즈(Hewlett Packard Enterprise): 라우터 제조사는 자사 장치가 설치자가 구성한 대로 작동했으며, 화요일 기준으로 소프트웨어 업데이트 요청을 받은 적이 없다고 밝혔다 [abcnews.com#1][thehindubusinessline.com#1].",
+      "perspectives[2].text": "트럼프: 도널드 트럼프 대통령은 항공 교통 관제 시스템의 노후화가 작년에 시작된 전면 개편이 왜 필요했는지를 보여준다고 주장했다 [abcnews.com#1][cnbc.com#1].",
+      "timeline[0].content": "기술자들이 아칸소주 라우터 설치를 처음 시도했으나 실패했다 [cnbc.com#1][theguardian.com#1].",
+      "timeline[1].content": "라우터 관련 불안정성이 관제 센터 시스템에 영향을 미치자 FAA가 항공기 이륙을 중단시켰다 [cnbc.com#1][theguardian.com#1].",
+      "timeline[2].content": "베드퍼드 청장이 하원 위원회에서 잘못된 설치에 대해 증언했다 [cnbc.com#1][abcnews.com#1].",
+      "timeline[3].content": "더피 장관이 FAA 자금 지원에 관한 상원 의원들의 질의에 답변할 예정이다 [cnbc.com#1][abcnews.com#1].",
+      "secondary_image.caption": "11월 13일 FAA의 운항 중단 사태 당시 샌프란시스코 국제공항에 머무는 여행객들."
     }
   },
   "stats": {
     "storyCount": 12,
-    "translated": 10,
-    "failedStoryIds": [
-      {
-        "id": "501fb4e1-4694-4981-a58c-461f81f7f593",
-        "reason": "retry_exhausted"
-      },
-      {
-        "id": "2dc01125-8c5f-4b38-8090-78efc3c78c71",
-        "reason": "retry_exhausted"
-      }
-    ],
+    "translated": 12,
+    "failedStoryIds": [],
     "tokens": {
-      "in": 15295,
-      "out": 19563
+      "in": 19691,
+      "out": 25197
     }
   }
 }
