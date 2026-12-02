@@ -4,7 +4,7 @@
   "categoryUuid": "062e4e5b-4d76-4f83-be9e-8b2280e853c9",
   "categorySlug": "world",
   "model": "gemini-3.1-flash-lite",
-  "createdAt": "2026-12-02T07:52:13.496Z",
+  "createdAt": "2026-12-02T10:33:32.342Z",
   "stories": {
     "dc3b6da6-078b-49cd-88d8-aefe61dc0bc4": {
       "title": "스페인 산체스 총리, 국민당(PP)과 복스(Vox)의 정부 구성 협상 속 사회당 대표직 사퇴",
@@ -244,24 +244,35 @@
       "timeline[3].content": "의회가 찬성 127표, 반대 158표, 기권 63표로 크리스테르손을 재선출했다 [apnews.com#1].",
       "timeline[4].content": "크리스테르손이 새 내각을 의회에 발표할 예정이다 [apnews.com#1].",
       "primary_image.caption": "월요일 스톡홀름 의회 회기 중 재선출된 울프 크리스테르손 스웨덴 총리."
+    },
+    "beeaa2aa-b1c9-4231-b2cc-fb99cf91d4cc": {
+      "title": "캐나다, AI 기반 침입으로 정부 웹사이트 폐쇄 가능성 경고",
+      "short_summary": "캐나다 정부는 수주에 걸쳐 디지털 네트워크 전반에서 AI 기반 도구를 활용한 것으로 보이는 무단 활동을 감지했다고 밝혔다. 정부는 보안 패치 설치 과정에서 일부 대국민 웹사이트와 서비스가 일시적으로 중단될 수 있다고 경고했다 [theguardian.com#1][npr.org#1][aljazeera.com#1][euronews.com#1]. 당국은 공격자나 피해 부처를 특정하지 않았으며, 정보가 유출되거나 탈취되었는지 여부에 대해서도 밝히지 않았다. 조사 결과 정보가 유출된 것으로 확인될 경우, 각 부처는 해당 개인 및 기관에 통보할 예정이다 [npr.org#1][euronews.com#1]. 아니타 아난드(Anita Anand) 외교부 장관은 별도로 수출입 허가 신청 웹 포털인 '뉴 익스포트 컨트롤스 온라인(New Export Controls Online)'과 관련된 침해 사고를 공개했다. 당국은 해당 포털을 일시 폐쇄했다가 보호 조치를 취한 뒤 복구했다. 아난드 장관은 조사가 진행됨에 따라 피해 사용자들에게 연락을 취하고 있다고 밝혔다 [indiatoday.in#1][aljazeera.com#1][wral.com#1]. 캐나다 사이버 센터(Cyber Centre)는 공격자들이 자동화된 AI 도구를 사용하여 여러 대상을 상대로 공격 단계를 반복하는 사례가 늘고 있다고 전했다. 이러한 도구는 알려진 취약점의 악용 속도를 높여 조직의 대응 시간을 단축시킨다 [theguardian.com#1][straitstimes.com#1][timesofoman.com#1]. 정부는 이번 사건을 최근 영국이나 유럽연합 집행위원회(European Commission)에서 보고된 공격과 연관 짓지는 않았다 [npr.org#1][euronews.com#1].",
+      "quote": "저는 이번 사이버 침해 사고를 매우 심각하게 받아들이고 있으며, 피해를 입은 분들이 겪을 우려를 충분히 인지하고 있습니다.",
+      "quote_attribution": "알자지라(Al Jazeera)",
+      "talking_points[0]": "영국 내 혼란: 앤디 번햄(Andy Burnham) 영국 총리는 지난주 AI 도구를 사용한 공격으로 노동연금부(Department for Work and Pensions)의 서비스가 중단되었다고 밝혔다 [aljazeera.com#1][npr.org#1].",
+      "talking_points[1]": "G20 의제: 번햄 총리는 영국이 2027년 주요 20개국(G20) 의장국으로서 AI 안전장치를 우선순위에 둘 것이라고 밝혔으며, 마크 카니(Mark Carney) 캐나다 총리는 캐나다가 영국 및 기타 파트너들과 협력할 준비가 되어 있다고 말했다 [npr.org#1][wral.com#1].",
+      "perspectives[0].text": "앤디 번햄 영국 총리는 AI 역량이 이를 감독하고 통제하려는 사회의 능력을 앞지를 수 있다고 경고했다 [npr.org#1].",
+      "perspectives[1].text": "CERT-EU: 유럽연합 사이버보안 기구는 널리 보급된 AI 도구가 EU 기관을 대상으로 한 자동화된 공격의 빈도, 속도 및 성공률을 높일 수 있다고 경고했다 [euronews.com#1].",
+      "timeline[0].content": "유럽연합 집행위원회가 시스템에 대한 AI 기반 사이버 공격을 감지함 [euronews.com#1]",
+      "timeline[1].content": "유럽 공격으로 영향을 받았던 대부분의 애플리케이션이 복구됨 [npr.org#1]",
+      "timeline[2].content": "캐나다 외교부(Global Affairs Canada)가 수출 통제 포털과 관련된 침해 사고를 인지함 [timesofoman.com#1]",
+      "timeline[3].content": "캐나다의 수출 통제 포털이 보호 조치 후 온라인으로 복구됨 [indiatoday.in#1]",
+      "primary_image.caption": "지난달 중국 선전에서 촬영된 아니타 아난드 캐나다 외교부 장관. 아난드 장관의 사무실은 해커들이 온라인 시스템을 침해하기 위해 인공지능을 사용한 것으로 보인다는 성명을 발표했다."
     }
   },
   "stats": {
     "storyCount": 12,
-    "translated": 10,
+    "translated": 11,
     "failedStoryIds": [
-      {
-        "id": "beeaa2aa-b1c9-4231-b2cc-fb99cf91d4cc",
-        "reason": "retry_exhausted"
-      },
       {
         "id": "3abb58b4-2ab5-4a63-8031-69823f821889",
         "reason": "retry_exhausted"
       }
     ],
     "tokens": {
-      "in": 15489,
-      "out": 19630
+      "in": 16536,
+      "out": 20836
     }
   }
 }
