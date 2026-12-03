@@ -54,4 +54,4 @@ reviewdog-input.json
 
 # Generated static news assets (rebuilt offline from versioned snapshots)
 static/news/
-data/news-snapshots/*.tmp
+data/news-snapshots/*.tmp*

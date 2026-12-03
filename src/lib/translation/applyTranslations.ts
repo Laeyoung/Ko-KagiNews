@@ -9,8 +9,11 @@ export function applyTranslations(
 	if (!body?.stories) return body;
 	const stories = body.stories.map((story) => {
 		if (story.sourceLanguage === 'ko') return story; // native-Korean guard
-		const entry = story.id ? sidecar.stories[story.id] : undefined;
-		if (!entry) return story;
+		const entry =
+			story.id && Object.hasOwn(sidecar.stories, story.id)
+				? sidecar.stories[story.id]
+				: undefined;
+		if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return story;
 		const merged = applySegments(story, entry) as Story;
 		merged.selectedLanguage = 'ko';
 		merged.translationAvailable = true;

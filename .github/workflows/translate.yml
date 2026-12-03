@@ -91,6 +91,7 @@ jobs:
 
       - name: Generate public news snapshots
         id: snapshots
+        timeout-minutes: 5
         continue-on-error: true
         run: bun scripts/generate-news-snapshots.ts
 
@@ -101,7 +102,7 @@ jobs:
           git add data/translations data/news-snapshots
           if git diff --cached --quiet; then
             echo "No sidecar changes to commit"
-          elif git diff --cached --name-only | grep -qv '/index\.json$'; then
+          elif git diff --cached --name-only | grep -v '/index\.json$' >/dev/null; then
             git commit -m "chore(translations): daily sidecars $(date -u +%F)"
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
@@ -115,5 +116,5 @@ jobs:
       - name: Surface translate exit code
         if: ${{ steps.translate.outputs.exit_code != '0' || steps.snapshots.outcome == 'failure' }}
         run: |
-          echo "translate-batch exited ${{ steps.translate.outputs.exit_code }}; snapshots: ${{ steps.snapshots.outcome }} — see 'Translate latest batch' log (partial sidecars, if any, were committed above)"
+          echo "translate-batch exited ${{ steps.translate.outputs.exit_code }}; snapshots: ${{ steps.snapshots.outcome }} — see 'Translate latest batch' and 'Generate public news snapshots' logs (partial sidecars, if any, were committed above)"
           exit 1

@@ -24,17 +24,23 @@ const body = (categoryId = category) => ({
   totalStories: 1,
   domains: [],
   stories: [
-    { id: "story-1", title: "English", short_summary: "Summary", articles: [] },
+    {
+      id: "story-1",
+      category: "World",
+      title: "English",
+      short_summary: "Summary",
+      articles: [{ domain: "example.com", link: "https://example.com/1" }],
+    },
   ],
 });
-const sidecar = (categoryUuid = category) =>
+const sidecar = (categoryUuid = category, title = "한국어") =>
   JSON.stringify({
     version: 1,
     batchId: batch,
     categoryUuid,
     model: "model",
     createdAt: "2026-11-24T00:00:00Z",
-    stories: { "story-1": { title: "한국어" } },
+    stories: { "story-1": { title } },
   });
 const sha = (raw: string) => createHash("sha256").update(raw).digest("hex");
 let cwd: string;
@@ -62,15 +68,25 @@ describe("generateNewsSnapshots", () => {
     const fetcher = vi
       .fn()
       .mockResolvedValue(new Response(JSON.stringify(body())));
-    expect(await generateNewsSnapshots({ root, out, fetcher })).toEqual({
+    expect(await generateNewsSnapshots({ root, out, fetcher, retryDelayMs: 0 })).toEqual({
       generated: 1,
       reused: 0,
       removed: 0,
       failures: 0,
     });
+    expect(fetcher.mock.calls[0][0]).toBe(
+      `https://kite.kagi.com/api/batches/${batch}/categories/${category}/stories?limit=12&lang=ko`,
+    );
     const written = await readFile(target, "utf8");
-    expect(JSON.parse(written).body.stories[0].title).toBe("한국어");
-    expect(await generateNewsSnapshots({ root, out, fetcher })).toEqual({
+    const parsed = JSON.parse(written);
+    expect(parsed.sourceHash).toBe(sha(sidecar()));
+    expect(parsed.body.stories[0]).toMatchObject({
+      title: "한국어",
+      selectedLanguage: "ko",
+      translationAvailable: true,
+      translationInfo: { model: "model", translatedAt: "2026-11-24T00:00:00Z" },
+    });
+    expect(await generateNewsSnapshots({ root, out, fetcher, retryDelayMs: 0 })).toEqual({
       generated: 0,
       reused: 1,
       removed: 0,
@@ -78,6 +94,62 @@ describe("generateNewsSnapshots", () => {
     });
     expect(fetcher).toHaveBeenCalledTimes(1);
     expect(await readFile(target, "utf8")).toBe(written);
+  });
+
+  it("regenerates snapshot when sidecar content changes and ignores Object.prototype story ids", async () => {
+    const protoBody = {
+      ...body(),
+      stories: [
+        ...body().stories,
+        {
+          id: "constructor",
+          category: "World",
+          title: "Untranslated",
+          short_summary: "Summary",
+          articles: [],
+        },
+      ],
+    };
+    const fetcher = vi
+      .fn()
+      .mockImplementation(async () => new Response(JSON.stringify(protoBody)));
+    await generateNewsSnapshots({ root, out, fetcher, retryDelayMs: 0 });
+    const first = JSON.parse(await readFile(target, "utf8"));
+    expect(first.body.stories[1].translationAvailable).toBeUndefined();
+
+    await writeFile(
+      join(root, batch, `${category}.json`),
+      sidecar(category, "수정된 한국어"),
+    );
+    expect(
+      await generateNewsSnapshots({ root, out, fetcher, retryDelayMs: 0 }),
+    ).toEqual({
+      generated: 1,
+      reused: 0,
+      removed: 0,
+      failures: 0,
+    });
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    expect(JSON.parse(await readFile(target, "utf8")).body.stories[0].title).toBe(
+      "수정된 한국어",
+    );
+  });
+
+  it("retries transient 5xx/network upstream failures before succeeding", async () => {
+    const fetcher = vi
+      .fn()
+      .mockResolvedValueOnce(new Response("", { status: 503 }))
+      .mockRejectedValueOnce(new Error("reset"))
+      .mockResolvedValueOnce(new Response(JSON.stringify(body())));
+    expect(
+      await generateNewsSnapshots({ root, out, fetcher, retryDelayMs: 0 }),
+    ).toEqual({
+      generated: 1,
+      reused: 0,
+      removed: 0,
+      failures: 0,
+    });
+    expect(fetcher).toHaveBeenCalledTimes(3);
   });
 
   it.each(["missing-body", "invalid-json", "wrong-category"])(
@@ -126,7 +198,8 @@ describe("generateNewsSnapshots", () => {
           ),
         );
       expect(
-        (await generateNewsSnapshots({ root, out, fetcher })).failures,
+        (await generateNewsSnapshots({ root, out, fetcher, retryDelayMs: 0 }))
+          .failures,
       ).toBe(1);
       expect(await readdir(out)).toEqual([]);
     },

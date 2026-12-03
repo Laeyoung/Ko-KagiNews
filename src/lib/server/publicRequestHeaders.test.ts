@@ -31,6 +31,15 @@ describe('public batch cookie filtering', () => {
 			'Bearer secret',
 		);
 	});
+	it('drops empty cookie segments and fails closed on malformed or comma-joined cookies', () => {
+		expect(publicRequestHeaders(req('; _clck=a;; _clsk=b; '), '/api/batches/latest').has('cookie')).toBe(
+			false,
+		);
+		expect(
+			publicRequestHeaders(req('_clck=a, session=secret'), '/api/batches/latest').get('cookie'),
+		).toBe('_clck=a, session=secret');
+		expect(publicRequestHeaders(req('_clck'), '/api/batches/latest').get('cookie')).toBe('_clck');
+	});
 	it('forwards sanitized batch cookies upstream, preserving other credentials', async () => {
 		const fetcher = vi.fn().mockResolvedValue(new Response('{}'));
 		vi.stubGlobal('fetch', fetcher);

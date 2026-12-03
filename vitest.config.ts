@@ -12,7 +12,7 @@ export default defineConfig({
         extends: true,
         test: {
           name: 'unit',
-          include: ['src/**/*.{test,spec}.{js,ts}'],
+          include: ['src/**/*.{test,spec}.{js,ts}', 'scripts/**/*.{test,spec}.{js,ts}'],
           exclude: ['src/**/*.integration.test.{js,ts}'],
           environment: 'jsdom',
           setupFiles: ['./src/tests/setup.ts'],

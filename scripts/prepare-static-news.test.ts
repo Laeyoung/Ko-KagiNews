@@ -26,7 +26,13 @@ const validBody = {
   totalStories: 1,
   domains: [],
   stories: [
-    { id: "story", title: "한국어", short_summary: "요약", articles: [] },
+    {
+      id: "story",
+      category: "World",
+      title: "한국어",
+      short_summary: "요약",
+      articles: [{ domain: "example.com", link: "https://example.com/1" }],
+    },
   ],
 };
 async function setup() {
@@ -43,12 +49,18 @@ async function setup() {
   );
   return {
     cwd,
-    build: (enabled?: string, mode = "production") => {
+    build: (
+      enabled?: string,
+      mode?: string,
+      extraEnv: Record<string, string> = {},
+    ) => {
       const env = { ...process.env };
       delete env.TRANSLATIONS_ENABLED;
       delete env.TRANSLATIONS_DIR;
       if (enabled !== undefined) env.TRANSLATIONS_ENABLED = enabled;
-      return execFileSync(process.execPath, [script, "--mode", mode], {
+      Object.assign(env, extraEnv);
+      const args = mode ? [script, "--mode", mode] : [script];
+      return execFileSync(process.execPath, args, {
         cwd,
         env,
         stdio: "pipe",
@@ -128,6 +140,24 @@ it.each([
       },
     }),
   ],
+  [
+    "missing story category",
+    JSON.stringify({
+      sourceHash,
+      body: {
+        ...validBody,
+        categoryId: "cccccccc-cccc-cccc-cccc-cccccccccccc",
+        stories: [
+          {
+            id: "story",
+            title: "한국어",
+            short_summary: "요약",
+            articles: [],
+          },
+        ],
+      },
+    }),
+  ],
 ])(
   "skips %s without losing another valid category",
   async (_label, contents) => {
@@ -170,7 +200,7 @@ it("loads mode-specific dotenv flags and lets deployment environment override th
   }
 });
 
-it("validates snapshots against TRANSLATIONS_DIR instead of the default directory", async () => {
+it("validates snapshots against TRANSLATIONS_DIR and falls back on empty env", async () => {
   const { cwd, build, manifest, cleanup } = await setup();
   try {
     await mkdir(join(cwd, `custom-translations/${batch}`), { recursive: true });
@@ -187,6 +217,14 @@ it("validates snapshots against TRANSLATIONS_DIR instead of the default director
       "TRANSLATIONS_DIR=./custom-translations\n",
     );
     build();
+    expect(Object.keys(await manifest())).toEqual([`${batch}/${category}`]);
+
+    // Empty TRANSLATIONS_DIR falls back to default data/translations instead of cwd root.
+    await writeFile(
+      join(cwd, `data/translations/${batch}/${category}.json`),
+      raw,
+    );
+    build(undefined, undefined, { TRANSLATIONS_DIR: "  " });
     expect(Object.keys(await manifest())).toEqual([`${batch}/${category}`]);
   } finally {
     await cleanup();

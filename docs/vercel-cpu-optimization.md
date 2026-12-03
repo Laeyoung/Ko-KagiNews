@@ -7,15 +7,15 @@
   analytics cookies before upstream forwarding and cache-eligibility checks.
   Auth/unknown cookies and Authorization still prevent creating shared cache
   responses. Other routes keep their existing behavior.
-- `scripts/generate-news-snapshots.ts` fetches anonymous English story responses
-  (12 stories) and applies the same Korean merge function as the live API. It runs
+- `scripts/generate-news-snapshots.ts` fetches anonymous Korean story responses
+  (`limit=12&lang=ko`) and applies the same Korean merge function as the live API. It runs
   after daily translation/pruning in GitHub Actions, not on Vercel requests.
 - Versioned snapshots in `data/news-snapshots` are keyed by batch/category. A SHA-256
   of the source sidecar skips unchanged work, including timestamp/read-count churn
   in the upstream response. Snapshots for pruned batches are removed. Changed
   sidecars whose fetch fails lose their old snapshot and fall back to the API;
   successful partial results are committed before the workflow reports failure.
-- The offline `prebuild` step validates response identity/shape and sidecar hashes and emits content-addressed
+- The offline `snapshots:prepare` build step validates response identity/shape and sidecar hashes and emits content-addressed
   JSON files plus a manifest in `static/news`. Generated files are not committed.
   On Vercel these are static assets, not Function responses. Corrupt snapshots are
   skipped individually, so other categories still publish and the affected category
@@ -41,8 +41,8 @@ build, rebuild when changing this flag: switching only the running Node process'
 environment cannot retract already published static files.
 
 Run `npm run snapshots:generate` to backfill existing translations (requires public
-upstream network access, no Gemini key). `npm run build` then prepares static assets
-offline. Previewing a raw `vite build` must first run `npm run prebuild`.
+upstream network access and `bun`, no Gemini key). `npm run build` then prepares static assets
+offline. Previewing a raw `vite build` must first run `npm run snapshots:prepare`.
 
 ## Measure after deployment
 

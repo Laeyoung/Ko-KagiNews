@@ -18,7 +18,7 @@ it('does not invoke story API when a snapshot exists', async () => {
 	expect(await storiesService.loadStories('batch', 'category', 12, 'ko')).toEqual(data);
 	expect(fetcher).not.toHaveBeenCalled();
 });
-it('falls back to the anonymous live API when snapshot is unavailable', async () => {
+it('falls back to the live API with same-origin credentials when snapshot is unavailable', async () => {
 	vi.mocked(loadStaticStories).mockResolvedValue(null);
 	const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify(data)));
 	vi.stubGlobal('fetch', fetcher);

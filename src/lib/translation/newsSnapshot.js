@@ -1,5 +1,7 @@
+export const UUID = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
+
 /** @param {unknown} value @returns {value is Record<string, unknown>} */
-function isRecord(value) {
+export function isPlainRecord(value) {
 	return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
@@ -19,7 +21,7 @@ function isNonnegativeNumber(value) {
  */
 export function isNewsSnapshotBody(value, batchId, categoryId) {
 	return (
-		isRecord(value) &&
+		isPlainRecord(value) &&
 		value.batchId === batchId &&
 		value.categoryId === categoryId &&
 		typeof value.categoryName === 'string' &&
@@ -31,12 +33,20 @@ export function isNewsSnapshotBody(value, batchId, categoryId) {
 		value.stories.length > 0 &&
 		value.stories.every(
 			(story) =>
-				isRecord(story) &&
+				isPlainRecord(story) &&
 				typeof story.id === 'string' &&
 				story.id.trim().length > 0 &&
+				typeof story.category === 'string' &&
 				typeof story.title === 'string' &&
 				typeof story.short_summary === 'string' &&
-				Array.isArray(story.articles),
+				(story.domains === undefined || Array.isArray(story.domains)) &&
+				Array.isArray(story.articles) &&
+				story.articles.every(
+					(article) =>
+						isPlainRecord(article) &&
+						typeof article.domain === 'string' &&
+						typeof article.link === 'string',
+				),
 		)
 	);
 }

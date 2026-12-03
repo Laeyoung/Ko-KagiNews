@@ -1,26 +1,64 @@
 // Run in the translation workflow, never at request time or during a Vercel build.
 import type { Sidecar } from "../src/lib/server/translations";
 import { applyTranslations } from "../src/lib/translation/applyTranslations";
-import { isNewsSnapshotBody } from "../src/lib/translation/newsSnapshot.js";
+import {
+  isNewsSnapshotBody,
+  UUID,
+} from "../src/lib/translation/newsSnapshot.js";
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-
-const UUID = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 
 interface SnapshotOptions {
   root?: string;
   out?: string;
   api?: string;
   fetcher?: typeof fetch;
+  maxAttempts?: number;
+  retryDelayMs?: number;
+}
+
+class NonRetryableHttpError extends Error {}
+
+async function fetchStoriesWithRetry(
+  url: string,
+  fetcher: typeof fetch,
+  maxAttempts: number,
+  retryDelayMs: number,
+): Promise<Response> {
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const response = await fetcher(url, {
+        signal: AbortSignal.timeout(30_000),
+      });
+      if (response.ok) return response;
+      const retryable = response.status === 429 || response.status >= 500;
+      if (!retryable) {
+        throw new NonRetryableHttpError(`HTTP ${response.status}`);
+      }
+      lastError = new Error(`HTTP ${response.status}`);
+    } catch (error) {
+      if (error instanceof NonRetryableHttpError) throw error;
+      lastError = error;
+    }
+    if (attempt < maxAttempts && retryDelayMs > 0) {
+      await new Promise((resolve) =>
+        setTimeout(resolve, retryDelayMs * 2 ** (attempt - 1)),
+      );
+    }
+  }
+  throw lastError;
 }
 
 export async function generateNewsSnapshots({
-  root = process.env.TRANSLATIONS_DIR ?? "data/translations",
+  root = process.env.TRANSLATIONS_DIR?.trim() || "data/translations",
   out = "data/news-snapshots",
-  api = process.env.KITE_API_BASE ?? "https://kite.kagi.com/api",
+  api = process.env.KITE_API_BASE?.trim() || "https://kite.kagi.com/api",
   fetcher = fetch,
+  maxAttempts = 3,
+  retryDelayMs = 500,
 }: SnapshotOptions = {}) {
   await fs.mkdir(out, { recursive: true });
   const retained = new Set<string>();
@@ -34,6 +72,7 @@ export async function generateNewsSnapshots({
       const name = `${batch}_${category}.json`;
       retained.add(name);
       const target = path.join(out, name);
+      const tmp = `${target}.tmp.${process.pid}.${Date.now()}`;
       try {
         // Parse failures are local to one category, not the whole daily job.
         const raw = await fs.readFile(path.join(root, batch, file), "utf8");
@@ -60,13 +99,12 @@ export async function generateNewsSnapshots({
         } catch {
           /* Missing or malformed snapshots must be regenerated. */
         }
-        const response = await fetcher(
-          `${api}/batches/${batch}/categories/${category}/stories?limit=12&lang=en`,
-          {
-            signal: AbortSignal.timeout(30_000),
-          },
+        const response = await fetchStoriesWithRetry(
+          `${api}/batches/${batch}/categories/${category}/stories?limit=12&lang=ko`,
+          fetcher,
+          maxAttempts,
+          retryDelayMs,
         );
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const body: unknown = await response.json();
         if (!isNewsSnapshotBody(body, batch, category))
           throw new Error("Invalid batch stories response");
@@ -74,23 +112,25 @@ export async function generateNewsSnapshots({
         if (!isNewsSnapshotBody(translated, batch, category))
           throw new Error("Invalid translated stories response");
         await fs.writeFile(
-          `${target}.tmp`,
+          tmp,
           JSON.stringify({ sourceHash, body: translated }),
         );
-        await fs.rename(`${target}.tmp`, target);
+        await fs.rename(tmp, target);
         result.generated++;
         console.log(`[snapshots] generated ${name}`);
       } catch (error) {
         // Never leave invalid or superseded snapshots available to a build.
         await fs.rm(target, { force: true });
-        await fs.rm(`${target}.tmp`, { force: true });
+        await fs.rm(tmp, { force: true });
         result.failures++;
         console.error(`[snapshots] ${name}:`, error);
       }
     }
   }
   for (const name of await fs.readdir(out)) {
-    if (name.endsWith(".json") && !retained.has(name)) {
+    if (name.includes(".tmp")) {
+      await fs.rm(path.join(out, name), { force: true });
+    } else if (name.endsWith(".json") && !retained.has(name)) {
       await fs.rm(path.join(out, name));
       result.removed++;
     }
@@ -105,6 +145,9 @@ if (
 ) {
   try {
     const result = await generateNewsSnapshots();
+    console.log(
+      `[snapshots] summary: generated=${result.generated} reused=${result.reused} removed=${result.removed} failures=${result.failures}`,
+    );
     if (result.failures) process.exitCode = 1;
   } catch (error) {
     console.error("[snapshots] generation failed:", error);
