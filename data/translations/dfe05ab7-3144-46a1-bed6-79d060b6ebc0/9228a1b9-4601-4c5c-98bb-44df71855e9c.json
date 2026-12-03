@@ -4,7 +4,7 @@
   "categoryUuid": "9228a1b9-4601-4c5c-98bb-44df71855e9c",
   "categorySlug": "business",
   "model": "gemini-3.1-flash-lite",
-  "createdAt": "2026-12-03T12:39:19.295Z",
+  "createdAt": "2026-12-03T12:49:40.744Z",
   "stories": {
     "8ed5461f-8294-4e79-91b2-458f771cdae8": {
       "title": "버크셔 해서웨이 주가, 에이블 체제 평가 속 보합세",
@@ -231,20 +231,28 @@
       "timeline[1].content": "백악관 관계자들이 엔비디아 이사회에 연락한 후 황 CEO 복귀 [tienphong.vn#1][cnbc.com#1]",
       "timeline[2].content": "황 CEO, 하원 두 개 위원회와의 비공개 세션에서 질의 응답 [cnbc.com#1][tienphong.vn#1]",
       "timeline[3].content": "황 CEO, 워싱턴에서 열린 엔비디아 GTC 컨퍼런스에 예고 없이 등장 [businessinsider.com#1][cnbc.com#1]"
+    },
+    "ce510976-eb83-48cc-91ff-270cbe9b4ec6": {
+      "title": "트럼프 일가 후원 암호화폐 기업 토큰, 2025년 고점 대비 97% 급락",
+      "short_summary": "도널드 트럼프 대통령과 그의 일가가 후원하는 암호화폐 기업 월드 리버티 파이낸셜(World Liberty Financial)의 WLFI 토큰이 주말 사이 24시간 만에 가치가 절반 이상 하락하며 월요일 1.2센트라는 사상 최저치를 기록했다. 해당 토큰은 2025년 고점 대비 97% 가까이 폭락했으며, 투자자들은 약 18억 4천만 달러의 손실을 본 것으로 추산된다[blick.ch#1][lemonde.fr#1]. 또한 이 기업은 암호화폐 보유 자산과 연계된 대출을 지원하기 위해 현금을 확보해야 한다는 압박을 받고 있으며, 전반적인 시장 침체로 인해 디지털 자산 가격도 하락세를 보이고 있다[audacy.com#1][blick.ch#1].",
+      "quote": "그 뒤에는 아무것도 없습니다. 더 많은 사람이 구매를 원할 때만 가치가 오를 수 있습니다.",
+      "quote_attribution": "오데이시(Audacy)",
+      "business_angle_text": "관련 보도들은 투자자들의 손실과 트럼프 일가의 암호화폐 수익을 다루고 있으나, 트럼프 일가가 투자자들과 동일한 수준의 손실을 보았다는 점은 입증하지 못하고 있다[lemonde.fr#1][audacy.com#1].",
+      "talking_points[0]": "대출 압박: 암호화폐 연구원 몰리 화이트(Molly White)는 해당 기업이 WLFI 담보 대출을 안정화하고 청산을 피하기 위해 약 2천만 달러 규모의 이더리움을 손실을 감수하고 매각했다고 밝혔다[audacy.com#1].",
+      "talking_points[1]": "스테이블코인 하락: 월드 리버티의 USD1 스테이블코인이 일시적으로 94센트까지 떨어졌다가 다시 의도된 1달러 가치를 회복했다[audacy.com#1][blick.ch#1].",
+      "talking_points[2]": "미디어 부채: 트럼프와 관련된 별도의 기업인 트럼프 미디어 & 테크놀로지 그룹(Trump Media & Technology Group)은 비트코인 매입을 위해 차입한 자금으로 인해 약 9억 달러에 달하는 상환 압박을 받고 있으며, 일부 보유 자산을 매각하고 4억 5천만 달러의 신규 대출을 받았다[blick.ch#1].",
+      "perspectives[0].text": "암호화폐 연구원 몰리 화이트: 화이트는 월드 리버티가 가용 현금을 보유하고 있음에도 왜 매입가보다 낮은 가격에 암호화폐를 계속 매각하는지 의문을 제기했다[audacy.com#1].",
+      "perspectives[1].text": "암호화폐 억만장자이자 월드 리버티 투자자인 저스틴 선(Justin Sun): 회사에 최소 4천 5백만 달러를 투자한 선은 경영진의 불투명한 대출 거래를 비판하며, 암호화폐 거래소들에 WLFI와 USD1의 거래를 중단할 것을 촉구했다[blick.ch#1].",
+      "perspectives[2].text": "암호화폐 전문가 다니엘 디머스(Daniel Diemers): 디머스는 토큰 가치 하락의 원인으로 암호화폐 시장의 약세와 미국의 정치적 우려를 꼽으며, 트럼프가 1~2년 전만큼 확고한 입지를 다진 것으로 보이지 않는다고 평가했다[blick.ch#1]."
     }
   },
   "stats": {
     "storyCount": 12,
-    "translated": 11,
-    "failedStoryIds": [
-      {
-        "id": "ce510976-eb83-48cc-91ff-270cbe9b4ec6",
-        "reason": "retry_exhausted"
-      }
-    ],
+    "translated": 12,
+    "failedStoryIds": [],
     "tokens": {
-      "in": 15462,
-      "out": 19407
+      "in": 16360,
+      "out": 20442
     }
   }
 }

@@ -4,7 +4,7 @@
   "categoryUuid": "44f5b56c-c039-492b-9726-6f62fd4a5aae",
   "categorySlug": "usa",
   "model": "gemini-3.1-flash-lite",
-  "createdAt": "2026-12-03T12:33:56.210Z",
+  "createdAt": "2026-12-03T12:49:21.725Z",
   "stories": {
     "4c90d820-5cad-4c71-b265-a3a053152057": {
       "title": "미 대법원, AR-15 금지 조치 변론 후 의견 갈려",
@@ -239,20 +239,36 @@
       "suggested_qna[0].answer": "롤린스는 해당 정의가 학교 급식에 영향을 미치기까지는 아마 1~2년 정도 더 걸릴 것이라고 말했다[krdo.com#1].",
       "suggested_qna[1].question": "얼마나 많은 아동이 해당 프로그램을 통해 급식을 제공받는가?",
       "suggested_qna[1].answer": "약 3천만 명의 아동이 학교 점심을, 약 1천5백만 명의 아동이 학교 아침을 제공받는다[krdo.com#1]."
+    },
+    "99679b80-0825-454d-8568-b67af79e3102": {
+      "title": "미 육군, 법원 판결에 따라 포트 후드 총살형 집행 12월 5일로 재조정",
+      "short_summary": "2009년 포트 후드 총기 난사 사건의 피해자 유가족과 부상자들은 미 육군이 전 육군 소령 니달 하산(Nidal Hasan)의 사형 집행일을 미국 중부 시간 기준 12월 5일 토요일 오후 1시로 변경함에 따라 여행 일정을 다시 조정하고 있다. 애덤 텔(Adam Telle) 육군 장관 대행은 이번 이틀간의 연기가 법원 절차를 위한 시간 확보와 생존자 및 유가족들이 텍사스주 포트 후드로 이동할 수 있도록 하기 위함이라고 밝혔다. 앞서 판사의 집행 중단 명령으로 일부는 항공편과 호텔 예약을 미뤄야 했다[texastribune.org#1][clickondetroit.com#1][cbsnews.com#1]. 이번 변경은 연방 항소법원이 집행 중단 명령을 해제하여 군 당국이 형을 집행할 수 있는 길이 열리면서 이루어졌다. 포트 후드에서 13명을 살해한 혐의로 유죄 판결을 받은 하산은 자신의 형량에 대한 연방 차원의 재심을 청구하며 미 연방 대법원에 사형 집행 중지를 요청한 상태다[thehill.com#1][cbsnews.com#1][krdo.com#2]. 하산의 변호인단은 연방 인신보호영장(habeas) 심사 없이 사형을 집행하는 것은 현대 사형제 시대에 전례가 없는 일이라고 주장한다. 육군은 연방 대법원이 긴급 상고를 검토하는 동안 토요일 집행 일정을 그대로 진행할 예정이다[clickondetroit.com#1][krdo.com#2][theguardian.com#1].",
+      "quote": "지쳤지만, 안도감이 든다.",
+      "quote_attribution": "텍사스 트리뷴(Texas Tribune)",
+      "location": "미국 텍사스주 킬린",
+      "historical_background": "미군이 마지막으로 사형을 집행한 것은 1961년이었으며, 제2차 세계대전 이후 총살형을 집행한 사례는 없다[texastribune.org#1][cbsnews.com#1].",
+      "talking_points[0]": "피해자 참석: 법무부는 항소법원에 집행 중단으로 계획에 차질이 생기기 전 이미 71명의 피해자가 사형 집행을 참관하기 위해 텍사스에 도착했거나 이동 중이었다고 밝혔다[theguardian.com#1].",
+      "talking_points[1]": "법적 기한: 지방법원 판사의 명령에 따라 하산은 2027년 6월 1일까지 연방 인신보호영장 청구서를 제출할 수 있었다. 항소심 재판부는 집행 중단 명령을 파기하면서 해당 기한을 삭제했다[tpr.org#1][aa.com.tr#1].",
+      "talking_points[2]": "생존자 반응: 2009년 공격 당시 임신 9개월이었던 생존자 줄리아 윌슨(Julia Wilson)은 불확실한 상황이 신체적, 정신적으로 영향을 미치고 있다고 토로했다[perthnow.com.au#1].",
+      "perspectives[0].text": "미 법무부: 검찰은 하산이 구제를 요청하기까지 너무 오랜 시간을 지체했으며, 사형 집행을 연기하는 것은 참관을 계획했던 피해자 유가족과 부상당한 생존자들에게 피해를 줄 것이라고 주장했다[texastribune.org#1][boston.com#1].",
+      "perspectives[1].text": "브레너 피셀(Brenner Fissell): 빌라노바 대학교 법학 교수이자 군사법 전문가인 그는 항소법원이 하산의 인신보호영장 청구 계획을 초기 부수적 검토가 아닌 후기 단계의 사형 집행 방식에 대한 이의 제기로 간주함으로써 기준을 잘못 적용했다고 지적했다[texastribune.org#1].",
+      "perspectives[2].text": "마리카이 디크로우(Marikay DeCrow): 그녀의 남편인 저스틴 디크로우(Justin DeCrow) 상사는 이번 공격으로 사망했다. 그녀는 하산의 최종 상고를 지켜보고 있다며, 현재 상황을 '기다림의 게임'이라고 표현했다[wcnc.com#1][texastribune.org#1].",
+      "timeline[0].content": "하산이 포트 후드의 장병 준비 처리 센터(Soldier Readiness Processing Center)에서 총기를 난사했다[theguardian.com#1][lemonde.fr#1].",
+      "timeline[1].content": "군사 배심원단이 하산에게 13건의 계획적 살인 혐의로 유죄를 평결하고 사형을 선고했다[airforcetimes.com#1].",
+      "timeline[2].content": "하산의 변호인단이 연방 인신보호영장 심사를 위해 집행 정지를 요청했다[mediafax.ro#1].",
+      "timeline[3].content": "앤서니 매티비(Anthony Mattivi) 판사가 사형 집행을 중단시키고 인신보호영장 제출 기한을 설정했다[aa.com.tr#1][tpr.org#1].",
+      "timeline[4].content": "항소심 재판부는 하산이 의도한 청구 내용으로 승소할 가능성이 높다는 점을 강력하게 입증하지 못했다고 밝혔다[cbsnews.com#1][texastribune.org#1].",
+      "primary_image.caption": "2009년 11월 텍사스주 포트 후드에서 13명을 살해하고 31명을 다치게 한 혐의를 받는 니달 하산이 벨 카운티 보안관 사무실에서 촬영된 날짜 미상의 사진에 담겨 있다 - (로이터)",
+      "secondary_image.caption": "2026년 11월 24일 화요일 저녁, 텍사스주 킬린에 있는 포트 후드 11월 5일 추모비의 모습. (AP 사진/토니 구티에레즈)"
     }
   },
   "stats": {
     "storyCount": 12,
-    "translated": 11,
-    "failedStoryIds": [
-      {
-        "id": "99679b80-0825-454d-8568-b67af79e3102",
-        "reason": "retry_exhausted"
-      }
-    ],
+    "translated": 12,
+    "failedStoryIds": [],
     "tokens": {
-      "in": 14653,
-      "out": 18263
+      "in": 16040,
+      "out": 20022
     }
   }
 }
