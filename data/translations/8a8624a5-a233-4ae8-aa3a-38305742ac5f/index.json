@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "batchId": "8a8624a5-a233-4ae8-aa3a-38305742ac5f",
+  "updatedAt": "2026-12-04T19:07:39.610Z",
+  "categories": {
+    "f00d46c3-e97b-4ba6-8f3e-a608c2ece960": {
+      "slug": "world",
+      "status": "ok",
+      "storyCount": 12,
+      "translated": 11,
+      "failed": 1,
+      "tokens": {
+        "in": 16511,
+        "out": 21307
+      }
+    },
+    "d1034a54-cc43-4a13-9d31-aaab129f3eb7": {
+      "slug": "business",
+      "status": "ok",
+      "storyCount": 12,
+      "translated": 12,
+      "failed": 0,
+      "tokens": {
+        "in": 16996,
+        "out": 21447
+      }
+    },
+    "247eabb7-3d1c-4e1f-8832-3e94b1c8d36f": {
+      "slug": "ai",
+      "status": "ok",
+      "storyCount": 12,
+      "translated": 12,
+      "failed": 0,
+      "tokens": {
+        "in": 17564,
+        "out": 22982
+      }
+    },
+    "0334bb20-badb-493b-af01-bda72cc755ce": {
+      "slug": "usa",
+      "status": "ok",
+      "storyCount": 12,
+      "translated": 12,
+      "failed": 0,
+      "tokens": {
+        "in": 15332,
+        "out": 19437
+      }
+    },
+    "4ff0db86-3ede-4313-b15a-0e51d8ee65ae": {
+      "slug": "tech",
+      "status": "ok",
+      "storyCount": 12,
+      "translated": 12,
+      "failed": 0,
+      "tokens": {
+        "in": 16700,
+        "out": 20810
+      }
+    },
+    "263f1c57-d3bf-434b-aa95-036d6f4c680f": {
+      "slug": "science",
+      "status": "ok",
+      "storyCount": 12,
+      "translated": 10,
+      "failed": 2,
+      "tokens": {
+        "in": 12845,
+        "out": 15709
+      }
+    }
+  },
+  "chaos": {
+    "status": "ok"
+  },
+  "run": {
+    "attempted": 72,
+    "failed": 3,
+    "failureRatePct": 4.166666666666666,
+    "unresolvedSlugs": []
+  }
+}
