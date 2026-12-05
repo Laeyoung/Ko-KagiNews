@@ -5,6 +5,7 @@ import { displaySettings, languageSettings, settingsModalState } from '$lib/data
 import { kiteDB } from '$lib/db/dexie';
 import { batchNotificationService } from '$lib/services/batchNotificationService';
 import { dataReloadService } from '$lib/services/dataService';
+import { invalidateStaticManifest } from '$lib/services/staticStories';
 import { type NavigationParams, UrlNavigationService } from '$lib/services/urlNavigationService';
 import { categoryMetadataStore } from '$lib/stores/categoryMetadata.svelte';
 import { timeTravel } from '$lib/stores/timeTravel.svelte';
@@ -110,6 +111,7 @@ export function usePageSetup(options: PageSetupOptions) {
 		// Register data reload callback
 		dataReloadService.beforeReload(() => {
 			console.log('[UI] Data reload starting - showing loading indicator');
+			invalidateStaticManifest();
 			options.setIsLoadingCategory(true);
 		});
 
