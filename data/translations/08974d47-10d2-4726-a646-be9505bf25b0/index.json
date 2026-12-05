@@ -1,11 +1,11 @@
 {
   "version": 1,
   "batchId": "08974d47-10d2-4726-a646-be9505bf25b0",
-  "updatedAt": "2026-12-05T18:49:19.841Z",
+  "updatedAt": "2026-12-05T18:58:48.621Z",
   "categories": {
     "306905f9-b846-4377-b2b3-25202dcf390b": {
       "slug": "tech",
-      "status": "ok",
+      "status": "skipped",
       "storyCount": 12,
       "translated": 12,
       "failed": 0,
@@ -38,7 +38,7 @@
     },
     "219053c8-e99e-4e7c-957c-110521553728": {
       "slug": "business",
-      "status": "ok",
+      "status": "skipped",
       "storyCount": 12,
       "translated": 12,
       "failed": 0,
@@ -71,12 +71,12 @@
     }
   },
   "chaos": {
-    "status": "ok"
+    "status": "skipped"
   },
   "run": {
-    "attempted": 72,
+    "attempted": 5,
     "failed": 5,
-    "failureRatePct": 6.944444444444445,
+    "failureRatePct": null,
     "unresolvedSlugs": []
   }
 }
