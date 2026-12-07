@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "batchId": "de60e489-51bf-4b71-b402-f394e9b72078",
+  "categoryUuid": "6e861748-abb8-49b5-90b9-7d478035fced",
+  "categorySlug": "science",
+  "model": "gemini-3.1-flash-lite",
+  "createdAt": "2026-12-07T23:49:00.729Z",
+  "stories": {
+    "405b1360-d83f-4e4c-971d-ae325107da58": {
+      "title": "NASA, 로만 우주 망원경 첫 이미지 공개 예정",
+      "short_summary": "NASA는 12월 7일 20시 30분(UTC 기준) 낸시 그레이스 로만 우주 망원경(Nancy Grace Roman Space Telescope)의 첫 과학 관측 이미지를 공개할 예정이다. 이를 통해 대중은 우주를 파노라마로 담아낸 이 관측소의 첫 모습을 보게 된다[sciencealert.com#1][inquirer.net#1][dawn.com#1]. 로만 망원경은 넓은 하늘 영역을 지도화하고 암흑 에너지, 암흑 물질, 태양계 외부 행성을 조사하도록 설계되었으며, 시야각은 허블(Hubble)보다 100배 이상 넓다[inquirer.net#1][dawn.com#1][sudouest.fr#1]. 이 망원경은 8월 30일 스페이스X(SpaceX)의 팰컨 헤비(Falcon Heavy) 로켓에 실려 발사되었으며, 약 3개월간의 여정 끝에 태양-지구 L2 지점에 도달하여 장비를 켜고 보정을 마쳤다[inquirer.net#1][dawn.com#1]. NASA는 새 이미지를 미리 공개하지는 않았으나, 이를 깊고 광활한 파노라마 뷰라고 설명했다. NASA는 샌프란시스코에서 열리는 미국지구물리학회(AGU) 연례 회의에서 해당 이미지를 공개할 계획이다[sciencealert.com#1][inquirer.net#1].",
+      "quote": "이것은 인류가 지금까지 제작한 것 중 가장 큰 천체 목록이 될 것이며, 우리와 같은 태양계가 얼마나 흔한지 이해하는 데 도움을 줄 것이다.",
+      "quote_attribution": "Inquirer.net",
+      "location": "미국 캘리포니아주 샌프란시스코",
+      "talking_points[0]": "조사 목표: 로만 망원경은 수천 개의 외계 행성과 수만 개의 초신성을 발견할 것으로 기대된다[inquirer.net#1][dawn.com#1][sudouest.fr#1].",
+      "talking_points[1]": "픽셀 프로젝트: NASA는 대중이 이미지 속 픽셀 하나를 선택하면 나중에 해당 하늘 영역을 설명하는 디지털 트레이딩 카드를 받을 수 있도록 하고 있다[inquirer.net#1][dawn.com#1][sciencealert.com#1].",
+      "talking_points[2]": "개발 비용: 쉬드 우에스트(Sud Ouest) 보도에 따르면, 이 망원경은 개발에 10년 이상이 소요되었으며 40억 달러 이상의 비용이 투입되었다[sudouest.fr#1].",
+      "talking_points[3]": "공개 전시: 헌츠빌에 위치한 미국 우주 로켓 센터(U.S. Space & Rocket Center)는 인튜이티브 플라네타륨(INTUITIVE Planetarium)의 67피트 돔 스크린을 통해 해당 이미지를 상영할 계획이다[whnt.com#1].",
+      "technical_details[0]": "광학 설계: 로만 망원경의 주경은 지름 2.4미터로, 허블 망원경과 동일한 크기이다[sciencealert.com#1].",
+      "technical_details[1]": "조사 속도: 로만 망원경은 허블보다 최대 1,000배 빠르게 하늘을 조사할 수 있다. 가시광선과 근적외선으로 관측하며, 반복적인 광역 이미징이 가능하다[sciencealert.com#1][inquirer.net#1].",
+      "scientific_significance[0]": "우주 구성: 암흑 물질과 암흑 에너지는 우주의 약 95%를 차지하는 것으로 추정되지만, 그 본질은 여전히 밝혀지지 않았다[inquirer.net#1][dawn.com#1].",
+      "scientific_significance[1]": "과거 탐구: 로만 망원경의 적외선 관측은 수십억 년 전 천체에서 방출된 빛을 포착할 수 있어, 과학자들에게 우주의 먼 과거에 대한 데이터를 제공한다[inquirer.net#1][dawn.com#1][sudouest.fr#1].",
+      "primary_image.caption": "NASA가 공유한 낸시 그레이스 로만 망원경을 묘사한 영상의 스크린샷. — X/NASARoman"
+    },
+    "8d4e477f-5554-4378-ad88-c91cb8a4eb0d": {
+      "title": "크리스마스 슈퍼문, 2018년 이후 지구와 가장 가까워진다",
+      "short_summary": "크리스마스 이브의 보름달은 2018년 1월 이후 지구와 가장 가까운 거리에 위치할 것으로 예상된다[fox5sandiego.com#1]. 달은 12월 24일 01:28 UTC에 보름달이 되며, 지구와 가장 가까운 지점인 근지점에는 08:30 UTC에 도달하는데, 이때 거리는 약 221,667마일이 될 것이다[stirileprotv.ro#1][fox5sandiego.com#1]. 쌍둥이자리 유성우는 12월 14일에 절정을 이룰 것으로 예보되었다[bbc.co.uk#1][gulfcoastnewsnow.com#1]. 전통적으로 '콜드 문(Cold Moon)'이라 불리는 12월의 보름달은 12월 24일과 25일에 거의 꽉 찬 모습으로 보일 것이나, 비교 대상이 없으면 겉보기 크기 차이를 알아차리기 어려울 수 있다[jauns.lv#1]. 12월의 보름달은 11월에 이어 4번 연속으로 나타나는 슈퍼문 중 두 번째이며, 1월의 '울프 문(Wolf Moon)'으로 이어진다[bbc.co.uk#1]. 이달의 다른 천문 현상으로는 12월 21일 동지와 12월 22일경 절정을 맞는 작은곰자리 유성우가 있다[bbc.co.uk#1][gulfcoastnewsnow.com#1].",
+      "historical_background": "크리스마스에 보름달이 뜬 것은 2015년이 마지막이었으며, 그 이전에는 1977년에 발생했다. 다음번 크리스마스 보름달은 2034년에 예상된다[jauns.lv#1].",
+      "talking_points[0]": "관측 조건: 루마니아 부쿠레슈티에서는 12월 24일 오후 4시 56분경 달이 뜰 것으로 예보되었다. 일몰 직후 동쪽 지평선이 맑으면 달을 볼 수 있으나, 달이 매우 밝아 주변 별들을 관측하기는 어려울 것이다[stirileprotv.ro#1].",
+      "talking_points[1]": "시각적 효과: 달은 익숙한 물체 옆에서 뜰 때 특히 커 보일 수 있다. '달 착시(moon illusion)'라고 불리는 이 현상은 달의 물리적 크기 변화가 아닌 인식의 차이에서 비롯된다[fox5sandiego.com#1][stirileprotv.ro#1].",
+      "talking_points[2]": "달의 명칭: 12월 보름달을 일컫는 다른 전통적인 이름으로는 '윈터 메이커 문(Winter Maker Moon)', '리틀 스피릿 문(Little Spirit Moon)', '태양이 휴식을 위해 집으로 돌아갔을 때의 달(Moon When the Sun Has Traveled Home to Rest)' 등이 보고되었다[gulfcoastnewsnow.com#1].",
+      "talking_points[3]": "2027년 초: 목성은 2월 11일, 화성은 2월 19일에 충(opposition)에 도달하며, 두 행성 모두 육안으로 관측 가능할 것이다[bbc.co.uk#1].",
+      "timeline[0].content": "원지점에서 발생하는 그믐달은 더 어두운 밤하늘을 만들 것으로 예상된다[gulfcoastnewsnow.com#1]",
+      "timeline[1].content": "작은곰자리 유성우는 시간당 약 5~10개의 유성을 발생시킬 것으로 예상된다[bbc.co.uk#1]",
+      "timeline[2].content": "금성이 새벽 하늘에서 최대 서방 이각에 도달한다[bbc.co.uk#1]",
+      "timeline[3].content": "사분의자리 유성우가 영국 상공에서 절정을 이룰 것으로 예보되었다[bbc.co.uk#1]",
+      "timeline[4].content": "1월의 울프 문이 12월의 슈퍼문 뒤를 잇는다[bbc.co.uk#1]",
+      "timeline[5].content": "스노우 문(Snow Moon)이 겨울 슈퍼문 행렬을 마무리한다[bbc.co.uk#1]",
+      "suggested_qna[0].question": "밝은 달이 그날 밤 다른 천체 관측에 영향을 줄까?",
+      "suggested_qna[0].answer": "밝은 달에도 불구하고 카스토르(Castor)와 폴룩스(Pollux), 그리고 오리온자리는 계속 보일 것이다[stirileprotv.ro#1]."
+    },
+    "e5d51e61-a04b-4565-9ac2-e78dd97d5987": {
+      "title": "천문학자, 지구와 더 가까운 블랙홀 후보로 Gaia BH27 제안",
+      "short_summary": "캘리포니아 공과대학교(Caltech)의 천문학자 카림 엘-배드리(Kareem El-Badry)는 지구에서 약 420광년 떨어진 블랙홀 후보 Gaia BH27을 제안했다. 이는 유럽우주국(ESA)의 새로운 가이아(Gaia) 별 지도에서 650광년 떨어진 것으로 확인된 Gaia BH21보다 지구에 더 가까운 거리다 [livescience.com#1][thanhnien.vn#1]. 엘-배드리는 12월 3일 해당 주장을 게시했으나, 이 논문은 동료 평가를 거치지 않았으며 Gaia BH27의 상태는 아직 확인되지 않았다 [livescience.com#1]. 이 후보는 유럽우주국이 28억 개의 별과 기타 천체를 매핑한 가이아 데이터 릴리스 4(Gaia Data Release 4)를 공개한 이후 보고되었다. 해당 데이터 세트에는 가이아가 동반성(companion star)에 미치는 중력 효과를 통해 탐지한 23개의 새로 확인된 휴면 블랙홀이 포함되어 있다 [phys.org#1][livescience.com#1]. 임무의 남은 관측치를 포함하는 가이아의 마지막 주요 데이터 릴리스는 2030년 말까지 발표될 예정이다 [newspaceeconomy.ca#1].",
+      "quote": "수백만 광년 떨어져 있음에도 불구하고, 이번 새로운 측정값을 통해 안드로메다 은하와 삼각형자리 은하의 회전을 관측할 수 있다는 점은 놀랍다.",
+      "quote_attribution": "Phys.org",
+      "talking_points[0]": "추가 후보: 가이아 데이터 릴리스 4는 추가 연구가 필요한 111개의 휴면 블랙홀 후보를 추가로 나열하고 있다 [livescience.com#1].",
+      "talking_points[1]": "백색왜성 시스템: 유럽우주국 과학자들에 따르면 Gaia BH21은 백색왜성 동반성을 가지고 있어, 최초로 확인된 블랙홀-백색왜성 시스템이 되었다 [livescience.com#1].",
+      "talking_points[2]": "은하 구조: 가이아 데이터는 별들이 소마젤란 은하(Small Magellanic Cloud) 중심부에서 바깥쪽으로 이동하고 있음을 보여주며, 대마젤란 은하(Large Magellanic Cloud)가 휘어진 원반 형태임을 확인해 준다 [phys.org#1].",
+      "technical_details[0]": "이미지 처리: 가이아는 10년이 조금 넘는 기간 동안 2조 개 이상의 작은 디지털 이미지를 수집했으며, 이를 일관된 3차원 지도로 변환하는 데 상당한 컴퓨팅 작업이 필요했다 [phys.org#1].",
+      "technical_details[1]": "관측 기준: 데이터 릴리스 4는 2014년 7월부터 2020년 1월까지 66개월간의 가이아 관측 데이터를 사용했으며, 데이터 세트 규모는 400테라바이트를 초과한다 [vrtnws.be#1][newspaceeconomy.ca#1].",
+      "scientific_significance[0]": "기록적인 질량: 가이아 데이터 릴리스 4에는 태양 질량의 37배로 추정되는 휴면 항성 질량 블랙홀이 포함되어 있으며, 이는 이번 릴리스에서 보고된 동종 블랙홀 중 가장 거대하다 [newspaceeconomy.ca#1].",
+      "scientific_significance[1]": "외계행성 조사: 이번 릴리스에는 목성보다 질량이 큰 온대 외계행성 후보 수천 개가 포함되어 있으며, 이 중 수백 개는 비공식적으로 확인되었다 [newspaceeconomy.ca#1].",
+      "timeline[0].content": "가이아, 별을 매핑하고 그 움직임을 측정하기 위해 발사됨 [phys.org#1]",
+      "timeline[1].content": "가이아, 데이터 릴리스 4에 사용된 관측치를 수집함 [vrtnws.be#1]",
+      "timeline[2].content": "엘-배드리, 동료 평가를 거치지 않은 Gaia BH27 논문을 게시함 [livescience.com#1]",
+      "timeline[3].content": "가이아의 마지막 주요 데이터 릴리스가 연말까지 발표될 예정임 [newspaceeconomy.ca#1]"
+    },
+    "e72825bc-68f9-48a8-b556-c960a179315c": {
+      "title": "태평양발 온난 기류로 누나부트 기온 평년보다 20도 상승",
+      "short_summary": "이번 주 태평양에서 유입되는 온난 기류의 영향으로 누나부트 일부 지역의 기온이 평년보다 최대 20도까지 오를 것으로 예보되었다. 12월 8일~9일 화요일과 수요일에는 이칼루이트와 배핀섬에서 일일 최고 기온 기록이 경신될 가능성이 있다[theweathernetwork.com#1]. 이칼루이트의 12월 초 평년 최고 기온은 약 -20°C이다[theweathernetwork.com#1]. 온난 기류는 상층 기압능을 따라 북상할 것으로 예상되며, 캐나다 전역의 기온은 평년보다 높은 수준을 유지할 전망이다[theweathernetwork.com#1]. 위스콘신주 매디슨의 기상 예보관들은 이번 주 최고 기온이 화씨 40도대를 기록해 평년보다 5~10도 높을 것으로 내다봤으며, 목요일에는 비나 눈이 내릴 수 있으나 적설량은 없을 것으로 예상된다[channel3000.com#1].",
+      "talking_points[0]": "기상 상황: 북극으로 향하는 태평양발 습기 기류는 미국 내 강력한 폭풍과 캐나다 동부의 강풍을 동반한 비의 원인이 되기도 했다[theweathernetwork.com#1].",
+      "talking_points[1]": "매디슨 예보: 월요일은 화창하고 최고 기온은 화씨 40도 안팎이 될 것으로 예상된다. 월요일 밤에는 안개가 짙게 끼면서 지역 보도에 빙판길이 생길 수 있다[channel3000.com#1].",
+      "technical_details[0]": "기온 편차: 누나부트는 12월 7일부터 12월 12일 사이 전 세계에서 평년 대비 기온 상승 폭이 가장 클 것으로 예보되었다[theweathernetwork.com#1]."
+    },
+    "31cfcfce-e2f3-4062-ab06-c790f45ec75f": {
+      "title": "WMO, 강력한 엘니뇨로 2027년까지 홍수와 가뭄 우려 경고",
+      "short_summary": "세계기상기구(WMO)는 1950년 관측 이래 가장 강력한 엘니뇨가 12월이나 1월에 정점에 달할 것으로 예상되며, 2027년 3월까지 지속될 가능성이 매우 높다고 밝혔다. 이는 기온 상승과 함께 일부 지역의 홍수, 다른 지역의 가뭄을 초래할 전망이다 [newzimbabwe.com#1]. WMO는 2027년이 더 더워질 것으로 내다보고 있으며, 기후 과학자 제프리 샤먼(Jeffrey Shaman)이 인용한 연구진은 엘니뇨와 관련된 지구 기온 상승이 이듬해까지 이어질 수 있다고 경고했다 [wane.com#1][abc27.com#1][newzimbabwe.com#1]. 과학 저널 '사이언스(Science)'에 실린 연구에 따르면 엘니뇨는 산업화 이전보다 36% 이상 강력해졌으며, 지난 40년간 16% 증가했다. 주저자인 줄리아 콜(Julia Cole)은 이러한 증가세가 인간 활동에 의한 지구 온난화와 밀접하게 연관되어 있다고 설명했다 [wane.com#1][abc27.com#1]. WMO는 지역별 영향과 예보 신뢰도는 차이가 있을 것이며, 각국 정부와 구호 단체들이 대비를 시작했다고 전했다 [newzimbabwe.com#1].",
+      "quote": "우리는 유례없는 강도의 엘니뇨에 직면해 있으며, 이 엘니뇨는 피해를 줄 것이다. 이미 피해는 시작되었다.",
+      "quote_attribution": "뉴 짐바브웨(New Zimbabwe)",
+      "historical_background": "2026년 7월은 미국 본토에서 관측 사상 가장 더운 달이었으며, 8월은 전 세계적으로 가장 더운 달로 기록되었다. 유럽 또한 기록적인 폭염을 겪었다 [wane.com#1][abc27.com#1].",
+      "humanitarian_impact": "11월 20일 기준 피지에서는 약 55,000명이 물 부족 사태의 영향을 받았으며, 아프리카 남부 지역에서는 고온 건조한 기후가 농업 생산을 위협하고 있다 [newzimbabwe.com#1].",
+      "talking_points[0]": "태평양 온난화: 적도 중태평양의 해수면 온도는 12월부터 2월까지 평년보다 평균 3.7°C 높을 것으로 예상되며, 이는 2015-16년 엘니뇨 당시 기록된 최고치인 2.6°C를 넘어설 전망이다 [newzimbabwe.com#1].",
+      "talking_points[1]": "지역적 영향: 파나마는 카리브해 연안의 홍수와 함께 14개 강에서 가뭄이 발생했다고 보고했다 [newzimbabwe.com#1].",
+      "talking_points[2]": "대비 계획: 에콰도르와 페루는 홍수 대비책을 도입했으며, 지역 개발 은행은 4개 라틴 아메리카 국가에 신용 한도를 확대했다 [newzimbabwe.com#1].",
+      "technical_details[0]": "지하 열 저장소: 적도 태평양 일부 지역의 수심 아래 물 온도는 평년보다 8°C 이상 높다. WMO는 이 온수 저장소가 엘니뇨 현상을 강화하고 장기화하고 있다고 분석했다 [newzimbabwe.com#1].",
+      "technical_details[1]": "영향 요인: 피해의 심각성은 지역 사회의 노출 정도와 대응 능력에 따라 달라질 것이다 [newzimbabwe.com#1].",
+      "perspectives[0].text": "카말 키쇼어(Kamal Kishore) 유엔 사무총장 재난위험경감 특별대표는 엘니뇨가 약화된 후에도 대비 및 복구 작업이 계속되어야 한다고 강조하며, 2027년 말까지 지속적인 노력을 기울일 것을 촉구했다.",
+      "perspectives[1].text": "해양학자이자 전 미국 해양대기청(NOAA) 청장인 제인 루브첸코(Jane Lubchenco)는 비정상적으로 따뜻한 해수가 기상 패턴을 불안정하게 만들고 식량 안보, 경제적 번영, 해양 생태계를 위협한다고 경고했다.",
+      "timeline[0].content": "예보 센터들이 엘니뇨 발생을 확인했다 [newzimbabwe.com#1]",
+      "timeline[1].content": "짐바브웨가 가뭄 대비 계획을 승인했다 [newzimbabwe.com#1]",
+      "timeline[2].content": "피지에서 약 55,000명이 물 부족 사태의 영향을 받았다고 보고했다 [newzimbabwe.com#1]",
+      "suggested_qna[0].question": "현재의 엘니뇨는 얼마나 지속될까?",
+      "suggested_qna[0].answer": "WMO는 2027년 3월부터 5월까지 지속될 확률을 80%로 추정하고 있다 [newzimbabwe.com#1]."
+    },
+    "227df739-6d78-4435-bb63-213eaed1b71a": {
+      "title": "중국 톈원 2호, 소행성 샘플 채취 성공… 2027년 지구 귀환 목표",
+      "short_summary": "중국의 우주선 톈원 2호가 지난 12월 5일 지구 근접 소행성 카모오알레와(Kamoʻoalewa)에서 물질을 채취하며, 미국과 일본에 이어 세계 세 번째로 소행성 샘플을 채취한 국가가 되었다 [engadget.com#1][earthsky.org#1][deutschlandfunk.de#1]. 탐사선은 소행성 상공 약 30미터 지점에서 하강하여 표면에 접촉한 뒤 다시 상승했으며, 중국 국가항천국은 자율 항법 기술을 통해 채취 지점을 정확히 정렬했다고 밝혔다 [news18.com#1][LeonardDavid.com#1]. 회수된 물질은 카모오알레와의 기원에 관한 상반된 가설을 검증하는 데 도움을 줄 것으로 보인다. 일부 연구자들은 이 소행성이 달의 파편일 가능성을 제기하는 반면, 다른 연구들은 소행성대에서 왔을 가능성을 시사한다 [earthsky.org#1][deutschlandfunk.de#1]. 톈원 2호는 2027년 4월 소행성을 떠나기 전까지 관측과 샘플링을 계속할 예정이며, 샘플 귀환 캡슐은 2027년 말 지구에 도착할 것으로 예상된다 [engadget.com#1][LeonardDavid.com#1].",
+      "talking_points[0]": "임무 데이터: 탐사선은 샘플 채취 전 고해상도 이미지, 분광 측정값, 열복사 데이터를 수집하여 소행성의 궤도, 자전, 형태 및 표면을 매핑했다 [LeonardDavid.com#1][earthsky.org#1].",
+      "talking_points[1]": "다음 목표: 톈원 2호는 샘플 전달 후, 화성과 목성 사이에 위치하며 때때로 혜성 같은 꼬리를 형성하는 물질을 방출하는 메인 벨트 혜성 311P를 다음 목적지로 삼고 있다 [LeonardDavid.com#1][earthsky.org#1][deutschlandfunk.de#1].",
+      "talking_points[2]": "임무 기간: 톈원 2호는 약 10년간 운영되도록 설계되었다 [LeonardDavid.com#1][deutschlandfunk.de#1].",
+      "technical_details[0]": "접촉 샘플링: 탐사선은 브러시와 고속 가스를 사용하여 표면의 느슨한 물질을 샘플링 장치로 쓸어 담은 뒤, 접촉 후 상승했다 [news18.com#1][LeonardDavid.com#1].",
+      "technical_details[1]": "샘플링 준비: 연구팀은 소행성의 자전을 모니터링하고 샘플링 전략을 정교화했으며, 탐사선 하강 중 지상 시뮬레이션과 비행 제어 테스트를 통해 절차를 검증했다 [LeonardDavid.com#1].",
+      "technical_details[2]": "저중력 운영: 카모오알레와의 매우 약한 중력과 자전 특성으로 인해 탐사선이 안정적으로 접촉하고 정확한 위치를 잡는 데 어려움이 있다 [news18.com#1].",
+      "timeline[0].content": "중국이 첫 소행성 샘플 귀환 임무를 위해 톈원 2호를 발사했다 [LeonardDavid.com#1][earthsky.org#1].",
+      "timeline[1].content": "톈원 2호가 카모오알레와에 도달하여 근접 과학 관측을 시작했다 [engadget.com#1][earthsky.org#1].",
+      "timeline[2].content": "탐사선이 소행성에서 첫 샘플 채취 작업을 성공적으로 수행했다 [news18.com#1][earthsky.org#1].",
+      "timeline[3].content": "톈원 2호가 소행성을 떠나 지구 귀환 여정을 시작할 예정이다 [engadget.com#1][news18.com#1].",
+      "suggested_qna[0].question": "연구자들은 회수된 샘플에서 무엇을 조사할 것인가?",
+      "suggested_qna[0].answer": "연구자들은 샘플의 물리적 특성, 화학적 및 광물학적 구성, 그리고 구조적 특징을 연구할 계획이다 [LeonardDavid.com#1]."
+    }
+  },
+  "stats": {
+    "storyCount": 6,
+    "translated": 6,
+    "failedStoryIds": [],
+    "tokens": {
+      "in": 6333,
+      "out": 7081
+    }
+  }
+}
