@@ -4,7 +4,7 @@
   "categoryUuid": "6af98b6f-8da4-452d-9518-7591312b3386",
   "categorySlug": "business",
   "model": "gemini-3.1-flash-lite",
-  "createdAt": "2026-12-10T00:48:25.093Z",
+  "createdAt": "2026-12-10T03:25:03.310Z",
   "stories": {
     "ad32e20f-58cf-4f8f-93db-69cc39e0e23a": {
       "title": "엔비디아, 메가스피드 칩 사건 심화로 분기 보고서 제출 연기",
@@ -266,20 +266,38 @@
       "timeline[2].content": "오프콤이 규제 대상 플랫폼 최종 목록을 발표할 예정이다 [dawn.com#1].",
       "timeline[3].content": "16세 미만 계정 제한 조치가 시행될 예정이다 [techxplore.com#1][perthnow.com.au#1].",
       "primary_image.caption": "2026년 2월 23일 영국 런던에서 리카즈 로지 고등학교(Ricards Lodge High School) 학생들이 16세 미만 소셜미디어 금지에 대한 생각을 로이터와 인터뷰하며 휴대폰을 들고 포즈를 취하고 있다. — 로이터/자료"
+    },
+    "0bd4b331-696c-46d8-aa19-3a3e90ab728d": {
+      "title": "트럼프 측근, 연준 이사들에 금리 인상 앞두고 인하 압박",
+      "short_summary": "도널드 트럼프 대통령의 측근인 나탈리 하프(Natalie Harp)는 지난 주말 연방준비제도(Fed·연준) 이사회 구성원들에게 이메일을 보내 중앙은행의 금리 결정 회의를 며칠 앞두고 금리 인하를 요구하는 트럼프 대통령의 뜻을 전달했다[cnbc.com#1][seattletimes.com#2]. 트럼프 대통령은 화요일 공개적으로도 같은 주장을 반복하며 미국이 세계에서 가장 낮은 금리를 유지해야 한다고 강조했고, 차입 비용을 낮추면 연간 성장률을 4.3%에서 20%~25%까지 끌어올릴 수 있다고 주장했다[abcnews.com#1][cnbc.com#1]. 연준은 물가 상승률이 목표치인 2%를 상회함에 따라 12월 9일 수요일에 기준금리를 기존 3.75%~4% 범위에서 4%~4.25%로 0.25%포인트 인상할 것으로 널리 예상되었다[cnbc.com#1][cna.com.tw#1]. 10월 근원 물가 상승률은 3.3%를 기록했으며, 3분기 경제 성장률은 연율 4.3%였다. 경제학자들 사이에서는 이러한 물가 압력이 일시적인 충격에 의한 것인지, 아니면 강력한 수요 때문인지에 대해 의견이 갈리고 있다[abcnews.com#1]. 연준은 물가 안정과 최대 고용을 목표로 금리를 결정하는 독립적인 중앙은행이다[cnbc.com#1]. 연준의 결정은 워싱턴 시간으로 수요일 오후에 발표될 예정이었다. 향후 금리 결정은 물가 추이에 따라 달라질 것이며, 추가 인상 속도에 대해서는 경제학자들의 견해가 엇갈리고 있다[seattletimes.com#1][cna.com.tw#1].",
+      "quote": "경제 활동 수준이 추세를 상회한다면 물가 상승률을 목표치로 되돌릴 수 없다.",
+      "quote_attribution": "시애틀 타임스(The Seattle Times)",
+      "historical_background": "연준은 3년 만에 처음으로 9월에 금리를 인상했으나, 케빈 워시(Kevin Warsh) 의장이 물가 상승률이 너무 높다고 언급했음에도 불구하고 10월에는 금리를 동결했다[seattletimes.com#1]. 제롬 파월(Jerome Powell)은 의장직에서 물러난 후에도 이사회에 남아 있다[cnbc.com#1].",
+      "talking_points[0]": "투표 균형: 트럼프 대통령은 연준 이사 7명 중 4명을 임명했다[cnbc.com#1][firstpost.com#1].",
+      "talking_points[1]": "부채 논거: 트럼프 대통령은 금리가 1%포인트 오를 때마다 6,600억 달러의 부채 상환 비용이 추가된다고 주장하며, 고금리가 정부 재정에 위협이 된다고 설명했다[firstpost.com#1].",
+      "talking_points[2]": "정책 분열: 크리스토퍼 월러(Christopher Waller) 연준 이사는 3차례의 금리 인상이 필요할 수 있다고 언급한 반면, 알베르토 무살렘(Alberto Musalem) 세인트루이스 연준 총재는 최대 4차례 인상을 시사했다[abcnews.com#1].",
+      "talking_points[3]": "금리 전망: 시장은 1월과 3월에 추가 인상을 예상했으나, 일부 연준 관계자들은 물가 상황을 평가하기 위해 1월에 금리 인상을 일시 중단할 수 있음을 시사했다[abcnews.com#1][seattletimes.com#1].",
+      "business_angle_points[0]": "연준의 목표치인 2%를 지속적으로 상회하는 물가 상승률은 기업과 가계의 차입 비용을 높게 유지할 수 있다[cnbc.com#1].",
+      "business_angle_points[1]": "근원 물가는 3개월 연속 전월 대비 0.3% 상승했다. 만약 이 속도가 지속된다면 연간 물가 상승률은 연준의 목표치를 크게 웃돌 것이며 차입 비용 하락을 제한할 수 있다[seattletimes.com#1].",
+      "business_angle_points[2]": "보도에서 인용된 경제학자들은 중앙은행의 독립성이 낮은 물가 상승률과 관련이 있다고 지적한다[cnbc.com#1].",
+      "perspectives[0].text": "백악관 관계자: 하프의 이메일에 관한 질문에 익명의 백악관 관계자는 연준이 \"완전히 정치적\"이라며 사실을 직시해야 한다고 말했다[cnbc.com#1].",
+      "perspectives[1].text": "케빈 워시(Kevin Warsh) 연준 의장: 워시 의장은 인준 청문회에서 트럼프 대통령이 낮은 금리를 선호하는 일반적인 대통령의 성향을 공유하고 있지만, 이를 대리인이나 우회적인 방법 없이 매우 공개적으로 표현한다고 말했다[cnbc.com#1].",
+      "perspectives[2].text": "클라우디아 삼(Claudia Sahm) 뉴 센추리 어드바이저스(New Century Advisers) 수석 이코노미스트 겸 전 연준 이코노미스트: 삼은 연준의 접근 방식이 명확하지 않다고 지적하며, 정책 입안자들에게 물가 상승 문제의 규모와 그들이 무엇을 해결하려 하는지 설명할 것을 요구했다[abcnews.com#1].",
+      "perspectives[3].text": "존 윌리엄스(John Williams) 뉴욕 연방준비은행 총재: 윌리엄스 총재는 관세, 에너지 가격, AI 투자의 영향이 줄어들면서 내년에는 물가 상승률이 연준의 목표치인 2%에 근접할 것으로 예상한다면서도, 급격한 조치에 대해서는 경계했다[abcnews.com#1].",
+      "timeline[0].content": "나탈리 하프가 트럼프 대통령의 메시지를 연준 이사들에게 이메일로 발송함[straitstimes.com#1][seattletimes.com#2]",
+      "timeline[1].content": "트럼프 대통령이 트루스 소셜(Truth Social)에 금리 인하 요구를 공개적으로 게시함[straitstimes.com#1][cnbc.com#1]",
+      "timeline[2].content": "연준이 12월 금리 결정 사항을 발표할 예정이었음[cna.com.tw#1][straitstimes.com#1]",
+      "suggested_qna[0].question": "하프의 이메일에는 트럼프 대통령의 요구 외에 무엇이 포함되었는가?",
+      "suggested_qna[0].answer": "미국의 금리와 다른 국가들의 금리를 비교한 도표가 포함되었다[cnbc.com#1][firstpost.com#1]."
     }
   },
   "stats": {
     "storyCount": 12,
-    "translated": 11,
-    "failedStoryIds": [
-      {
-        "id": "0bd4b331-696c-46d8-aa19-3a3e90ab728d",
-        "reason": "retry_exhausted"
-      }
-    ],
+    "translated": 12,
+    "failedStoryIds": [],
     "tokens": {
-      "in": 17263,
-      "out": 22186
+      "in": 21814,
+      "out": 28101
     }
   }
 }
