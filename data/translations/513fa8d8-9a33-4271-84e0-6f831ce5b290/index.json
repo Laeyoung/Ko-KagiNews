@@ -1,7 +1,7 @@
 {
   "version": 1,
   "batchId": "513fa8d8-9a33-4271-84e0-6f831ce5b290",
-  "updatedAt": "2026-12-10T03:26:59.974Z",
+  "updatedAt": "2026-12-10T05:51:26.565Z",
   "categories": {
     "768ab267-bb61-462e-8dca-15c870000caa": {
       "slug": "world",
@@ -38,7 +38,7 @@
     },
     "6af98b6f-8da4-452d-9518-7591312b3386": {
       "slug": "business",
-      "status": "ok",
+      "status": "skipped",
       "storyCount": 12,
       "translated": 12,
       "failed": 0,
@@ -74,7 +74,7 @@
     "status": "skipped"
   },
   "run": {
-    "attempted": 3,
+    "attempted": 2,
     "failed": 2,
     "failureRatePct": null,
     "unresolvedSlugs": []
