@@ -1,7 +1,7 @@
 {
   "version": 1,
   "batchId": "fa960534-ca3b-48e5-bc33-a8e17e2458de",
-  "updatedAt": "2026-12-16T20:01:46.929Z",
+  "updatedAt": "2026-12-16T20:13:34.627Z",
   "categories": {
     "72f578c6-04b6-42a3-860a-edb234b9841b": {
       "slug": "business",
@@ -60,7 +60,7 @@
     },
     "404f4e07-2acd-4031-874a-ab36f19ae7ca": {
       "slug": "science",
-      "status": "ok",
+      "status": "skipped",
       "storyCount": 12,
       "translated": 12,
       "failed": 0,
@@ -74,7 +74,7 @@
     "status": "skipped"
   },
   "run": {
-    "attempted": 2,
+    "attempted": 1,
     "failed": 1,
     "failureRatePct": null,
     "unresolvedSlugs": []
