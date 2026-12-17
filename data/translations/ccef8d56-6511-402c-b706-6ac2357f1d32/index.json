@@ -1,22 +1,22 @@
 {
   "version": 1,
   "batchId": "ccef8d56-6511-402c-b706-6ac2357f1d32",
-  "updatedAt": "2026-12-17T16:44:01.397Z",
+  "updatedAt": "2026-12-17T16:52:53.672Z",
   "categories": {
     "059a485d-1f43-4f56-85ba-fa448e95efc0": {
       "slug": "business",
       "status": "ok",
       "storyCount": 12,
-      "translated": 11,
-      "failed": 1,
+      "translated": 12,
+      "failed": 0,
       "tokens": {
-        "in": 17971,
-        "out": 23370
+        "in": 20034,
+        "out": 26210
       }
     },
     "204fac84-606b-46b0-a736-7b812844d9e4": {
       "slug": "tech",
-      "status": "ok",
+      "status": "skipped",
       "storyCount": 12,
       "translated": 12,
       "failed": 0,
@@ -27,7 +27,7 @@
     },
     "32239b20-bcbe-4bd1-af8c-0f2c0d108f5b": {
       "slug": "ai",
-      "status": "ok",
+      "status": "skipped",
       "storyCount": 12,
       "translated": 12,
       "failed": 0,
@@ -38,7 +38,7 @@
     },
     "ecbda2c5-48ef-4b9c-9d86-e82c023fcfd3": {
       "slug": "science",
-      "status": "ok",
+      "status": "skipped",
       "storyCount": 12,
       "translated": 12,
       "failed": 0,
@@ -49,7 +49,7 @@
     },
     "8365fec8-8df4-4a31-b3b8-26b2424dae0a": {
       "slug": "world",
-      "status": "ok",
+      "status": "skipped",
       "storyCount": 12,
       "translated": 12,
       "failed": 0,
@@ -60,7 +60,7 @@
     },
     "c7955526-6928-462f-bea2-b7cb82c7118b": {
       "slug": "usa",
-      "status": "ok",
+      "status": "skipped",
       "storyCount": 12,
       "translated": 12,
       "failed": 0,
@@ -71,12 +71,12 @@
     }
   },
   "chaos": {
-    "status": "ok"
+    "status": "skipped"
   },
   "run": {
-    "attempted": 72,
-    "failed": 1,
-    "failureRatePct": 1.3888888888888888,
+    "attempted": 1,
+    "failed": 0,
+    "failureRatePct": null,
     "unresolvedSlugs": []
   }
 }

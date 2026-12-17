@@ -4,7 +4,7 @@
   "categoryUuid": "059a485d-1f43-4f56-85ba-fa448e95efc0",
   "categorySlug": "business",
   "model": "gemini-3.1-flash-lite",
-  "createdAt": "2026-12-17T16:36:39.378Z",
+  "createdAt": "2026-12-17T16:52:53.243Z",
   "stories": {
     "cf9f1ad8-f595-4b63-bb91-adfbcf0052bf": {
       "title": "구글, FTC와 10억 달러 합의… 학교에 AI 없는 검색 기능 제공한다",
@@ -277,20 +277,48 @@
       "timeline[3].content": "엔비디아가 SEC 서류를 통해 주주 소송 및 추가 조사 가능성을 공개했다[koreaherald.com#1][nbcnewyork.com#1].",
       "suggested_qna[0].question": "이번 조사는 어떤 투자자 공시 문제를 다루고 있는가?",
       "suggested_qna[0].answer": "수사관들은 엔비디아가 황 CEO의 메가스피드 거래 및 관계에 대해 알고 있었는지, 그리고 해당 정보가 투자자들에게 공시되었어야 했는지 여부를 나타내는 통신 기록을 조사하고 있다[cbsnews.com#1]."
+    },
+    "5812e558-c130-42ff-b13c-c3571931ea87": {
+      "title": "엔비디아 CEO의 추가 폭로로 조사 심화… 주가 반토막",
+      "short_summary": "젠슨 황(Jensen Huang) 엔비디아 최고경영자(CEO)가 12월 10일 열린 하원 정보위원회 비공개 청문회에서 대만인 여성과 슬로베니아인 여성을 포함한 추가적인 외국인들과의 성적 관계를 밝혔다고 증언 내용에 정통한 관계자들이 전했다 [cnbc.com#1][nytimes.com#2][bbc.co.uk#1]. 이 여성들의 신원과 만남의 시점은 아직 불분명하다. 황 CEO의 대변인은 그가 12월 1일 증언했던 '2023년 이후 외국인과 다른 불륜 관계는 없었다'는 진술은 정확하며, 이번 추가 폭로와 모순되지 않는다고 밝혔다 [cnbc.com#1][bbc.co.uk#1]. 인공지능(AI) 칩 제조사인 엔비디아는 자사 칩이 싱가포르 기반 고객사인 메가스피드(Megaspeed)를 통해 중국으로 유출되었는지 여부에 대해서도 조사를 받고 있다. 황 CEO는 불륜 보도 이후 11월 사임했으나, 도널드 트럼프(Donald Trump) 대통령의 압박에 따라 이사회가 그를 복귀시키면서 11일 만에 경영에 복귀했다 [decrypt.co#1][myjoyonline.com#1]. 엔비디아 주가는 10월 고점 대비 약 50% 하락하며 약 2조 9천억 달러의 시가총액이 증발했다 [scmp.com#1][thenationalnews.com#1]. 하워드 러트닉(Howard Lutnick) 미국 상무장관은 12월 17일 상원 은행위원회에 출석해 해당 사건과 관련한 상무부의 역할 및 수출 허가 관리 실태에 대해 증언할 예정이다 [bbc.co.uk#1][euronews.com#1].",
+      "quote": "젠슨 황이 2023년 이후 외국인과 다른 불륜 관계가 없었다고 한 하원 정보위원회 증언은 정확하다. 그의 의회 증언 중 그와 모순되는 내용은 없다.",
+      "quote_attribution": "CNBC",
+      "location": "미국 워싱턴 DC",
+      "historical_background": "앨리스 황(Alice Huang)은 메가스피드의 임원이었다. 엔비디아는 그녀와 젠슨 황의 교류를 CEO가 고객사 임원과 수행하는 업무의 일환인 일반적인 고객 미팅으로 설명했다 [businessinsider.com#1].",
+      "business_angle_text": "모건스탠리(Morgan Stanley)의 조셉 무어(Joseph Moore) 애널리스트는 루빈(Rubin) 시스템을 지역 클라우드 제공업체에 임대하는 방식이 단기적인 하드웨어 매출은 줄일 수 있으나 반복적인 수익을 창출할 수 있다고 분석했다. 그는 AI 컴퓨팅 수요와 루빈을 앞세운 엔비디아의 우위를 근거로 목표 주가 260달러를 유지했다 [scmp.com#1].",
+      "talking_points[0]": "대중국 매출: 엔비디아는 미국 정부가 중국 수출을 허용한 최소 4개 칩 모델의 중국 선적을 중단했다. 현재 분기 매출 전망치에는 중국 대상 데이터센터 컴퓨팅 매출이 제외되어 있다 [scmp.com#1].",
+      "talking_points[1]": "통제 취약점: 엔비디아는 12월 9일 지연 제출한 분기 보고서에서 내부 통제 취약점을 공개했으며, 신원이 밝혀지지 않은 한 고객사와 관련해 중대한 벌금이 부과될 가능성을 경고했다 [thenationalnews.com#1].",
+      "talking_points[2]": "수출 안전장치: 엔비디아는 황 CEO에게 직접 보고하는 최고 규정 준수 책임자(CCO)를 채용하고, 자사 칩의 사용처를 추적하는 소프트웨어를 도입했다 [decrypt.co#1].",
+      "talking_points[3]": "클라우드 약정: 엔비디아는 소규모 클라우드 제공업체들로부터 최대 320억 달러 규모의 컴퓨팅 용량을 구매하기로 약정했으나, 이는 해당 업체들의 자금 조달과 엔비디아의 용량 수용을 조건으로 한다 [scmp.com#1].",
+      "talking_points[4]": "업계 대조: 화요일 종가 기준, 엔비디아는 연간 36% 하락한 반면 PHLX 반도체 지수는 약 25% 상승했다 [scmp.com#1].",
+      "international_reactions[0]": "🇨🇳 중국: 베이징은 앨리스 황이 중국 스파이라는 의혹을 부인하며, 이를 근거 없는 주장으로 중국을 헐뜯기 위한 시도라고 비판했다 [businessinsider.com#1][myjoyonline.com#1].",
+      "technical_details[0]": "추론 칩: 중단된 대중국 선적 물량에는 L20과 3종의 RTX Pro 모델이 포함되어 있으며, 이 제품들은 주로 훈련된 AI 모델을 실행하는 과정인 '추론'에 사용된다 [scmp.com#1].",
+      "business_angle_points[0]": "화요일 종가 기준 엔비디아의 주가수익비율(PER)은 12.8배로, 10월 고점 당시의 약 30배에서 하락했으며, 차기 회계연도 예상 수익 기준으로는 7.2배 수준이다 [scmp.com#1].",
+      "business_angle_points[1]": "애널리스트들은 엔비디아의 차기 회계연도 매출이 71.5% 증가한 7,258억 달러에 달하고, 주당순이익(EPS)은 약 72% 상승할 것으로 전망했다 [scmp.com#1].",
+      "industry_impact[0]": "AI 칩 수출: 미국 상원의원 4명은 하워드 러트닉 상무장관에게 중국이나 동남아시아 중개업체로 향하는 엔비디아 칩 및 서버에 대한 유효 수출 허가를 취소하거나 정지할 것을 요구했으며, 이는 지역 공급망을 교란할 수 있는 조치다 [scmp.com#1].",
+      "perspectives[0].text": "하원 의원들: 의원들은 황 CEO의 관계와 기기 관리 방식이 그를 협박이나 외국 정보기관의 영향력에 노출시켰는지, 그리고 위원회에 제출한 설명이 일관성이 있는지 조사하고 있다.",
+      "perspectives[1].text": "도널드 트럼프 대통령: 트럼프 대통령은 엔비디아의 문제가 미국 경제에 타격을 주었다고 언급하며 황 CEO의 복귀 결정을 옹호하고, 그에게 칩 생산에 복귀할 것을 촉구했다.",
+      "perspectives[2].text": "투자자 및 애널리스트: 이토로(eToro)의 조시 길버트(Josh Gilbert)는 복귀 이후의 반등세가 사라졌으며, 투자자들이 이사회의 황 CEO 복귀 결정이 옳은 판단이었는지 의문을 제기하고 있는 것으로 보인다고 말했다.",
+      "timeline[0].content": "보도를 통해 앨리스 황이 중국 정보기관의 자산으로 의심된다는 사실이 밝혀졌다 [businessinsider.com#1].",
+      "timeline[1].content": "엔비디아 이사회는 외국 정보기관의 표적이 되었을 가능성에 대해 독립적인 조사를 발표했다 [businessinsider.com#1].",
+      "timeline[2].content": "황 CEO는 앨리스 황 및 킴벌리 파월(Kimberly Powell)과의 관계가 드러난 후 사임했다 [decrypt.co#1].",
+      "timeline[3].content": "엔비디아는 황 CEO 사임 11일 만에 그를 복귀시켰다 [decrypt.co#1][scmp.com#1].",
+      "timeline[4].content": "황 CEO는 하원 위원회에서 2023년 이후 다른 불륜 관계는 없었다고 믿는다고 증언했다 [cnbc.com#1].",
+      "timeline[5].content": "황 CEO는 하원 정보위원회 비공개 청문회에서 추가적인 관계를 밝혔다 [bbc.co.uk#1][cnbc.com#1].",
+      "timeline[6].content": "하워드 러트닉 상무장관이 상원 은행위원회에서 증언할 예정이다 [bbc.co.uk#1][euronews.com#1].",
+      "suggested_qna[0].question": "뉴욕주의 엔비디아 조사는 무엇을 조사하고 있는가?",
+      "suggested_qna[0].answer": "레티샤 제임스(Letitia James) 뉴욕주 법무장관은 엔비디아 이사진과 경영진이 황 CEO의 불륜 사실과 메가스피드와의 관계에 대해 무엇을 알고 있었는지 조사하고 있으며, 11월 회사 측에 소환장을 발부했다 [decrypt.co#1].",
+      "primary_image.caption": "고백: 2026년 12월 10일 워싱턴 DC에서 하원 정보위원회 인터뷰를 마친 젠슨 황 엔비디아 CEO가 의사당을 떠나고 있다. AFP PHOTO",
+      "secondary_image.caption": "워싱턴 DC - 12월 3일: 젠슨 황 엔비디아 CEO가 2026년 12월 3일 워싱턴 DC 의사당 내 덕슨 상원 사무실 빌딩에서 열린 상원 은행·주택·도시위원회 청문회 종료 후 메모를 정리하고 있다. '미국의 AI 우위 보호: 미국 수출 통제 감독'을 주제로 열린 이번 청문회는 중국 스파이 의혹을 포함한 여러 불륜 보도로 황 CEO가 해임되었다가 복귀한 이후 개최되었다. 황 CEO는 엔비디아의 경영 관행과 강력한 AI 칩의 중국 유출 의혹에 대해 초당적인 조사를 받고 있다. Anna Moneymaker/Getty Images/AFP (사진: Anna Moneymaker / GETTY IMAGES NORTH AMERICA / Getty Images via AFP) © Getty Images via AFP"
     }
   },
   "stats": {
     "storyCount": 12,
-    "translated": 11,
-    "failedStoryIds": [
-      {
-        "id": "5812e558-c130-42ff-b13c-c3571931ea87",
-        "reason": "retry_exhausted"
-      }
-    ],
+    "translated": 12,
+    "failedStoryIds": [],
     "tokens": {
-      "in": 17971,
-      "out": 23370
+      "in": 20034,
+      "out": 26210
     }
   }
 }
