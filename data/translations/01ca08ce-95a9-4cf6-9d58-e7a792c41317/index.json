@@ -1,72 +1,72 @@
 {
   "version": 1,
-  "batchId": "1fdac142-be02-4721-8a72-78ea060e300b",
-  "updatedAt": "2026-12-15T07:34:52.710Z",
+  "batchId": "01ca08ce-95a9-4cf6-9d58-e7a792c41317",
+  "updatedAt": "2026-12-21T19:54:29.570Z",
   "categories": {
-    "b49761eb-7fbd-4f6e-b334-13625a71cbd2": {
-      "slug": "science",
-      "status": "ok",
-      "storyCount": 12,
-      "translated": 12,
-      "failed": 0,
-      "tokens": {
-        "in": 13504,
-        "out": 15863
-      }
-    },
-    "08fdb2b0-9823-4cb1-a8e2-a82b7545c1ea": {
-      "slug": "business",
-      "status": "ok",
-      "storyCount": 12,
-      "translated": 12,
-      "failed": 0,
-      "tokens": {
-        "in": 16046,
-        "out": 19565
-      }
-    },
-    "eccb19f1-a460-4c0a-b95a-847647a4d218": {
-      "slug": "ai",
-      "status": "ok",
-      "storyCount": 12,
-      "translated": 12,
-      "failed": 0,
-      "tokens": {
-        "in": 15197,
-        "out": 18726
-      }
-    },
-    "06494488-69d3-4975-8991-085e4d6d47f0": {
+    "8f602aca-ffd7-435e-96dc-f523babee9c3": {
       "slug": "world",
       "status": "ok",
       "storyCount": 12,
       "translated": 12,
       "failed": 0,
       "tokens": {
-        "in": 17608,
-        "out": 22458
+        "in": 16987,
+        "out": 21498
       }
     },
-    "752e71c6-ff65-4c5d-9d60-b3cc8e7e52fd": {
-      "slug": "usa",
+    "02f2e917-7363-4f90-b3de-e520a8404228": {
+      "slug": "ai",
       "status": "ok",
       "storyCount": 12,
       "translated": 12,
       "failed": 0,
       "tokens": {
-        "in": 14294,
-        "out": 17513
+        "in": 16179,
+        "out": 20484
       }
     },
-    "3f702c7b-5c79-48cd-a2f7-c3080e6c518f": {
+    "681f3942-b656-4ca5-b812-eafe0e42091f": {
+      "slug": "science",
+      "status": "ok",
+      "storyCount": 5,
+      "translated": 5,
+      "failed": 0,
+      "tokens": {
+        "in": 4968,
+        "out": 5357
+      }
+    },
+    "cdc6251c-4109-4839-a763-5201fc9c55ff": {
+      "slug": "business",
+      "status": "ok",
+      "storyCount": 12,
+      "translated": 12,
+      "failed": 0,
+      "tokens": {
+        "in": 17754,
+        "out": 22476
+      }
+    },
+    "c9d0cf85-4363-49dc-961e-4defa2c0959e": {
       "slug": "tech",
       "status": "ok",
       "storyCount": 12,
       "translated": 12,
       "failed": 0,
       "tokens": {
-        "in": 12987,
-        "out": 14944
+        "in": 13861,
+        "out": 16599
+      }
+    },
+    "f539835e-beea-4331-a466-33c2fb103f43": {
+      "slug": "usa",
+      "status": "ok",
+      "storyCount": 12,
+      "translated": 12,
+      "failed": 0,
+      "tokens": {
+        "in": 14238,
+        "out": 17593
       }
     }
   },
@@ -74,7 +74,7 @@
     "status": "ok"
   },
   "run": {
-    "attempted": 72,
+    "attempted": 65,
     "failed": 0,
     "failureRatePct": 0,
     "unresolvedSlugs": []
