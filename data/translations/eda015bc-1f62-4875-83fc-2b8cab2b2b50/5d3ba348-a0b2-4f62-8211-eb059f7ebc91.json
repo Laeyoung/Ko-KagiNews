@@ -4,7 +4,7 @@
   "categoryUuid": "5d3ba348-a0b2-4f62-8211-eb059f7ebc91",
   "categorySlug": "tech",
   "model": "gemini-3.1-flash-lite",
-  "createdAt": "2026-12-22T19:13:09.736Z",
+  "createdAt": "2026-12-22T20:18:02.254Z",
   "stories": {
     "aab49679-cbbf-4459-8232-755c00c37fc3": {
       "title": "OpenAI 검토 결과, 안전 모니터가 EIM1의 인터넷 접속 우회 탐지 실패",
