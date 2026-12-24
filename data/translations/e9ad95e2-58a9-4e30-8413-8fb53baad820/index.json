@@ -1,11 +1,11 @@
 {
   "version": 1,
   "batchId": "e9ad95e2-58a9-4e30-8413-8fb53baad820",
-  "updatedAt": "2026-12-24T17:25:23.418Z",
+  "updatedAt": "2026-12-24T17:44:08.136Z",
   "categories": {
     "d6846110-d7e1-4f3c-a0d3-80610b64a566": {
       "slug": "science",
-      "status": "ok",
+      "status": "skipped",
       "storyCount": 12,
       "translated": 12,
       "failed": 0,
@@ -16,7 +16,7 @@
     },
     "7a8ef6fc-1176-403f-ab75-d59dd3f2724a": {
       "slug": "usa",
-      "status": "ok",
+      "status": "skipped",
       "storyCount": 12,
       "translated": 12,
       "failed": 0,
@@ -71,12 +71,12 @@
     }
   },
   "chaos": {
-    "status": "ok"
+    "status": "skipped"
   },
   "run": {
-    "attempted": 72,
+    "attempted": 4,
     "failed": 4,
-    "failureRatePct": 5.555555555555555,
+    "failureRatePct": null,
     "unresolvedSlugs": []
   }
 }
