@@ -4,7 +4,7 @@
   "categoryUuid": "f4d17025-7011-4fee-85e9-be0622337348",
   "categorySlug": "usa",
   "model": "gemini-3.1-flash-lite",
-  "createdAt": "2026-12-29T17:53:51.282Z",
+  "createdAt": "2026-12-29T18:16:05.971Z",
   "stories": {
     "cdec5382-edcc-4960-a27f-1c43395eea9b": {
       "title": "미국, 하바나 조선소 타격으로 국교 단절 및 비행 제한 조치",
@@ -135,20 +135,31 @@
       "perspectives[2].text": "엘리자베스 돌 재단(Elizabeth Dole Foundation): 스티브 슈왑(Steve Schwab) 최고경영자(CEO)는 간병인과 참전용사 유족 단체들이 간병인들의 경험을 공유하며 의원들을 압박했으며, 가족들이 이용 가능한 혜택을 알 수 있도록 돕겠다고 약속했다고 전했다 [airforcetimes.com#1].",
       "suggested_qna[0].question": "이 법에는 유족 배우자를 위한 다른 의료 보장 변경 사항이 포함되어 있는가?",
       "suggested_qna[0].answer": "사망, 이혼 또는 혼인 무효로 인해 이후의 결혼 생활이 끝난 자격 있는 유족 배우자는 이 법에 따라 TRICARE 자격을 다시 얻을 수 있다 [airforcetimes.com#1]."
+    },
+    "0e49f0ee-a694-4679-999b-376e9fc221bd": {
+      "title": "나소 카운티 강간 혐의 받는 정직된 NYPD 교통 단속 요원, ICE에 체포",
+      "short_summary": "미국 이민세관단속국(ICE)은 지난 12월 24일 브루클린에서 방글라데시 국적자이자 정직 상태인 뉴욕경찰국(NYPD) 교통 단속 요원 엠디 카리불 하산 카보(Md Karibul Hasan Kabbo)를 체포했다고 연방 당국이 밝혔다. 카보는 지난 7월 나소 카운티에서 3급 강간 혐의로 기소되었다. 국토안보부(DHS)는 피해자가 당시 무력화된 상태였다고 설명했으나, 그의 변호인은 이를 반박하고 있다. 또한 변호인은 카보가 불법 체류자가 아니라고 주장한다 [newsday.com#1]. DHS는 카보가 2023년 미국에 입국한 후 2024년 1월 그의 이민 신분이 종료되었다고 밝혔다. NYPD는 2025년 9월 채용 당시 그가 제시한 서류가 2029년까지 유효했다며, 그에게 합법적인 취업 허가가 없었다는 주장을 반박했다 [nypost.com#1]. 경찰국은 지난 7월 그가 체포된 후 무급 정직 처분을 내렸다 [nypost.com#1]. 카보는 별도의 형사 법정 모독 혐의도 받고 있으며, 두 형사 사건 모두 현재 계류 중이다 [amny.com#1][newsday.com#1].",
+      "quote": "그는 일종의 불확실한 상태에 놓여 있다",
+      "quote_attribution": "뉴스데이(Newsday)",
+      "location": "미국 뉴욕주 브루클린",
+      "talking_points[0]": "법적 절차: 카보는 7월 29일 강간 혐의에 대해 무죄를 주장했다. 판사는 보석금을 현금 1만 달러, 보험 보증금 2만 달러 또는 부분 담보 보증금 5만 달러로 책정했다. 이후 보석금이 납부되었다 [newsday.com#1].",
+      "talking_points[1]": "시 규제: 2026년 2월 뉴욕시 행정명령은 '피난처 도시(sanctuary-city)' 규정을 재확인했으며, 사법 영장 없이 연방 이민 요원이 일부 시 시설에 접근하는 것을 제한하고 시 기관들이 요원들과의 상호작용에 대해 직원을 교육하도록 지시했다 [foxnews.com#1].",
+      "perspectives[0].text": "미국 국토안보부: 마크웨인 멀린(Markwayne Mullin) 장관은 뉴욕의 피난처 정책이 범죄자들이 활개 치도록 방치하고 있다고 비난하며, 지역 당국에 연방 이민 당국과 협력할 것을 촉구했다 [foxnews.com#1].",
+      "perspectives[1].text": "스콧 서빈(Scott Cerbin): 카보의 변호인은 피해자가 무력화된 상태였다면 카보가 3급 강간 혐의로 기소되지 않았을 것이라며, 이를 비폭력 중범죄라고 설명했다. 또한 서빈은 형사 사건이 계류 중인 동안에는 카보가 취업 허가를 갱신할 수 없었다고 말했다 [newsday.com#1].",
+      "timeline[0].content": "DHS에 따르면 카보는 합법적으로 미국에 입국했다 [foxnews.com#1][newsday.com#1].",
+      "timeline[1].content": "DHS는 카보의 합법적 이민 신분이 종료되었다고 밝혔다 [nypost.com#1][foxnews.com#1].",
+      "timeline[2].content": "카보는 나소 카운티 법원에서 3급 강간 혐의에 대해 무죄를 주장했다 [newsday.com#1].",
+      "timeline[3].content": "그는 2급 형사 법정 모독 혐의에 대해 무죄를 주장하고 석방되었다 [newsday.com#1].",
+      "timeline[4].content": "연방 당국에 따르면 ICE는 브루클린에서 카보를 체포했다 [amny.com#1][newsday.com#1]."
     }
   },
   "stats": {
     "storyCount": 8,
-    "translated": 7,
-    "failedStoryIds": [
-      {
-        "id": "0e49f0ee-a694-4679-999b-376e9fc221bd",
-        "reason": "retry_exhausted"
-      }
-    ],
+    "translated": 8,
+    "failedStoryIds": [],
     "tokens": {
-      "in": 8526,
-      "out": 10540
+      "in": 9556,
+      "out": 11750
     }
   }
 }
