@@ -42,7 +42,10 @@ jobs:
               - 'scripts/**'
               - 'data/news-snapshots/**'
               - 'vercel.json'
+              - 'wrangler.jsonc'
+              - '_headers'
               - '.github/workflows/translate.yml'
+              - '.github/workflows/deploy-cloudflare.yml'
 
   setup:
     name: Install Dependencies

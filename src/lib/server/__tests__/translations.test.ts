@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, type MockInstance, vi } from 'vitest';
 
 // translations.ts reads env via `$env/dynamic/private` (spec §5.1). The sveltekit()
 // vite plugin makes that virtual module resolvable in the unit config, but it
@@ -259,5 +259,44 @@ describe('applyChaosTranslation', () => {
 		expect(out.chaosDescription).toBe('카오스');
 		expect(out.chaosIndex).toBe(5);
 		expect(out.chaosLastUpdated).toBe('T');
+	});
+});
+
+// The message is logged once per module instance, so each test loads a fresh one.
+describe('missing translations directory', () => {
+	const load = async (bundledSidecars: Record<string, () => Promise<unknown>>) => {
+		vi.resetModules();
+		vi.doMock('../bundledSidecars', () => ({ bundledSidecars }));
+		process.env.TRANSLATIONS_DIR = join(dir, 'missing');
+		return import('../translations');
+	};
+
+	let log: MockInstance<typeof console.log>;
+	let warn: MockInstance<typeof console.warn>;
+	beforeEach(() => {
+		log = vi.spyOn(console, 'log').mockImplementation(() => {});
+		warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+	});
+	afterEach(() => {
+		log.mockRestore();
+		warn.mockRestore();
+	});
+
+	it('reports the bundled sidecars instead of warning', async () => {
+		const fresh = await load({ '/a.json': async () => ({}), '/b.json': async () => ({}) });
+		await fresh.readChaosSidecar(BUNDLED_BATCH);
+		expect(log).toHaveBeenCalledExactlyOnceWith(
+			expect.stringContaining('using 2 sidecars bundled at build time'),
+		);
+		expect(warn).not.toHaveBeenCalled();
+	});
+
+	it('still warns when nothing is bundled', async () => {
+		const fresh = await load({});
+		await fresh.readChaosSidecar(BUNDLED_BATCH);
+		expect(warn).toHaveBeenCalledExactlyOnceWith(
+			expect.stringContaining('Korean will fall back to English'),
+		);
+		expect(log).not.toHaveBeenCalled();
 	});
 });

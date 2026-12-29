@@ -1,5 +1,8 @@
 # Vercel CPU reduction
 
+> The same code also builds for Cloudflare Workers, where the static snapshots and
+> cache lifetimes below apply unchanged. See the [Cloudflare runbook](cloudflare-deployment.md).
+
 ## Implementation
 
 - Browser requests retain same-origin cookies so authenticated Vercel previews work.
@@ -36,7 +39,8 @@ translation content changes; they are not a continuously refreshed upstream mirr
 
 `TRANSLATIONS_ENABLED=false` at build time (including Vite mode-specific `.env`
 files, with shell environment taking precedence) emits an empty static manifest. For a
-Vercel deployment, change the environment setting and redeploy. For a self-hosted
+Vercel deployment, change the environment setting and redeploy. For Cloudflare, change
+the GitHub repository variable and run the deploy workflow. For a self-hosted
 build, rebuild when changing this flag: switching only the running Node process's
 environment cannot retract already published static files.
 

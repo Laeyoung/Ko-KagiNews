@@ -33,9 +33,10 @@ function translationsDir(): string {
 	return env.TRANSLATIONS_DIR ?? join(process.cwd(), 'data/translations');
 }
 
-// §8.2: on the first sidecar lookup, log the resolved absolute dir (and warn if it
-// doesn't exist) so a cwd/TRANSLATIONS_DIR misconfig surfaces in logs instead of
-// silently serving English forever.
+// §8.2: on the first sidecar lookup, log where translations come from, so a
+// cwd/TRANSLATIONS_DIR misconfig surfaces in logs instead of silently serving
+// English forever. Vercel and Cloudflare have no such dir at runtime and read the
+// bundled copies; that is normal, so only warn when nothing is bundled either.
 let dirLogged = false;
 async function logTranslationsDirOnce(): Promise<void> {
 	if (dirLogged) return;
@@ -45,6 +46,13 @@ async function logTranslationsDirOnce(): Promise<void> {
 		await stat(abs);
 		console.log(`[translations] TRANSLATIONS_DIR resolved to ${abs}`);
 	} catch {
+		const bundled = Object.keys(bundledSidecars).length;
+		if (bundled > 0) {
+			console.log(
+				`[translations] ${abs} is not on disk — using ${bundled} sidecars bundled at build time`,
+			);
+			return;
+		}
 		console.warn(
 			`[translations] TRANSLATIONS_DIR ${abs} does not exist — Korean will fall back to English`,
 		);

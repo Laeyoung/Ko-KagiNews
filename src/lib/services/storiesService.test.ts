@@ -1,7 +1,8 @@
 import { afterEach, expect, it, vi } from 'vitest';
 
+// Tests run with `dev` on, which would hide anything that only runs in production.
+vi.mock('$app/environment', () => ({ dev: false, browser: true, building: false }));
 vi.mock('./staticStories', () => ({ loadStaticStories: vi.fn() }));
-vi.mock('$lib/services/faviconService', () => ({ prefetchFavicons: vi.fn() }));
 
 import { loadStaticStories } from './staticStories';
 import { storiesService } from './storiesService';
@@ -27,4 +28,20 @@ it('falls back to the live API with same-origin credentials when snapshot is una
 		'/api/batches/batch/categories/category/stories?limit=12&lang=ko',
 		{ credentials: 'same-origin' },
 	);
+});
+// Icons only show inside an open story, and every story lists dozens of sources.
+it('leaves the icons of story sources to the components that show them', async () => {
+	const stories = [{ articles: [{ link: 'https://www.reuters.com/a' }] }];
+	vi.mocked(loadStaticStories).mockResolvedValue({ ...data, stories } as any);
+	const requested: string[] = [];
+	vi.stubGlobal(
+		'Image',
+		class {
+			set src(url: string) {
+				requested.push(url);
+			}
+		},
+	);
+	expect((await storiesService.loadStories('batch', 'category')).stories).toEqual(stories);
+	expect(requested).toEqual([]);
 });

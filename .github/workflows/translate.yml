@@ -42,6 +42,8 @@ jobs:
     # Wait ticks idle up to WAIT_MINUTES before the ~15-min translate+commit;
     # catch-ups keep the old tight 30-min hang cap.
     timeout-minutes: ${{ (github.event.schedule == '0 14 * * *' || github.event.schedule == '0 16 * * *') && 30 || 170 }}
+    outputs:
+      pushed: ${{ steps.commit.outputs.pushed }}
     steps:
       - uses: actions/checkout@v4
 
@@ -96,6 +98,7 @@ jobs:
         run: bun scripts/generate-news-snapshots.ts
 
       - name: Commit and push sidecars
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -106,6 +109,7 @@ jobs:
             git commit -m "chore(translations): daily sidecars $(date -u +%F)"
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
           else
             # An idempotent skip run only touches index.json bookkeeping
             # (updatedAt/status) — committing it would redeploy for nothing.
@@ -118,3 +122,16 @@ jobs:
         run: |
           echo "translate-batch exited ${{ steps.translate.outputs.exit_code }}; snapshots: ${{ steps.snapshots.outcome }} — see 'Translate latest batch' and 'Generate public news snapshots' logs (partial sidecars, if any, were committed above)"
           exit 1
+
+  # The push above uses GITHUB_TOKEN, which never triggers `on: push` workflows.
+  # `translate` also ends red after pushing partial sidecars, so this must run
+  # after a failure. Not always(): cancelling the run has to stop the deploy too.
+  deploy-cloudflare:
+    needs: translate
+    if: ${{ !cancelled() && needs.translate.outputs.pushed == 'true' && github.ref == 'refs/heads/main' }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/deploy-cloudflare.yml
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

@@ -1,4 +1,4 @@
-// Prunes old batch sidecar dirs so the repo (and the Vercel server bundle)
+// Prunes old batch sidecar dirs so the repo (and the server bundle)
 // stays small. Keeps the KEEP newest batches by the max createdAt found in
 // each dir's JSON files — git checkouts reset mtimes, so file times are
 // useless here.
