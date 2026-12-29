@@ -33,6 +33,14 @@ export function createProxy(endpoint: string): RequestHandler {
 			// Remove host header to avoid conflicts
 			proxyRequest.headers.delete('host');
 
+			// This proxy cannot relay a 304: Node throws on `new Response(body, { status: 304 })`,
+			// and on Cloudflare the 304 would reach the edge cache without its storage policy.
+			// Always ask upstream for the full body instead.
+			if (request.method === 'GET' || request.method === 'HEAD') {
+				proxyRequest.headers.delete('if-none-match');
+				proxyRequest.headers.delete('if-modified-since');
+			}
+
 			// Make the request to kite.kagi.com
 			const response = await fetch(proxyRequest);
 
