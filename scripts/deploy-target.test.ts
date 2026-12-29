@@ -34,7 +34,10 @@ describe('Cloudflare _headers', () => {
 		);
 		expect(rules).toEqual({
 			'/news/*': ['Cache-Control: public, max-age=31536000, immutable'],
-			'/news/manifest.json': ['! Cache-Control', 'Cache-Control: public, max-age=0, must-revalidate'],
+			'/news/manifest.json': [
+				'! Cache-Control',
+				'Cache-Control: public, max-age=0, must-revalidate',
+			],
 		});
 	});
 

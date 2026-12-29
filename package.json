@@ -23,6 +23,7 @@
 		"build:cloudflare": "node scripts/prepare-static-news.mjs && DEPLOY_TARGET=cloudflare vite build",
 		"preview:cloudflare": "wrangler dev",
 		"deploy:cloudflare": "wrangler deploy",
+		"smoke:cloudflare": "node scripts/smoke-cloudflare.mjs",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"format": "biome format --write .",
