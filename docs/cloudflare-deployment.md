@@ -140,7 +140,11 @@ gh variable set CLOUDFLARE_SITE_URL --body <SITE_URL> -R Laeyoung/Ko-KagiNews
 > [!IMPORTANT]
 > 주소가 바뀌면 방문자의 설정과 읽음 기록(`localStorage`)이 이어지지 않습니다. 이번 이전에서 한 번은 피할 수 없습니다. 나중에 도메인을 또 바꾸면 한 번 더 사라지므로 **P4 전에 최종 주소를 확정합니다.**
 
-되돌리기: `wrangler.jsonc`에서 `routes`를 제거하고 배포합니다.
+되돌리기: `routes`를 지우고 배포해도 **도메인은 연결된 채로 남습니다.** 다음 순서로 해제합니다.
+
+1. `wrangler.jsonc`에서 `routes`를 제거하고 배포합니다. 순서를 바꾸면 다음 배포가 도메인을 다시 연결합니다.
+2. 대시보드에서 Worker → **Settings** → **Domains & Routes**를 열고 도메인을 삭제합니다.
+3. `CLOUDFLARE_SITE_URL`을 `workers.dev` 주소로 되돌립니다.
 
 ### P4. 방문자 옮기기
 
@@ -291,13 +295,13 @@ P4 이후에는 방문자의 설정이 새 주소에 쌓입니다. Vercel로 돌
 
 도메인의 DNS를 같은 Cloudflare 계정에서 관리해야 합니다.
 
-1. `wrangler.jsonc`에 `routes`를 추가하고 배포합니다. DNS 레코드는 자동으로 만들어집니다.
+1. API 토큰의 범위에 이 도메인(zone)을 추가합니다. 배포보다 먼저 해야 합니다. 권한이 없으면 도메인 연결 단계에서 배포가 실패합니다.
+2. `wrangler.jsonc`에 `routes`를 추가하고 배포합니다. DNS 레코드는 자동으로 만들어집니다.
 
    ```jsonc
    "routes": [{ "pattern": "news.example.com", "custom_domain": true }]
    ```
 
-2. API 토큰의 범위에 이 도메인(zone)을 추가합니다.
 3. 도메인 설정에서 **Rocket Loader**, **Email Obfuscation**, **Web Analytics 자동 삽입**을 끕니다. HTML에 스크립트를 넣는 기능이라 이 앱의 CSP가 차단합니다.
 4. `CLOUDFLARE_SITE_URL`을 새 주소로 바꾸고 스모크 테스트를 실행합니다.
 
@@ -312,6 +316,8 @@ P4 이후에는 방문자의 설정이 새 주소에 쌓입니다. Vercel로 돌
 | API 응답이 429 | 업스트림(Kagi)이 요청을 제한 | 잠시 뒤 다시 확인합니다. P2에서 계속 발생하면 전환하지 않습니다. |
 | `cf-cache-status`가 계속 `BYPASS`나 `MISS` | 캐시에 저장되지 않는 응답 | 배포 직후라면 1분 뒤 다시 확인합니다. 쿠키나 `Authorization`이 있는 요청, 200이 아닌 응답, 정책이 없는 경로는 저장하지 않는 것이 정상입니다. |
 | 스모크 테스트의 `adapter-cache` 또는 `home` 실패 | 캐시 헤더가 Cloudflare용으로 바뀌지 않음 | `src/lib/server/cloudflareCache.ts`와 `hooks.server.ts`를 확인합니다. |
+| 스모크 테스트의 `missing-asset` 실패 | 없는 JS 파일의 404를 브라우저가 저장할 수 있음 | `npm run build:cloudflare`로 빌드했는지 확인하고, `scripts/uncached-missing-assets.mjs`를 확인합니다. |
+| 빌드가 `adapter-cloudflare changed its worker`로 실패 | 어댑터가 업데이트됨 | 새 버전이 404에 `no-store`를 붙이면 `scripts/uncached-missing-assets.mjs`를 제거하고, 아니면 새 코드에 맞게 고칩니다. |
 | `WARN news-manifest: empty` | 정적 뉴스 스냅샷이 없음 | 사이트는 API로 동작합니다. `translate.yml`의 "Generate public news snapshots" 단계를 확인합니다. |
 | 뉴스가 영어로 나옴 | 번역 sidecar가 배포되지 않음 | ① `data/translations/`에 최신 배치가 커밋됐는지 확인합니다. ② 그 커밋 뒤에 배포가 실행됐는지 확인합니다. ③ `TRANSLATIONS_ENABLED`가 `false`가 아닌지 확인합니다. |
 | 로그의 `sidecars bundled at build time` | 정상 | Worker에는 번역 폴더가 없어 빌드에 포함된 사본을 씁니다. |

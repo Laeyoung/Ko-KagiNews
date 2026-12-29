@@ -134,6 +134,15 @@ export async function runSmoke({
 		});
 	}
 
+	// Browsers ask for chunks this version lacks while a deploy spreads or after a
+	// rollback. If they stored the 404, the page would stay broken for them.
+	await check('missing-asset', async () => {
+		const { status, headers } = await get('/_app/immutable/smoke-test-missing.js');
+		const cacheControl = headers.get('cache-control');
+		assert(status === 404, `expected 404, got ${status}`);
+		assert(cacheControl === 'no-store', `cacheable 404: ${cacheControl}`);
+	});
+
 	await check('latest-batch', async () => {
 		const { id } = JSON.parse((await getOk('/api/batches/latest?lang=ko')).body);
 		assert(typeof id === 'string' && id !== '', 'the response has no batch id');

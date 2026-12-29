@@ -126,6 +126,8 @@ D4는 어댑터 7.2.10 소스(`files/worker.js`)와 로컬 실행(두 번째 `/`
   Cache-Control: public, max-age=0, must-revalidate
 ```
 
+**없는 `/_app/immutable/*` 파일은 `no-store`로 응답한다.** `_headers` 규칙은 상태 코드와 무관하게 적용되므로, 어댑터는 없는 파일에도 1년짜리 `immutable`이 붙은 404를 보낸다. 배포가 전파되는 동안 새 HTML을 받은 브라우저가 아직 이전 버전인 곳에 새 파일을 요청하면 이 404를 저장해, 그 방문자의 화면이 계속 깨진다. Vercel은 이 경우 `no-store`를 보낸다. 상위 버전 어댑터에는 수정이 있지만 SvelteKit 3이 필요하므로, 빌드할 때 `scripts/uncached-missing-assets.mjs`가 같은 수정을 적용한다. 어댑터 코드가 예상과 다르면 빌드를 중단한다.
+
 ### 6.5 번역 로그 — `translations.ts`
 
 Worker에는 `data/translations`가 없어 첫 요청마다 "Korean will fall back to English" 경고가 남는데, 실제로는 번들된 sidecar를 쓴다. 디렉터리가 없을 때 번들된 sidecar가 있으면 그 개수를 정보 로그로 남기고, 없을 때만 경고한다. 읽는 순서와 결과는 바꾸지 않는다.
@@ -175,6 +177,7 @@ Worker에는 `data/translations`가 없어 첫 요청마다 "Korean will fall ba
 **스모크 스크립트 — `scripts/smoke-cloudflare.mjs <baseUrl> [--local]`**
 
 - `/`: 200, HTML, CSP 헤더, 약한 ETag. ETag를 보내는 조건부 요청에 로컬은 200을 반환한다.
+- 없는 `/_app/immutable/*` 파일: 404이고 `Cache-Control: no-store`다.
 - `/api/batches/latest?lang=ko`: 200, 배치 ID
 - `/news/manifest.json`: 200이고 JSON이다. 항목이 있으면 그중 하나의 정적 JSON이 200이고 `immutable`이며, 같은 배치의 API 응답에 한글이 있는지 확인한다. 항목이 없으면 이 검사를 건너뛴다. `TRANSLATIONS_ENABLED=false`면 정상이고, 번역이 켜져 있으면 경고를 남기되 실패로 처리하지 않는다(맞는 스냅샷이 없어도 사이트는 API로 동작한다).
 - `/api/health`: `Cache-Control`에 `public`이 없다.
@@ -191,7 +194,7 @@ Worker에는 `data/translations`가 없어 첫 요청마다 "Korean will fall ba
 |---|---|---|---|
 | P1 | 브랜치 병합. 배포 변수가 없으므로 Cloudflare 배포는 실행되지 않고 Vercel이 계속 서비스한다. | 사용자 승인 | revert |
 | P2 | Cloudflare API 토큰과 계정 ID를 GitHub 시크릿에 등록하고 변수를 켠 뒤 수동 배포한다. `workers.dev` 주소로 검증한다. | 사용자 | 변수를 끈다 |
-| P3 | 최종 도메인을 정한다. 커스텀 도메인이면 `wrangler.jsonc`에 `routes`를 추가한다. | 사용자 결정 | `routes` 제거 |
+| P3 | 최종 도메인을 정한다. 커스텀 도메인이면 `wrangler.jsonc`에 `routes`를 추가한다. | 사용자 결정 | `routes`를 제거하고 배포한 뒤 대시보드에서 도메인 삭제 |
 | P4 | `vercel.json`에 새 주소로 보내는 임시 리다이렉트(307)를 추가한다. PR 프리뷰까지 넘어가지 않도록 `has: [{ "type": "host", "value": "ko-kaginews.vercel.app" }]`로 운영 주소에만 적용한다. README의 라이브 주소와 GitHub 홈페이지를 바꾼다. | 사용자 승인 | §8.1 |
 | P5 | P4 이후 7일 동안 통과 기준을 지키면 Vercel 어댑터와 Vercel 전용 코드를 제거하고 리다이렉트만 남긴다. 어댑터 없이 SvelteKit을 빌드하면 Vercel 배포가 실패하므로, `vercel.json`을 리다이렉트 전용(`framework: null`, 앱을 빌드하지 않는 `buildCommand`, 별도 `outputDirectory`)으로 바꾼다. | 후속 PR | revert |
 

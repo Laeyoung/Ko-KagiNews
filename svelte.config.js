@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import adapterNode from '@sveltejs/adapter-node';
 import adapterVercel from '@sveltejs/adapter-vercel';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
+import { uncachedMissingAssets } from './scripts/uncached-missing-assets.mjs';
 import { buildCspDirectives } from './src/lib/server/csp.js';
 
 // `npm run build:cloudflare` sets DEPLOY_TARGET, and it wins over VERCEL. Vercel
@@ -11,7 +12,7 @@ async function deployAdapter() {
 	if (process.env.DEPLOY_TARGET === 'cloudflare') {
 		// Imported on demand: it pulls in wrangler, which no other build needs.
 		const { default: adapterCloudflare } = await import('@sveltejs/adapter-cloudflare');
-		return adapterCloudflare();
+		return uncachedMissingAssets(adapterCloudflare());
 	}
 	return process.env.VERCEL ? adapterVercel() : adapterNode();
 }

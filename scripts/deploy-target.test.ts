@@ -126,6 +126,7 @@ describe('deploy workflows', () => {
 	it('deploys translation commits unless the run was cancelled', () => {
 		const deploy = job(read('translate.yml'), 'deploy-cloudflare');
 		expect(deploy).toContain('uses: ./.github/workflows/deploy-cloudflare.yml');
+		expect(deploy).toMatch(/^ {4}needs: translate$/m);
 		expect(deploy).toContain('!cancelled()');
 		expect(deploy).toContain("needs.translate.outputs.pushed == 'true'");
 		expect(deploy).not.toContain('always()');

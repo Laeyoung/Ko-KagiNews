@@ -81,6 +81,7 @@ Route params are validated by matchers in `src/params/` (`batchId` accepts UUID,
 
 - **Cache headers**: lifetimes per path live once in `src/lib/server/cachePolicy.ts`. `hooks.server.ts` turns them into Vercel/node headers, or into Cloudflare ones via `cloudflareCache.ts`. Read the comment there before changing either: on Cloudflare a response without an explicit `no-store` gets cached and shared.
 - **Static file headers** exist twice: `vercel.json` and `_headers`. Keep them in step.
+- **Patched adapter**: `scripts/uncached-missing-assets.mjs` edits the generated Worker so that 404s under `/_app/immutable/` are not cached. The build stops if an adapter update changes that code.
 - **No filesystem at runtime** on Vercel or Cloudflare: sidecars are bundled through `src/lib/server/bundledSidecars.ts`.
 
 ## Community data files (edited via PR, validated in CI)

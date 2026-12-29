@@ -11,6 +11,7 @@ type Routes = Record<string, Reply | Reply[]>;
 const BATCH = '11111111-2222-3333-4444-555555555555';
 const CATEGORY = '66666666-7777-8888-9999-000000000000';
 const STORIES = `/api/batches/${BATCH}/categories/${CATEGORY}/stories`;
+const MISSING_ASSET = '/_app/immutable/smoke-test-missing.js';
 const HOME: Reply = {
 	headers: {
 		'content-type': 'text/html',
@@ -32,6 +33,7 @@ const homeWith = (headers: Record<string, string>): Reply => ({
 
 const healthy = (overrides: Routes = {}): Routes => ({
 	'/': HOME,
+	[MISSING_ASSET]: { status: 404, headers: { 'cache-control': 'no-store' } },
 	'/api/batches/latest': json({ id: BATCH }),
 	'/news/manifest.json': json({ [`${BATCH}/${CATEGORY}`]: '/news/a.json' }),
 	'/news/a.json': json({}, { 'cache-control': 'public, max-age=31536000, immutable' }),
@@ -42,6 +44,20 @@ const healthy = (overrides: Routes = {}): Routes => ({
 	),
 	...overrides,
 });
+
+/** What a visitor gets from a real deploy: Cloudflare strips its own cache header. */
+const deployed = (routes: Routes): Routes => {
+	const strip = (reply: Reply): Reply => {
+		const { 'cloudflare-cdn-cache-control': _stripped, ...headers } = reply.headers ?? {};
+		return { ...reply, headers };
+	};
+	return Object.fromEntries(
+		Object.entries(routes).map(([path, route]) => [
+			path,
+			Array.isArray(route) ? route.map(strip) : strip(route),
+		]),
+	);
+};
 
 function replay(routes: Routes): (pathname: string) => Reply {
 	const seen = new Map<string, number>();
@@ -121,7 +137,7 @@ describe('runSmoke', () => {
 	it('waits for the remote edge cache to fill', async () => {
 		const status = (value: string) => homeWith({ 'cf-cache-status': value });
 		const { failures, sleeps } = await smoke(
-			healthy({ '/': [HOME, status('MISS'), status('BYPASS'), status('HIT')] }),
+			deployed(healthy({ '/': [HOME, status('MISS'), status('BYPASS'), status('HIT')] })),
 			{ local: false },
 		);
 		expect(failures).toEqual([]);
@@ -130,7 +146,7 @@ describe('runSmoke', () => {
 
 	it('fails when the remote edge cache never hits', async () => {
 		const { failures, paths } = await smoke(
-			healthy({ '/': homeWith({ 'cf-cache-status': 'MISS' }) }),
+			deployed(healthy({ '/': homeWith({ 'cf-cache-status': 'MISS' }) })),
 			{ local: false },
 		);
 		expect(failures).toEqual([expect.stringMatching(/^edge-cache: .*MISS/)]);
@@ -150,6 +166,16 @@ describe('runSmoke', () => {
 		expect(failures).toEqual([]);
 		expect(warnings).toHaveLength(count);
 		expect(paths).not.toContain(STORIES);
+	});
+
+	it.each([
+		['is cacheable', 404, 'public, immutable, max-age=31536000', /^missing-asset: .*immutable/],
+		['is not a 404', 200, 'no-store', /^missing-asset: .*200/],
+	])('fails when the response to a missing chunk %s', async (_name, status, cacheControl, error) => {
+		const { failures } = await smoke(
+			healthy({ [MISSING_ASSET]: { status, headers: { 'cache-control': cacheControl } } }),
+		);
+		expect(failures).toEqual([expect.stringMatching(error)]);
 	});
 
 	it('fails when stories come back without Korean', async () => {
@@ -250,7 +276,7 @@ describe('smoke-cloudflare CLI', () => {
 			);
 		});
 
-	async function runAgainst(routes: Routes) {
+	async function runAgainst(routes: Routes, flags = ['--local']) {
 		const next = replay(routes);
 		const server = createServer((req, res) => {
 			const { status = 200, headers, body } = next(new URL(req.url ?? '/', 'http://x').pathname);
@@ -259,7 +285,7 @@ describe('smoke-cloudflare CLI', () => {
 		await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
 		try {
 			const { port } = server.address() as AddressInfo;
-			return await run([`http://127.0.0.1:${port}`, '--local']);
+			return await run([`http://127.0.0.1:${port}`, ...flags]);
 		} finally {
 			server.closeAllConnections();
 			server.close();
@@ -268,6 +294,15 @@ describe('smoke-cloudflare CLI', () => {
 
 	it('exits 0 against a healthy server', async () => {
 		const { code, output } = await runAgainst(healthy());
+		expect(output).not.toContain('FAIL');
+		expect(code).toBe(0);
+	});
+
+	it('checks a real deploy unless --local is given', async () => {
+		const { code, output } = await runAgainst(
+			deployed(healthy({ '/': homeWith({ 'cf-cache-status': 'HIT' }) })),
+			[],
+		);
 		expect(output).not.toContain('FAIL');
 		expect(code).toBe(0);
 	});
