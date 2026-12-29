@@ -7,19 +7,30 @@
 //
 // Vercel consumes `s-maxage`/`stale-while-revalidate` at the edge and strips
 // them from the client response, so browsers only see the `max-age` part.
+// Cloudflare needs different headers for the same policy: see cloudflareCache.ts.
+
+/** Cache lifetimes in seconds. */
+export type CachePolicy = {
+	/** How long browsers may reuse the response; 0 means they always revalidate. */
+	browserMaxAge: number;
+	/** How long the CDN serves the response as fresh. */
+	edgeTtl: number;
+	/** How long after that the CDN may serve it stale while it revalidates. */
+	swr: number;
+};
 
 // Proxied images/favicons are immutable per URL: browsers keep them a day, the
 // CDN a week.
-const PROXIED_ASSET = 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800';
+const PROXIED_ASSET: CachePolicy = { browserMaxAge: 86400, edgeTtl: 604800, swr: 604800 };
 // The "latest" pointer moves once a day at 12:00 UTC; ≤5 min staleness is fine.
-const FIVE_MIN = 'public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=3600';
+const FIVE_MIN: CachePolicy = { browserMaxAge: 0, edgeTtl: 300, swr: 3600 };
 // Batch-scoped content is immutable apart from intra-day sidecar improvements,
 // which arrive via a deploy that purges the CDN anyway.
-const ONE_HOUR = 'public, max-age=0, must-revalidate, s-maxage=3600, stale-while-revalidate=86400';
+const ONE_HOUR: CachePolicy = { browserMaxAge: 0, edgeTtl: 3600, swr: 86400 };
 
 const STATIC_EXT = /\.(js|css|map|png|jpe?g|gif|webp|ico|svg|xml|txt|json|webmanifest|woff2?)$/i;
 
-export function cacheControlFor(method: string, pathname: string): string | null {
+export function cachePolicyFor(method: string, pathname: string): CachePolicy | null {
 	if (method !== 'GET') return null;
 
 	if (pathname.startsWith('/api/')) {
@@ -60,4 +71,13 @@ export function cacheControlFor(method: string, pathname: string): string | null
 	// SSR pages: all data loading happens client-side, so the HTML shell is the
 	// same for every visitor. Short CDN cache, browsers always revalidate.
 	return FIVE_MIN;
+}
+
+/** The policy as a single `Cache-Control` value, for Vercel and `node build`. */
+export function cacheControlFor(method: string, pathname: string): string | null {
+	const policy = cachePolicyFor(method, pathname);
+	if (!policy) return null;
+	const browser =
+		policy.browserMaxAge > 0 ? `max-age=${policy.browserMaxAge}` : 'max-age=0, must-revalidate';
+	return `public, ${browser}, s-maxage=${policy.edgeTtl}, stale-while-revalidate=${policy.swr}`;
 }
