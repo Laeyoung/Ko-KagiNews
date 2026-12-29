@@ -3,18 +3,13 @@ import { browser } from '$app/environment';
 import { preloadAllLocales } from '$lib/client/storyLocalization.svelte';
 import { displaySettings, languageSettings, settingsModalState } from '$lib/data/settings.svelte';
 import { kiteDB } from '$lib/db/dexie';
-import { batchNotificationService } from '$lib/services/batchNotificationService';
 import { dataReloadService } from '$lib/services/dataService';
 import { invalidateStaticManifest } from '$lib/services/staticStories';
 import { type NavigationParams, UrlNavigationService } from '$lib/services/urlNavigationService';
 import { categoryMetadataStore } from '$lib/stores/categoryMetadata.svelte';
-import { timeTravel } from '$lib/stores/timeTravel.svelte';
-import { timeTravelBatch } from '$lib/stores/timeTravelBatch.svelte';
-import { toastStore } from '$lib/stores/toast.svelte';
 
 interface PageSetupOptions {
 	parseInitialUrl: () => NavigationParams;
-	s: (key: string) => string;
 	setIsLoadingCategory: (value: boolean) => void;
 	setIsSharedArticleView: (value: boolean) => void;
 	setSharedArticleIndex: (value: number | null) => void;
@@ -115,29 +110,11 @@ export function usePageSetup(options: PageSetupOptions) {
 			options.setIsLoadingCategory(true);
 		});
 
-		// Subscribe to batch notifications
-		const unsubscribeBatchNotifications = batchNotificationService.subscribe((notification) => {
-			console.log('[UI] New batch notification received:', notification.batchId);
-
-			toastStore.info(options.s('notification.newBatch.message'), {
-				duration: 0,
-				action: {
-					label: options.s('notification.newBatch.action'),
-					onClick: async () => {
-						timeTravel.reset();
-						timeTravelBatch.clear();
-						await dataReloadService.reloadData();
-					},
-				},
-			});
-		});
-
 		// Cleanup on unmount
 		return () => {
 			window.removeEventListener('sync-complete', handleSyncComplete);
 			window.removeEventListener('hashchange', handleHashChange);
 			window.removeEventListener('popstate', handlePopState);
-			unsubscribeBatchNotifications();
 		};
 	});
 }
