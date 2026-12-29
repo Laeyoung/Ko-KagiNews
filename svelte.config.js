@@ -4,6 +4,18 @@ import adapterVercel from '@sveltejs/adapter-vercel';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { buildCspDirectives } from './src/lib/server/csp.js';
 
+// `npm run build:cloudflare` sets DEPLOY_TARGET, and it wins over VERCEL. Vercel
+// sets VERCEL=1 at build time; everywhere else (local, CI smoke test via
+// `node build`) keep the node adapter.
+async function deployAdapter() {
+	if (process.env.DEPLOY_TARGET === 'cloudflare') {
+		// Imported on demand: it pulls in wrangler, which no other build needs.
+		const { default: adapterCloudflare } = await import('@sveltejs/adapter-cloudflare');
+		return adapterCloudflare();
+	}
+	return process.env.VERCEL ? adapterVercel() : adapterNode();
+}
+
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
 	// Consult https://svelte.dev/docs/kit/integrations
@@ -11,9 +23,7 @@ const config = {
 	preprocess: vitePreprocess(),
 
 	kit: {
-		// Vercel sets VERCEL=1 at build time; everywhere else (local, CI smoke
-		// test via `node build`) keep the node adapter.
-		adapter: process.env.VERCEL ? adapterVercel() : adapterNode(),
+		adapter: await deployAdapter(),
 		csrf: {
 			trustedOrigins: ['*'],
 		},

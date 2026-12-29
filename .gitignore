@@ -50,6 +50,10 @@ reviewdog-input.json
 
 # Vercel project link
 .vercel
+
+# Wrangler local state and secrets
+.wrangler/
+.dev.vars*
 .gstack/
 
 # Generated static news assets (rebuilt offline from versioned snapshots)

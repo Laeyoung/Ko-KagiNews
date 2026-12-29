@@ -20,6 +20,9 @@
 		"build": "node scripts/prepare-static-news.mjs && vite build",
 		"preview": "vite preview",
 		"start": "node build",
+		"build:cloudflare": "node scripts/prepare-static-news.mjs && DEPLOY_TARGET=cloudflare vite build",
+		"preview:cloudflare": "wrangler dev",
+		"deploy:cloudflare": "wrangler deploy",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"format": "biome format --write .",
@@ -85,6 +88,7 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.3.11",
+		"@sveltejs/adapter-cloudflare": "^7.2.10",
 		"@sveltejs/adapter-node": "^5.5.1",
 		"@sveltejs/adapter-vercel": "^6.3.4",
 		"@sveltejs/kit": "^2.49.5",
@@ -112,6 +116,7 @@
 		"svelte-check": "^4.3.5",
 		"typescript": "^5.9.3",
 		"vite": "^7.3.1",
-		"vitest": "^4.0.17"
+		"vitest": "^4.0.17",
+		"wrangler": "^4.177.0"
 	}
 }
