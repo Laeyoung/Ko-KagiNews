@@ -76,12 +76,51 @@ describe('deploy workflows', () => {
 		expect(deploys).toEqual(['deploy-cloudflare.yml']);
 	});
 
-	it('passes the Clarity variables to the build', () => {
-		const build = read('deploy-cloudflare.yml')
+	/** The text of the step of deploy-cloudflare.yml that contains `marker`. */
+	const deployStep = (marker: string) =>
+		read('deploy-cloudflare.yml')
 			.split(/^ {6}- /m)
-			.find((step) => step.includes('build:cloudflare'));
+			.find((step) => step.includes(marker));
+
+	// Without this, a deploy called by translate.yml builds the commit before the
+	// translations it was called for.
+	it('builds the newest main', () => {
+		expect(deployStep('actions/checkout')).toMatch(/^ {10}ref: main$/m);
+	});
+
+	it('gives the build and the Worker the same TRANSLATIONS_ENABLED', () => {
+		expect(job(read('deploy-cloudflare.yml'), 'deploy')).toMatch(
+			/^ {6}TRANSLATIONS_ENABLED: \$\{\{ vars\.TRANSLATIONS_ENABLED \|\| 'true' \}\}$/m,
+		);
+		expect(deployStep('wrangler deploy')).toContain(
+			'--var "TRANSLATIONS_ENABLED:$TRANSLATIONS_ENABLED"',
+		);
+	});
+
+	// A moved tag could otherwise run new code in the job that holds the API token.
+	it('pins third-party actions to a commit', () => {
+		const actions = [...read('deploy-cloudflare.yml').matchAll(/uses: (\S+)/g)].map((m) => m[1]);
+		const thirdParty = actions.filter((action) => !action.startsWith('actions/'));
+		expect(thirdParty).toEqual([expect.stringMatching(/^oven-sh\/setup-bun@[0-9a-f]{40}$/)]);
+	});
+
+	it('passes the Clarity variables to the build', () => {
+		const build = deployStep('build:cloudflare');
 		expect(build).toContain('VITE_CLARITY_ENABLED: ${{ vars.VITE_CLARITY_ENABLED }}');
 		expect(build).toContain('VITE_CLARITY_PROJECT_ID: ${{ vars.VITE_CLARITY_PROJECT_ID }}');
+	});
+
+	// If any link is missing the deploy job is skipped without an error.
+	it('tells the deploy job that sidecars were pushed', () => {
+		const translate = job(read('translate.yml'), 'translate');
+		const commit = translate
+			.split(/^ {6}- /m)
+			.find((step) => step.includes('Commit and push sidecars'));
+		expect(translate).toMatch(
+			/^ {4}outputs:\n {6}pushed: \$\{\{ steps\.commit\.outputs\.pushed \}\}$/m,
+		);
+		expect(commit).toMatch(/^ {8}id: commit$/m);
+		expect(commit).toMatch(/git push origin .*\n\s+echo "pushed=true" >> "\$GITHUB_OUTPUT"\n/);
 	});
 
 	it('deploys translation commits unless the run was cancelled', () => {

@@ -167,8 +167,9 @@ export async function runSmoke({
 	}
 
 	// Has no cache policy, so it stands for every route that must never be shared.
+	// Only a 200 proves that: errors are never stored, whatever the route.
 	await check('health', async () => {
-		const { headers } = await get('/api/health');
+		const { headers } = await getOk('/api/health');
 		const cacheControl = headers.get('cache-control');
 		assert(!/\bpublic\b/i.test(cacheControl ?? ''), `publicly cacheable: ${cacheControl}`);
 		if (local) {

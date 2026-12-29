@@ -48,10 +48,10 @@ Workers Cache를 켜면 캐시에서 나간 응답과 정적 파일도 요청 �
 
 1. [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages) 화면을 한 번 엽니다. `workers.dev` 서브도메인이 이때 만들어지며, 없으면 첫 배포가 실패합니다. 계정 ID도 여기에서 확인합니다.
 2. [Account API tokens](https://dash.cloudflare.com/?to=/:account/api-tokens)에서 토큰을 만듭니다. 권한은 **Edit Cloudflare Workers**, 범위는 이 Worker를 둘 계정 하나로 제한합니다. 커스텀 도메인을 쓸 때만 해당 도메인(zone)을 추가합니다.
-3. GitHub 저장소에 시크릿과 변수를 등록합니다.
+3. GitHub 저장소에 시크릿과 변수를 등록합니다. 시크릿 값은 명령을 실행한 뒤 나오는 프롬프트에 붙여 넣습니다.
 
 ```bash
-gh secret set CLOUDFLARE_API_TOKEN -R Laeyoung/Ko-KagiNews    # 값은 프롬프트에 붙여 넣습니다
+gh secret set CLOUDFLARE_API_TOKEN -R Laeyoung/Ko-KagiNews
 gh secret set CLOUDFLARE_ACCOUNT_ID -R Laeyoung/Ko-KagiNews
 ```
 
@@ -78,13 +78,23 @@ gh secret set CLOUDFLARE_ACCOUNT_ID -R Laeyoung/Ko-KagiNews
 gh workflow run deploy-cloudflare.yml --ref main -R Laeyoung/Ko-KagiNews
 ```
 
-GitHub Actions를 쓸 수 없을 때만 로컬에서 배포합니다. 로컬 빌드에는 저장소 변수가 적용되지 않으므로, Clarity를 쓴다면 빌드할 때 `VITE_CLARITY_ENABLED=true`를 직접 넣습니다.
+GitHub Actions를 쓸 수 없을 때만 로컬에서 배포합니다.
 
 ```bash
 npx wrangler login
 npm run build:cloudflare
 npm run deploy:cloudflare
 ```
+
+로컬 배포에는 저장소 변수가 적용되지 않습니다. 해당하는 값이 있으면 직접 넣습니다.
+
+- Clarity를 쓰는 경우: `VITE_CLARITY_ENABLED=true npm run build:cloudflare`
+- 번역을 꺼 둔 경우: 빌드와 배포에 모두 넣어야 합니다. 하나라도 빠지면 번역이 다시 나옵니다.
+
+  ```bash
+  TRANSLATIONS_ENABLED=false npm run build:cloudflare
+  npm run deploy:cloudflare -- --var TRANSLATIONS_ENABLED:false
+  ```
 
 **결과 확인**
 
@@ -103,7 +113,11 @@ npm run smoke:cloudflare -- <SITE_URL>
 ```bash
 gh variable set CLOUDFLARE_DEPLOY_ENABLED --body true -R Laeyoung/Ko-KagiNews
 gh workflow run deploy-cloudflare.yml --ref main -R Laeyoung/Ko-KagiNews
-# 첫 배포 로그에 나온 주소를 등록합니다
+```
+
+배포가 끝나면 로그의 Deploy 단계에 나온 주소를 등록합니다. 다음 배포부터 스모크 테스트가 자동으로 실행됩니다.
+
+```bash
 gh variable set CLOUDFLARE_SITE_URL --body <SITE_URL> -R Laeyoung/Ko-KagiNews
 ```
 
@@ -256,12 +270,17 @@ P4 이후에는 방문자의 설정이 새 주소에 쌓입니다. Vercel로 돌
    ```
 
 3. `main`에서 문제가 된 커밋을 revert합니다.
-4. 변수를 다시 켜고 배포한 뒤 스모크 테스트를 확인합니다. 1단계에서 번역 실행을 취소했다면 번역도 다시 실행합니다.
+4. 변수를 다시 켜고 배포한 뒤 스모크 테스트를 확인합니다.
 
    ```bash
    gh variable set CLOUDFLARE_DEPLOY_ENABLED --body true -R Laeyoung/Ko-KagiNews
    gh workflow run deploy-cloudflare.yml --ref main -R Laeyoung/Ko-KagiNews
-   gh workflow run translate.yml --ref main -R Laeyoung/Ko-KagiNews   # 번역 실행을 취소했을 때만
+   ```
+
+   1단계에서 번역 실행을 취소했다면 번역도 다시 실행합니다.
+
+   ```bash
+   gh workflow run translate.yml --ref main -R Laeyoung/Ko-KagiNews
    ```
 
 변수를 끈 동안에는 새 번역이 배포되지 않습니다.

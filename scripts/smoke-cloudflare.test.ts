@@ -169,6 +169,32 @@ describe('runSmoke', () => {
 		expect(failures).toEqual([expect.stringMatching(/^health: .*public/)]);
 	});
 
+	it.each([
+		['is missing', {}],
+		['allows storing', { 'cloudflare-cdn-cache-control': 'public, max-age=300' }],
+	])('fails when the edge policy of a route without a policy %s', async (_name, headers) => {
+		const { failures } = await smoke(
+			healthy({ '/api/health': json({}, { 'cache-control': 'private, no-cache', ...headers }) }),
+		);
+		expect(failures).toEqual([expect.stringMatching(/^health: .*cloudflare-cdn-cache-control/)]);
+	});
+
+	// Errors are always `no-store`, so the header checks alone would pass.
+	it('fails when the health route returns an error', async () => {
+		const { failures } = await smoke(
+			healthy({
+				'/api/health': {
+					status: 503,
+					headers: {
+						'cache-control': 'private, no-cache',
+						'cloudflare-cdn-cache-control': 'no-store',
+					},
+				},
+			}),
+		);
+		expect(failures).toEqual([expect.stringMatching(/^health: .*503/)]);
+	});
+
 	it('records an upstream error and keeps going', async () => {
 		const { failures, paths } = await smoke(
 			healthy({ '/api/batches/latest': { status: 502, body: '<html>bad gateway</html>' } }),
