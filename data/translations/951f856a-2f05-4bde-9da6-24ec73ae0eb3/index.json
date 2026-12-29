@@ -1,7 +1,7 @@
 {
   "version": 1,
   "batchId": "951f856a-2f05-4bde-9da6-24ec73ae0eb3",
-  "updatedAt": "2026-12-29T18:18:11.818Z",
+  "updatedAt": "2026-12-29T18:42:40.797Z",
   "categories": {
     "d4016d1c-dc60-41bf-adce-22612b0c7cab": {
       "slug": "tech",
@@ -49,7 +49,7 @@
     },
     "f4d17025-7011-4fee-85e9-be0622337348": {
       "slug": "usa",
-      "status": "ok",
+      "status": "skipped",
       "storyCount": 8,
       "translated": 8,
       "failed": 0,
@@ -74,7 +74,7 @@
     "status": "skipped"
   },
   "run": {
-    "attempted": 4,
+    "attempted": 3,
     "failed": 3,
     "failureRatePct": null,
     "unresolvedSlugs": []
