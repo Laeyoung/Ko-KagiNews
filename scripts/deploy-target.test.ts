@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 /** Loads svelte.config.js in a clean process, so Vitest never transforms wrangler. */
@@ -45,5 +45,51 @@ describe('Cloudflare _headers', () => {
 	// makes the build fail.
 	it('lives at the project root only', () => {
 		expect(existsSync('static/_headers')).toBe(false);
+	});
+});
+
+// Read as text: the repository has no YAML parser, and actionlint covers the syntax.
+describe('deploy workflows', () => {
+	const read = (name: string) => readFileSync(`.github/workflows/${name}`, 'utf8');
+	const jobNames = (workflow: string) =>
+		[...workflow.split(/^jobs:$/m)[1].matchAll(/^ {2}([\w-]+):$/gm)].map((match) => match[1]);
+	/** The text of one job, up to the next one. */
+	const job = (workflow: string, name: string) =>
+		workflow.split(new RegExp(`^ {2}${name}:$`, 'm'))[1].split(/^ {2}[\w-]+:$/m)[0];
+
+	it('deploys only from main, and only once the repository variable is on', () => {
+		const workflow = read('deploy-cloudflare.yml');
+		expect(jobNames(workflow)).toEqual(['deploy']);
+		expect(job(workflow, 'deploy')).toMatch(
+			/^ {4}if: vars\.CLOUDFLARE_DEPLOY_ENABLED == 'true' && github\.ref == 'refs\/heads\/main'$/m,
+		);
+	});
+
+	it('has no other way to deploy', () => {
+		const deploys = readdirSync('.github/workflows').flatMap((name) =>
+			read(name)
+				.split('\n')
+				.filter((line) => /wrangler deploy|deploy:cloudflare/.test(line))
+				.filter((line) => !line.includes('--dry-run') && !line.trim().startsWith('#'))
+				.map(() => name),
+		);
+		expect(deploys).toEqual(['deploy-cloudflare.yml']);
+	});
+
+	it('passes the Clarity variables to the build', () => {
+		const build = read('deploy-cloudflare.yml')
+			.split(/^ {6}- /m)
+			.find((step) => step.includes('build:cloudflare'));
+		expect(build).toContain('VITE_CLARITY_ENABLED: ${{ vars.VITE_CLARITY_ENABLED }}');
+		expect(build).toContain('VITE_CLARITY_PROJECT_ID: ${{ vars.VITE_CLARITY_PROJECT_ID }}');
+	});
+
+	it('deploys translation commits unless the run was cancelled', () => {
+		const deploy = job(read('translate.yml'), 'deploy-cloudflare');
+		expect(deploy).toContain('uses: ./.github/workflows/deploy-cloudflare.yml');
+		expect(deploy).toContain('!cancelled()');
+		expect(deploy).toContain("needs.translate.outputs.pushed == 'true'");
+		expect(deploy).not.toContain('always()');
+		expect(deploy).not.toContain('secrets: inherit');
 	});
 });
