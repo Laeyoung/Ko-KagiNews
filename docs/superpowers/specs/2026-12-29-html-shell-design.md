@@ -89,7 +89,7 @@ Cloudflare 무료 플랜은 요청 하나에 CPU를 10ms까지 허용한다. 202
 
 - 앱의 CSS가 오기 전에 보여야 하므로 필요한 스타일을 `<style>`로 함께 넣는다. CSP의 `style-src`는 이미 `'unsafe-inline'`을 허용한다.
 - 다크 모드는 기존 테마 스크립트가 붙이는 `html.dark`를 따른다. 밝은 테마용과 어두운 테마용 이미지는 CSS 배경으로 넣어 필요한 것만 받는다.
-- 그림은 지금처럼 처음부터 돈다. 느린 모바일에서는 앱이 뜰 때까지 5초 넘게 걸리므로 멈춰 있으면 고장 난 것처럼 보인다. `@keyframes`의 이름과 시간은 `src/styles/index.css`와 같게 한다. 앱으로 넘어갈 때 각도가 튀지 않도록, `SplashScreen`이 마운트될 때 `#boot-splash`에서 이름이 같은 애니메이션의 `startTime`을 가져와 맞춘다(Web Animations API, 지원하지 않으면 건너뛴다).
+- 그림은 지금처럼 처음부터 돈다. 느린 모바일에서는 앱이 뜰 때까지 5초 넘게 걸리므로 멈춰 있으면 고장 난 것처럼 보인다. `@keyframes`의 이름과 내용, 시간, `cubic-bezier`, 반복은 `src/styles/index.css`와 같게 한다. 앱으로 넘어갈 때 각도가 튀지 않도록, `SplashScreen`이 마운트될 때 `#boot-splash`에서 이름이 같은 애니메이션의 `startTime`을 가져와 맞춘다(Web Animations API, 지원하지 않으면 건너뛴다).
 - 루트 레이아웃의 `onMount`에서 가장 먼저 `#boot-splash`를 지운다. 이때 `SplashScreen`이나 해당 페이지가 이미 그 위에 그려져 있으므로 빈 화면이 보이지 않는다.
 - 문구는 `ko.json`에서 복사한 값이다. 둘이 달라지지 않도록 단위 테스트로 비교한다.
 
@@ -97,7 +97,7 @@ UI 언어를 한국어가 아닌 언어로 바꾼 방문자에게 로딩 화면�
 
 ### 5.4 중복된 문구 요청 제거
 
-`language.initStrings()`는 받은 문구가 한국어라는 것을 상태에 기록하고(`currentLocale = 'ko'`), UI 언어가 `ko`나 `default`이면 `/api/locale/ko`를 요청하지 않는다. 다른 언어는 한 번만 받아 온다. 지금은 직접 호출과 바로 뒤의 `$effect`가 같은 문구를 두 번 요청하므로 직접 호출을 지우고 `$effect`만 남긴다. 다른 언어를 쓰다가 한국어로 돌아오면 이미 가진 문구를 쓴다.
+`language.initStrings()`는 받은 문구가 한국어라는 것을 상태에 기록하고(`currentLocale = 'ko'`), UI 언어가 `ko`나 `default`이면 `/api/locale/ko`를 요청하지 않는다. 다른 언어는 한 번만 받아 온다. 지금은 직접 호출과 바로 뒤의 `$effect`가 같은 문구를 두 번 요청하므로 직접 호출을 지우고 `$effect`만 남긴다. 다른 언어를 쓰다가 한국어로 돌아오면 이미 가진 문구를 쓴다. 이때 앞서 요청한 다른 언어의 문구가 늦게 도착해 한국어를 덮어쓰지 않도록, 응답이 왔을 때 선택된 언어가 바뀌어 있으면 버린다.
 
 ### 5.5 새 배치 알림 연결 제거
 
@@ -127,19 +127,20 @@ UI 언어를 한국어가 아닌 언어로 바꾼 방문자에게 로딩 화면�
 
 - `+layout.ts`: `ssr`이 `false`이고 `load`가 한국어 문구를 돌려준다.
 - `dataFile` matcher와 라우트: `.xml`, `.json`은 404, 나머지는 해당 없음.
-- `language`: `ko`와 `default`에서는 요청이 없고, `en`에서는 한 번 요청하며, `en`에서 `ko`로 돌아오면 요청 없이 한국어 문구가 된다.
-- `app.html`: 로딩 화면 문구가 `ko.json`과 같고, 애니메이션 이름과 시간이 `index.css`와 같다. 루트 레이아웃이 마운트되면 `#boot-splash`가 사라진다.
+- `language`: `ko`와 `default`에서는 요청이 없고, `en`에서는 한 번 요청하며, `en`에서 `ko`로 돌아오면 요청 없이 한국어 문구가 된다. 그 뒤에 도착한 `en` 응답은 무시한다.
+- `app.html`: 로딩 화면 문구가 `ko.json`과 같고, `@keyframes`와 `animation` 값이 `index.css`와 같다. 루트 레이아웃이 마운트되면 `#boot-splash`가 사라진다.
 
 **스모크 테스트**(`scripts/smoke-cloudflare.mjs`, CI와 배포 후에 실행)
 
 - 홈 HTML에 `id="boot-splash"`가 있고, 서버 렌더링을 했을 때만 들어가는 `node_ids`가 없으며, 크기가 20KB 이하다. `ssr = false`를 지운 빌드에서 이 검사가 실패하는지 한 번 확인한다.
 - 없는 `.xml` 파일이 404다.
 - `/s/<없는 코드>`가 3xx와 `Location: /`로 응답한다.
+- `scripts/smoke-cloudflare.test.ts`의 정상 응답 예시를 새 검사에 맞게 고치고, 검사마다 실패하는 경우를 테스트로 추가한다.
 
 **브라우저**(로컬 Worker, node 빌드)
 
 - 홈, 카테고리, 기사 링크, 지난 배치, `/about`, `/contribute`, 없는 주소, 다크 모드, 영어 UI를 열어 지금 배포된 사이트와 비교한다.
-- 첫 방문에서 `/api/sse/batches`, `/api/locale/ko`, `__data.json` 요청이 없다.
+- 첫 방문에서 `/api/sse/batches`, `/api/locale/ko`, `__data.json` 요청이 없다. 첫 방문의 Worker 요청 수를 바꾸기 전후로 센다.
 - 바꾸기 전후 빌드를 같은 조건(느린 모바일, 빠른 인터넷)에서 비교해 첫 화면 표시가 늦어지지 않았는지 확인한다.
 
 **Vercel** — 실제 방문자가 쓰는 곳이므로 머지 전에 PR 프리뷰에서, 머지 후에 운영 주소에서 같은 항목을 확인한다.
@@ -161,6 +162,6 @@ PR 하나를 revert하면 된다. 저장 데이터와 주소가 바뀌지 않으
 
 ## 10. 문서와 주석
 
-- `docs/cloudflare-deployment.md`: CPU 측정표와 그 아래 설명(`/api/sse/batches`, "P4 전에 페이지를 정적 HTML로 바꿉니다"), P2의 CPU 기준 옆 "통과하지 못합니다", 문제 해결 표의 1102 대응을 새 측정값에 맞게 고친다.
+- `docs/cloudflare-deployment.md`: CPU 측정표와 그 아래 설명(`/api/sse/batches`, "P4 전에 페이지를 정적 HTML로 바꿉니다"), P2의 CPU 기준 옆 "통과하지 못합니다", 문제 해결 표의 1102 대응, 첫 방문의 요청 수(약 75건)를 새 측정값에 맞게 고친다.
 - `CLAUDE.md`: "static/SSR app"과 CSP 항목의 "SSR pages"를 고치고, 페이지가 서버에서 렌더링되지 않는다는 점과 `#boot-splash`를 적는다.
-- 코드 주석: `cachePolicy.ts`와 `csp.js`의 "SSR page", `+layout.svelte`의 메타 태그 주석(`page.data (SSR)`, `+page.server.ts`)
+- 코드 주석: `cachePolicy.ts`와 `csp.js`의 "SSR page", `+layout.svelte`의 메타 태그 주석(`page.data (SSR)`, `+page.server.ts`), `language.svelte.ts`의 "from server", "server-provided"
