@@ -60,7 +60,7 @@
 
 - [ ] **Step 1: 실패하는 테스트 작성**
 
-`$effect`를 쓰므로 `$effect.root(() => language.initStrings(ko))` 안에서 부르고 `flushSync()`로 반영한다. 스토어가 모듈 상태를 가지므로 테스트마다 `vi.resetModules()` 후 다시 import한다. `$lib/client/sync-manager`는 mock한다. `fetch`는 `/api/locale/<lang>`마다 직접 resolve할 수 있는 mock으로 바꾼다.
+스토어는 정적으로 import한다. `vi.resetModules()`는 Svelte 런타임까지 다시 불러와 `$effect`가 실패할 수 있으므로 쓰지 않는다. 테스트마다 `localStorage.getItem`이 정해 둔 언어를 돌려주게 하고 `language.init()`을 부른 뒤, `$effect.root(() => language.initStrings(ko))`로 시작해 `flushSync()`로 반영한다. `afterEach`에서 root를 정리한다. `$lib/client/sync-manager`는 mock한다. `fetch`는 `/api/locale/<lang>`마다 직접 resolve할 수 있는 mock으로 바꾼다.
 
 ```ts
 const ko = { 'app.beta': { text: '베타', translationContext: '' } };
@@ -123,7 +123,7 @@ Expected: grep 결과 없음, 타입 오류 0개
 **Files:**
 - Modify: `src/app.html`, `src/lib/components/SplashScreen.svelte`, `src/routes/+layout.svelte`
 - Create: `src/lib/client/bootSplash.ts`
-- Test: `src/lib/client/bootSplash.test.ts`, `src/routes/layout.clarity.test.ts`(기존 파일에 추가하지 않고 `src/routes/layout.splash.test.ts` 신규)
+- Test: `src/lib/client/bootSplash.test.ts`, `src/lib/components/SplashScreen.test.ts`, `src/routes/layout.splash.test.ts` (모두 신규)
 
 **Interfaces:**
 - Produces: `continueBootSplash(root: HTMLElement): void`, `removeBootSplash(): void`
@@ -149,9 +149,11 @@ it.each(['spin-slow', 'spin-reverse'])('animates %s like the app', …)
 
 `layout.splash.test.ts` — `layout.clarity.test.ts`의 mock 구성을 따른다. `document.body`에 `<div id="boot-splash">`를 넣고 Layout을 렌더링하면 사라진다.
 
+`SplashScreen.test.ts` — `HTMLElement.prototype.getAnimations`를 요소에 따라 다른 목록을 돌려주는 stub으로 바꾸고 `#boot-splash`가 있는 상태에서 `SplashScreen`을 렌더링한다. 앱 쪽 애니메이션의 `startTime`이 로딩 화면의 값이 된다. (`onMount` 연결을 지우면 실패한다.) stub은 `afterEach`에서 지운다.
+
 - [ ] **Step 2: 실패 확인**
 
-Run: `npx vitest run --config vitest.config.unit.ts src/lib/client/bootSplash.test.ts src/routes/layout.splash.test.ts`
+Run: `npx vitest run --config vitest.config.unit.ts src/lib/client/bootSplash.test.ts src/lib/components/SplashScreen.test.ts src/routes/layout.splash.test.ts`
 Expected: FAIL (모듈 없음, `#boot-splash` 없음)
 
 - [ ] **Step 3: `bootSplash.ts` 구현**
@@ -160,7 +162,7 @@ Expected: FAIL (모듈 없음, `#boot-splash` 없음)
 
 - [ ] **Step 4: `app.html`**
 
-`%sveltekit.head%` 앞에 `<style>`, `<body>`의 첫 자식으로 `#boot-splash`를 넣는다. 값은 `SplashScreen.svelte`가 쓰는 Tailwind 클래스의 계산 결과다. 앱의 CSS가 로드된 뒤에도 모양이 변하지 않도록 margin과 글꼴을 모두 적는다.
+`%sveltekit.head%` 앞에 `<style>`, `<body>`의 첫 자식으로 `#boot-splash`를 넣는다. 값은 `SplashScreen.svelte`가 쓰는 Tailwind 클래스의 계산 결과다. 앱의 CSS가 로드된 뒤에도 모양이 변하지 않도록 margin과 글꼴을 모두 적는다. 다크 배경은 `src/styles/index.css`의 `#1a202c`가 아니라 `src/app.css`의 `.dark`가 덮어쓴 `#18181a`다. 글자 크기 설정을 바꾼 방문자는 지금처럼 앱이 뜰 때 크기가 바뀐다.
 
 ```html
 <style>
@@ -175,12 +177,13 @@ Expected: FAIL (모듈 없음, `#boot-splash` 없음)
   #boot-splash p { margin: 0; font-size: 1.25rem; line-height: 1.75rem; color: oklch(44.6% 0.03 256.802); }
   #boot-splash .note { margin-top: 1.5rem; }
   #boot-splash .note p { font-size: 0.75rem; line-height: 1rem; color: oklch(55.1% 0.027 264.364); }
-  html.dark #boot-splash { background: #1a202c; }
+  html.dark #boot-splash { background: #18181a; }
   html.dark #boot-splash h1 { color: #e2e8f0; }
   html.dark #boot-splash h1 span + span { color: #000; }
   html.dark #boot-splash p { color: oklch(70.7% 0.022 261.325); }
   html.dark #boot-splash .circle { background-image: url("%sveltekit.assets%/svg/spin_circle_dark.svg"); }
   /* spin-slow, spin-reverse: src/styles/index.css의 @keyframes를 그대로 복사 */
+  @media (prefers-reduced-motion: reduce) { #boot-splash .body, #boot-splash .circle { animation: none; } }
 </style>
 ```
 
@@ -190,7 +193,7 @@ Expected: FAIL (모듈 없음, `#boot-splash` 없음)
 
 - [ ] **Step 6: 통과 확인**
 
-Run: `npx vitest run --config vitest.config.unit.ts src/lib/client src/routes src/lib/server/csp.test.ts`
+Run: `npx vitest run --config vitest.config.unit.ts src/lib/client src/lib/components src/routes src/lib/server/csp.test.ts`
 Expected: PASS
 
 - [ ] **Step 7: 커밋** — `feat: show a static loading screen before the app starts`
@@ -218,6 +221,8 @@ it('keeps short links on the server', …)                // (await import('./s/
 it('answers missing data files with a short 404', …)    // GET() → 404, text/plain, 본문 'Not found'
 it('has no server load left that would add a __data.json request', …)
   // src/routes 아래 +layout.server.ts, +page.server.ts는 s/[code]/+page.server.ts 하나뿐
+it('uses the data file route for top-level paths only', …)
+  // src/routes에서 이름에 '=dataFile'이 든 폴더는 '[file=dataFile]' 하나뿐(하위 경로나 rest 매개변수 없음)
 
 // dataFile.test.ts
 it.each(['feed.xml', 'missing.json', 'a.b.xml'])('matches %s', …)
@@ -288,8 +293,9 @@ Expected: 새 테스트만 FAIL
 
 - [ ] **Step 5: 실제 Worker에서 확인**
 
-1. 빌드하고 `wrangler dev`를 띄운 뒤 `npm run smoke:cloudflare -- http://127.0.0.1:<port> --local` → `Smoke test passed`
-2. 저장소의 임시 복사본에서 `ssr = false`를 지우고 빌드해 같은 검사를 실행 → `FAIL shell`
+1. `npm run build:cloudflare` 후 `npx wrangler dev --port 8821`을 띄우고 `npm run smoke:cloudflare -- http://127.0.0.1:8821 --local` → `Smoke test passed`
+2. 스크래치 폴더의 임시 복사본에서 `ssr = false`를 지우고 빌드해 `--port 8822`로 띄운 뒤 `http://127.0.0.1:8822`를 검사 → `FAIL shell`
+3. 두 서버를 PID로 멈추고 임시 복사본을 지운다.
 
 - [ ] **Step 6: 커밋** — `test: check the HTML shell in the smoke test`
 
@@ -300,19 +306,19 @@ Expected: 새 테스트만 FAIL
 **Files:**
 - Modify: `docs/cloudflare-deployment.md`, `CLAUDE.md`, `src/lib/server/cachePolicy.ts`(주석), `src/lib/server/csp.js`(주석)
 
-- [ ] **Step 1: 바꾸기 전후 비교** — `main`과 이 브랜치의 Worker 빌드를 각각 `wrangler dev`로 띄우고 Chrome으로 확인한다.
+- [ ] **Step 1: 바꾸기 전후 비교** — `main`은 스크래치 폴더에 만든 임시 복사본에서 빌드해 `--port 8821`로, 이 브랜치는 `--port 8822`로 `wrangler dev`를 띄우고 Chrome으로 비교한다.
 
 | 확인 | 기준 |
 |---|---|
 | JS를 막은 화면과 앱의 `SplashScreen`(라이트, 다크) | 글자, 배지, 그림의 위치와 크기가 1px 안에서 같다 |
 | 로딩 화면에서 앱으로 넘어가는 순간 | 빈 화면이 없고, 두 그림의 `startTime`이 이어진다 |
-| `/`, 카테고리, 기사, 지난 배치, `/about`, `/contribute`, 없는 주소, 영어 UI | 최종 화면이 `main`과 같다. 없는 주소는 404 후 홈으로 이동 |
-| 첫 방문의 요청 | `/api/sse/batches`, `/api/locale/ko`, `__data.json` 없음. 전체 요청 수를 전후로 기록 |
+| `/`, 카테고리, 기사, 지난 배치, `/about`, `/contribute`, 없는 주소, `/a/b.xml`, 영어 UI, 다크 모드 | 최종 화면과 응답 상태가 `main`과 같다. 없는 주소는 404 후 홈으로 이동 |
+| 첫 방문의 요청 | `/api/sse/batches`, `/api/locale/ko`, `__data.json` 없음. Worker로 가는 요청 수(정적 파일 포함 여부를 구분)를 운영 문서의 "약 75건"과 같은 조건으로 전후에 기록 |
 | 콘솔 | `main`에 없던 오류나 CSP 위반 없음 |
 | 첫 화면 표시(느린 모바일, 빠른 인터넷, 각 3회 이상 번갈아) | 중앙값이 `main`보다 늦지 않다 |
 
-- [ ] **Step 2: node 빌드 확인** — `npm run build && npm start`로 `/`, 기사 주소, 없는 `.xml`, `/s/<없는 코드>`를 확인한다.
-- [ ] **Step 3: 문서와 주석** — Spec §10의 목록대로 고친다. CPU 수치는 Task 7에서 채우므로, 그 전까지 옛 수치를 새 수치처럼 적지 않는다.
+- [ ] **Step 2: node 빌드 확인** — `npm run build` 후 `PORT=8823 npm start`로 Step 1의 화면 목록, 첫 방문 요청, 콘솔을 같은 기준으로 확인한다. 없는 `.xml`(404)과 `/s/<없는 코드>`(리다이렉트)도 본다. 끝나면 띄운 서버를 모두 PID로 멈추고 임시 복사본을 지운다.
+- [ ] **Step 3: 문서와 주석** — Spec §10의 목록대로 고친다. 운영 문서의 "현재 상태"도 고친다. 자동 배포는 이미 켜져 있다(실행 기록은 `gh run list --workflow deploy-cloudflare.yml`). CPU 수치는 Task 7에서 채우므로, 그 전까지 옛 수치를 새 수치처럼 적지 않는다.
 - [ ] **Step 4: 커밋** — `docs: describe the static HTML shell`
 
 ---
@@ -322,7 +328,14 @@ Expected: 새 테스트만 FAIL
 - [ ] **Step 1: 개발 리뷰 루프**(dev-review-loop) — 두 번 연속 지적 사항이 없을 때까지
 - [ ] **Step 2: 푸시하고 PR을 연다.** CI가 모두 통과해야 한다.
 - [ ] **Step 3: PR의 Vercel 프리뷰 확인** — Spec §8 "Vercel" 목록
-- [ ] **Step 4: 배포 환경의 CPU** — 사용자에게 임시 Worker `ko-kaginews-cpu-test`의 배포와 삭제를 확인받는다. 승인되면 `npx wrangler deploy --name ko-kaginews-cpu-test`로 배포하고, `wrangler tail --format json`을 켠 채 서로 다른 쿼리 문자열을 붙인 페이지 200건과 없는 주소 200건을 보낸다. 끝나면 `npx wrangler delete --name ko-kaginews-cpu-test`로 지운다.
+- [ ] **Step 4: 배포 환경의 CPU**
+  1. `npx wrangler whoami`로 무료 플랜 계정인지 확인하고, 임시 Worker `ko-kaginews-cpu-test`의 배포와 삭제를 사용자에게 확인받는다.
+  2. 브랜치의 최신 커밋에서 `npm run build:cloudflare`를 다시 실행한다. (Task 6의 node 빌드가 `.svelte-kit/output`을 덮어썼다.)
+  3. `npx wrangler deploy --name ko-kaginews-cpu-test`
+  4. `npx wrangler tail ko-kaginews-cpu-test --format json`을 켠 채, 서로 다른 쿼리 문자열을 붙인 페이지 200건과 없는 주소 200건을 보낸다. 이름을 빼면 기존 배포본을 재게 된다.
+  5. 측정이 실패해도 `npx wrangler delete --name ko-kaginews-cpu-test`로 지우고, 주소가 응답하지 않는지 확인한다.
   - 통과 기준: 각각 중앙값 5ms 이하, 10ms를 넘는 요청 2건 이하, 오류 1102 없음
+  - **기준을 넘으면** 머지를 묻지 않는다. 결과를 사용자에게 알리고 Spec의 방법 B를 다시 검토한다.
+  - **승인받지 못하거나 임시 Worker를 쓸 수 없으면** 머지 후 자동 배포된 버전에서 같은 방법과 기준으로 잰다. 머지를 물을 때 CPU를 아직 재지 못했다고 밝힌다.
 - [ ] **Step 5: 새 수치를 운영 문서에 반영하고 푸시한다.**
-- [ ] **Step 6: 머지 여부를 사용자에게 묻는다.** 머지되면 Vercel과 Cloudflare의 운영 주소에서 같은 항목을 다시 확인한다.
+- [ ] **Step 6: 머지 여부를 사용자에게 묻는다.** 머지되면 Vercel 운영 주소에서 Step 3의 항목을 다시 확인한다. Cloudflare는 `deploy-cloudflare.yml` 실행이 성공했는지 본 뒤 확인한다. 실행이 건너뛰어졌으면 자동 배포가 꺼진 것이므로 사용자에게 알린다.
