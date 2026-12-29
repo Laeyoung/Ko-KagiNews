@@ -1,9 +1,9 @@
 // CDN cache policy, applied in src/hooks.server.ts. The upstream Kagi API sends
 // `no-cache, no-store` on everything, so without an override every request —
-// every story JSON, every proxied image — invokes a Vercel function and burns
-// Fluid Active CPU quota. The content model makes most of it safely cacheable:
-// one immutable batch per day, purged from the Vercel CDN on every production
-// deploy (and the translation cron deploys right after each sidecar update).
+// every story JSON, every proxied image — runs server code and burns CPU quota.
+// The content model makes most of it safely cacheable: one immutable batch per
+// day, and both CDNs start empty on every production deploy (the translation cron
+// deploys right after each sidecar update).
 //
 // Vercel consumes `s-maxage`/`stale-while-revalidate` at the edge and strips
 // them from the client response, so browsers only see the `max-age` part.
@@ -64,7 +64,7 @@ export function cachePolicyFor(method: string, pathname: string): CachePolicy | 
 		return null;
 	}
 
-	// SvelteKit build assets and static files are CDN-served on Vercel already;
+	// SvelteKit build assets and static files are CDN-served on Vercel and Cloudflare;
 	// under `node build` they are handled by sirv. Leave both alone.
 	if (pathname.startsWith('/_app/') || STATIC_EXT.test(pathname)) return null;
 

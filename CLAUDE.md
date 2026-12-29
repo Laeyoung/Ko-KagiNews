@@ -17,6 +17,10 @@ npm run dev              # Vite dev server
 npm run build            # Production build (@sveltejs/adapter-node → ./build)
 npm start                # node build  (run the built server)
 
+npm run build:cloudflare   # Build the Cloudflare Worker (→ .svelte-kit/cloudflare)
+npm run preview:cloudflare # wrangler dev on that build
+npm run smoke:cloudflare -- http://127.0.0.1:8787 --local  # Check a running Worker
+
 npm run check            # svelte-kit sync + svelte-check (types)
 npm run lint             # Biome lint          / lint:fix to autofix
 npm run format           # Biome format --write / format:check to verify
@@ -65,11 +69,19 @@ Route params are validated by matchers in `src/params/` (`batchId` accepts UUID,
 
 `src/lib/client/clarity.ts` is the **only** third-party analytics in the app (heatmaps + **session recordings**). It is scheduled from the root layout's `onMount` and runs on idle. The default project id in `clarity.ts` is this fork's Clarity project; forks must override it via `VITE_CLARITY_PROJECT_ID`.
 
-- **Gate**: loads only when `VITE_CLARITY_ENABLED=true` at build time — set it on the production environment only, since preview/CI builds are also `dev === false`. Not a runtime kill-switch: removing the var needs a redeploy.
+- **Gate**: loads only when `VITE_CLARITY_ENABLED=true` at build time — set it on the production environment only (Vercel: the Production environment; Cloudflare: a repository variable read by `deploy-cloudflare.yml`), since preview/CI builds are also `dev === false`. Not a runtime kill-switch: removing the var needs a redeploy.
 - **No cookie-consent gate exists yet.** Do not enable the flag before a consent gate and a privacy notice ship (GDPR Art.6/ePrivacy 5(3), PIPA Art.15/22, 28-8, 30).
 - **Masking**: the `data-clarity-mask="true"` attribute (masks a node and its descendants) is applied to the surfaces enumerated in the `clarity.ts` docstring — that docstring is the canonical list. Add the attribute when introducing UI that renders user input outside a real form field; dashboard masking mode is assumed to be **Strict** and only covers form fields on Balanced.
 - **CSP**: `kit.csp` (hash mode) is built by `src/lib/server/csp.js`. `script-src` allows only same-origin, hashed inline scripts (the `app.html` theme script is hashed automatically at build time) and `*.clarity.ms`. Adding a new third-party script or iframe host means adding it there, or the browser blocks it. Don't switch to nonce mode: SSR pages are CDN-cached (`hooks.server.ts`), so the nonce would be shared across visitors.
 - **Verifying it is live**: load production and confirm a `clarity.ms/tag/` request in the network panel, then check the Clarity dashboard's live sessions.
+
+## Deployment
+
+`svelte.config.js` picks the adapter at build time: `DEPLOY_TARGET=cloudflare` (set by `build:cloudflare`) → Cloudflare Workers, else `VERCEL` → Vercel, else node. Vercel is production; Cloudflare deploys stay off until the repository variable `CLOUDFLARE_DEPLOY_ENABLED` is `true`. Runbook: `docs/cloudflare-deployment.md`.
+
+- **Cache headers**: lifetimes per path live once in `src/lib/server/cachePolicy.ts`. `hooks.server.ts` turns them into Vercel/node headers, or into Cloudflare ones via `cloudflareCache.ts`. Read the comment there before changing either: on Cloudflare a response without an explicit `no-store` gets cached and shared.
+- **Static file headers** exist twice: `vercel.json` and `_headers`. Keep them in step.
+- **No filesystem at runtime** on Vercel or Cloudflare: sidecars are bundled through `src/lib/server/bundledSidecars.ts`.
 
 ## Community data files (edited via PR, validated in CI)
 
@@ -84,5 +96,7 @@ The `quality.yml` CI workflow runs the matching validator only when the correspo
 
 - `ci.yml` — svelte-kit sync + `svelte-check` (uses `tsconfig.svelte-check.json`).
 - `build-test.yml` — build, unit tests w/ coverage, then boots the preview server, smoke-tests `/` and `/latest`, runs Lighthouse, then `test:all`.
+- `build-test.yml` also has a `cloudflare` job: builds the Worker, `wrangler deploy --dry-run`, then smoke-tests it under `wrangler dev`. Needs no credentials.
+- `deploy-cloudflare.yml` — builds and deploys `main` to Cloudflare. Runs on push and is called by `translate.yml` after it pushes sidecars (a `GITHUB_TOKEN` push triggers no workflows). No-op unless `CLOUDFLARE_DEPLOY_ENABLED` is `true`.
 - `quality.yml` — Prettier + Biome + JSON/data-file validation on changed files (advisory, reviewdog).
 - `sort-feeds.yml` — feed sorting automation.

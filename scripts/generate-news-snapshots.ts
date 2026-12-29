@@ -1,4 +1,4 @@
-// Run in the translation workflow, never at request time or during a Vercel build.
+// Run in the translation workflow, never at request time or during a deploy build.
 import type { Sidecar } from "../src/lib/server/translations";
 import { applyTranslations } from "../src/lib/translation/applyTranslations";
 import {
