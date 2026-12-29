@@ -329,13 +329,13 @@ Expected: 새 테스트만 FAIL
 - [ ] **Step 2: 푸시하고 PR을 연다.** CI가 모두 통과해야 한다.
 - [ ] **Step 3: PR의 Vercel 프리뷰 확인** — Spec §8 "Vercel" 목록
 - [ ] **Step 4: 배포 환경의 CPU**
-  1. `npx wrangler whoami`로 무료 플랜 계정인지 확인하고, 임시 Worker `ko-kaginews-cpu-test`의 배포와 삭제를 사용자에게 확인받는다.
+  1. `npx wrangler whoami`의 계정이 지금 배포본(`ko-kaginews.laeyoung.workers.dev`)이 있는 무료 플랜 계정과 같은지 확인한다. `whoami`는 요금제를 보여 주지 않으므로 승인을 요청할 때 계정을 함께 밝힌다. 임시 Worker `ko-kaginews-cpu-test`의 배포와 삭제를 사용자에게 확인받는다.
   2. 브랜치의 최신 커밋에서 `npm run build:cloudflare`를 다시 실행한다. (Task 6의 node 빌드가 `.svelte-kit/output`을 덮어썼다.)
   3. `npx wrangler deploy --name ko-kaginews-cpu-test`
   4. `npx wrangler tail ko-kaginews-cpu-test --format json`을 켠 채, 서로 다른 쿼리 문자열을 붙인 페이지 200건과 없는 주소 200건을 보낸다. 이름을 빼면 기존 배포본을 재게 된다.
   5. 측정이 실패해도 `npx wrangler delete --name ko-kaginews-cpu-test`로 지우고, 주소가 응답하지 않는지 확인한다.
   - 통과 기준: 각각 중앙값 5ms 이하, 10ms를 넘는 요청 2건 이하, 오류 1102 없음
   - **기준을 넘으면** 머지를 묻지 않는다. 결과를 사용자에게 알리고 Spec의 방법 B를 다시 검토한다.
-  - **승인받지 못하거나 임시 Worker를 쓸 수 없으면** 머지 후 자동 배포된 버전에서 같은 방법과 기준으로 잰다. 머지를 물을 때 CPU를 아직 재지 못했다고 밝힌다.
-- [ ] **Step 5: 새 수치를 운영 문서에 반영하고 푸시한다.**
+  - **승인받지 못하거나 임시 Worker를 쓸 수 없으면** 머지 후 자동 배포된 버전에서 같은 방법과 기준으로 잰다. 머지를 물을 때 CPU를 아직 재지 못했다고 밝힌다. 잰 수치는 후속 PR로 운영 문서에 적는다. 기준을 넘으면 사용자에게 알리고, revert(Spec §9)할지 묻고, 방법 B를 다시 검토한다.
+- [ ] **Step 5: 머지 전에 쟀으면 새 수치를 운영 문서에 반영하고 푸시한다.**
 - [ ] **Step 6: 머지 여부를 사용자에게 묻는다.** 머지되면 Vercel 운영 주소에서 Step 3의 항목을 다시 확인한다. Cloudflare는 `deploy-cloudflare.yml` 실행이 성공했는지 본 뒤 확인한다. 실행이 건너뛰어졌으면 자동 배포가 꺼진 것이므로 사용자에게 알린다.
