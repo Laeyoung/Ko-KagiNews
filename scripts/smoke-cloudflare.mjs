@@ -14,8 +14,14 @@ const RATE_LIMIT_WAITS_MS = [5_000, 15_000];
 const EDGE_CACHE_ATTEMPTS = 6;
 const EDGE_CACHE_WAIT_MS = 5_000;
 
+/** @param {number} ms */
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+/**
+ * @param {unknown} condition
+ * @param {string} message
+ * @returns {asserts condition}
+ */
 function assert(condition, message) {
 	if (!condition) throw new Error(message);
 }
@@ -38,9 +44,15 @@ export async function runSmoke({
 	sleep = wait,
 }) {
 	const origin = baseUrl.replace(/\/+$/, '');
+	/** @type {string[]} */
 	const failures = [];
+	/** @type {string[]} */
 	const warnings = [];
 
+	/**
+	 * @param {string} path
+	 * @param {Record<string, string>} [headers]
+	 */
 	async function get(path, headers = {}) {
 		for (let attempt = 0; ; attempt++) {
 			const response = await fetch(`${origin}${path}`, {
@@ -56,13 +68,24 @@ export async function runSmoke({
 		}
 	}
 
+	/**
+	 * @param {string} path
+	 * @param {Record<string, string>} [headers]
+	 */
 	async function getOk(path, headers) {
 		const response = await get(path, headers);
 		assert(response.status === 200, `expected 200, got ${response.status}`);
 		return response;
 	}
 
-	/** Runs one check; whatever goes wrong becomes a failure and the next check still runs. */
+	/**
+	 * Runs one check; whatever goes wrong becomes a failure and the next check still runs.
+	 *
+	 * @template T
+	 * @param {string} name
+	 * @param {() => Promise<T>} run
+	 * @returns {Promise<T | undefined>}
+	 */
 	async function check(name, run) {
 		try {
 			return await run();
@@ -72,10 +95,9 @@ export async function runSmoke({
 		}
 	}
 
-	let etag = null;
-	await check('home', async () => {
+	const etag = await check('home', async () => {
 		const { headers } = await getOk('/');
-		etag = headers.get('etag');
+		const etag = headers.get('etag');
 		assert(headers.get('content-type')?.includes('text/html'), 'not an HTML response');
 		assert(headers.has('content-security-policy'), 'no Content-Security-Policy header');
 		assert(etag?.startsWith('W/'), `expected a weak ETag, got ${etag}`);
@@ -83,6 +105,7 @@ export async function runSmoke({
 			const policy = headers.get('cloudflare-cdn-cache-control');
 			assert(policy === FIVE_MIN, `unexpected cloudflare-cdn-cache-control: ${policy}`);
 		}
+		return etag;
 	});
 
 	if (local) {
@@ -157,6 +180,7 @@ export async function runSmoke({
 	return { failures, warnings };
 }
 
+/** @param {string[]} args */
 async function main(args) {
 	const baseUrl = args.find((arg) => !arg.startsWith('--'));
 	if (!baseUrl) {
