@@ -1,6 +1,7 @@
 <script lang="ts">
 import { browser } from '$app/environment';
 import { page } from '$app/state';
+import { removeBootSplash } from '$lib/client/bootSplash';
 import { initClarity } from '$lib/client/clarity';
 import { isRtlLocale } from '$lib/client/rtl-detection';
 import { syncManager } from '$lib/client/sync-manager';
@@ -56,8 +57,7 @@ if (browser) {
 }
 
 // Merge base meta tags with page-specific ones
-// Priority order: pageMetadata store (client-side) > page.data (SSR) > base tags
-// page.data contains the data from individual +page.server.ts files
+// Priority order: pageMetadata store > page.data (from load functions) > base tags
 let metaTags = $derived(
 	deepMerge(data.baseMetaTags, deepMerge(page.data?.pageMetaTags || {}, pageMetadata || {})),
 );
@@ -80,6 +80,9 @@ $effect(() => {
 });
 
 onMount(async () => {
+	// Child components mount first, so the page is already there underneath.
+	removeBootSplash();
+
 	// Analytics: scheduled up front but only *runs* once the main thread is idle,
 	// so it never competes with hydration or app init. Scheduling before the
 	// awaits below matters — a rejected `syncManager.initialize()` would

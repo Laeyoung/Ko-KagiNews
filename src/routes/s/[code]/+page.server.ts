@@ -1,6 +1,10 @@
 import { redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 
+// Rendering is off for every other page (../../+layout.ts), which would also turn
+// the redirect below into client-side code.
+export const ssr = true;
+
 // In public repo, redirect to the production API
 const API_BASE = 'https://kite.kagi.com';
 

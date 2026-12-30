@@ -68,7 +68,7 @@ export function cachePolicyFor(method: string, pathname: string): CachePolicy | 
 	// under `node build` they are handled by sirv. Leave both alone.
 	if (pathname.startsWith('/_app/') || STATIC_EXT.test(pathname)) return null;
 
-	// SSR pages: all data loading happens client-side, so the HTML shell is the
+	// Pages: all data loading happens client-side, so the HTML shell is the
 	// same for every visitor. Short CDN cache, browsers always revalidate.
 	return FIVE_MIN;
 }

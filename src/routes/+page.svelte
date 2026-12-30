@@ -404,7 +404,6 @@ const storyToggle = useStoryToggle(
 // Page setup (onMount)
 usePageSetup({
 	parseInitialUrl,
-	s,
 	setIsLoadingCategory: (v) => {
 		state.isLoadingCategory = v;
 	},

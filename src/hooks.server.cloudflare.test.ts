@@ -23,7 +23,7 @@ const run = (
 };
 
 describe('hooks.server handle on Cloudflare', () => {
-	it('stores anonymous SSR pages at the edge', async () => {
+	it('stores anonymous pages at the edge', async () => {
 		const res = await run('/', new Response('page'));
 		expect(res.headers.get(CDN)).toBe(FIVE_MIN);
 		expect(res.headers.get('cache-control')).toBe('public, no-cache');

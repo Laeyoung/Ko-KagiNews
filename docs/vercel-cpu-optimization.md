@@ -58,7 +58,7 @@ Compare equal 24-hour windows in Vercel Observability, then a full week:
 
 1. Filter to ko-kaginews, production, same duration and timezone.
 2. Record Active CPU seconds, total requests, Function invocations, and memory usage.
-3. Inspect paths: story APIs, image/favicon proxies, and SSR pages separately.
+3. Inspect paths: story APIs, image/favicon proxies, and HTML pages separately.
 4. Confirm normal Korean category loads request `/news/<hash>.json` without a story
    API invocation. Confirm other languages still call the API successfully.
 5. Compare CPU per 1,000 page visits alongside total CPU to account for traffic.

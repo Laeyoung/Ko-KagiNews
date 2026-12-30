@@ -12,6 +12,8 @@ const BATCH = '11111111-2222-3333-4444-555555555555';
 const CATEGORY = '66666666-7777-8888-9999-000000000000';
 const STORIES = `/api/batches/${BATCH}/categories/${CATEGORY}/stories`;
 const MISSING_ASSET = '/_app/immutable/smoke-test-missing.js';
+const MISSING_DATA_FILE = '/smoke-test-missing.xml';
+const MISSING_SHORT_LINK = '/s/smoke-test-missing';
 const HOME: Reply = {
 	headers: {
 		'content-type': 'text/html',
@@ -20,7 +22,7 @@ const HOME: Reply = {
 		'cloudflare-cdn-cache-control':
 			'public, max-age=300, stale-while-revalidate=3600, stale-if-error=3600',
 	},
-	body: '<!doctype html>',
+	body: '<!doctype html><div id="boot-splash"></div>',
 };
 const json = (value: unknown, headers: Record<string, string> = {}): Reply => ({
 	headers: { 'content-type': 'application/json', ...headers },
@@ -34,6 +36,8 @@ const homeWith = (headers: Record<string, string>): Reply => ({
 const healthy = (overrides: Routes = {}): Routes => ({
 	'/': HOME,
 	[MISSING_ASSET]: { status: 404, headers: { 'cache-control': 'no-store' } },
+	[MISSING_DATA_FILE]: { status: 404, headers: { 'content-type': 'text/plain' }, body: 'Not found' },
+	[MISSING_SHORT_LINK]: { status: 302, headers: { location: '/' } },
 	'/api/batches/latest': json({ id: BATCH }),
 	'/news/manifest.json': json({ [`${BATCH}/${CATEGORY}`]: '/news/a.json' }),
 	'/news/a.json': json({}, { 'cache-control': 'public, max-age=31536000, immutable' }),
@@ -176,6 +180,49 @@ describe('runSmoke', () => {
 			healthy({ [MISSING_ASSET]: { status, headers: { 'cache-control': cacheControl } } }),
 		);
 		expect(failures).toEqual([expect.stringMatching(error)]);
+	});
+
+	it.each([
+		['has no loading screen', '<!doctype html>', /^shell: .*boot-splash/],
+		[
+			'was rendered on the server',
+			`${HOME.body}<script>kit.start(app, element, { node_ids: [0, 2] });</script>`,
+			/^shell: .*server/,
+		],
+		['is larger than 20 KB', HOME.body + 'x'.repeat(20 * 1024), /^shell: .*bytes/],
+	])('fails when the home page %s', async (_name, body, error) => {
+		const { failures } = await smoke(healthy({ '/': { ...HOME, body } }));
+		expect(failures).toEqual([expect.stringMatching(error)]);
+	});
+
+	it.each([
+		['is not a 404', 200, 'text/plain', /^missing-data-file: .*200/],
+		['is a 404 page', 404, 'text/html', /^missing-data-file: .*text\/html/],
+	])('fails when the response to a missing data file %s', async (_name, status, type, error) => {
+		const { failures } = await smoke(
+			healthy({ [MISSING_DATA_FILE]: { status, headers: { 'content-type': type } } }),
+		);
+		expect(failures).toEqual([expect.stringMatching(error)]);
+	});
+
+	it.each([
+		['renders a page', { status: 200 }, /^short-link: .*200/],
+		[
+			'leads elsewhere',
+			{ status: 302, headers: { location: 'https://elsewhere.test/' } },
+			/^short-link: .*elsewhere/,
+		],
+		['names no target', { status: 302 }, /^short-link: .*null/],
+	])('fails when an unknown short link %s', async (_name, reply: Reply, error) => {
+		const { failures } = await smoke(healthy({ [MISSING_SHORT_LINK]: reply }));
+		expect(failures).toEqual([expect.stringMatching(error)]);
+	});
+
+	it('accepts an absolute redirect to the home page', async () => {
+		const { failures } = await smoke(
+			healthy({ [MISSING_SHORT_LINK]: { status: 302, headers: { location: 'https://x.test/' } } }),
+		);
+		expect(failures).toEqual([]);
 	});
 
 	it('fails when stories come back without Korean', async () => {

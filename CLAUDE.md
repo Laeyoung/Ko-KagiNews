@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Kagi News (kite.kagi.com) front-end — a SvelteKit static/SSR app that presents a once-daily, curated news digest. This fork (`Laeyoung/Ko-KagiNews`) adds Korean translation support; see `docs/korean-translation-spec.md` for that ongoing work.
+Kagi News (kite.kagi.com) front-end — a client-rendered SvelteKit app that presents a once-daily, curated news digest. This fork (`Laeyoung/Ko-KagiNews`) adds Korean translation support; see `docs/korean-translation-spec.md` for that ongoing work.
 
 **The front-end holds no news data of its own.** Every `src/routes/api/**/+server.ts` route is a thin proxy to `https://kite.kagi.com/api` via `createProxy()` in `src/lib/server/proxy.ts`. There is no database of stories and no generation/translation pipeline in this repo — the upstream Kagi backend produces the content. (Drizzle/postgres deps exist but are not the story source.)
 
@@ -56,6 +56,8 @@ Route params are validated by matchers in `src/params/` (`batchId` accepts UUID,
 
 ## Architecture layers
 
+- **Pages are not rendered on the server**: `src/routes/+layout.ts` sets `ssr = false`, so every page is the same small HTML shell and Cloudflare's 10 ms CPU limit holds. Don't add `+page.server.ts` or `+layout.server.ts` loads (each costs an extra `__data.json` request); `s/[code]` is the exception, because it answers with a redirect. The smoke test fails if rendering comes back.
+- **Loading screen**: `#boot-splash` in `src/app.html` is a static copy of `SplashScreen.svelte` and shows until the app mounts. Change both together; `src/lib/client/bootSplash.test.ts` compares the copy and the animations, not the colours or sizes.
 - `src/routes/api/**/+server.ts` — proxy endpoints (see above). Widgets (`/api/widgets/{crypto,f1,nfl,nhl,weather}`) and helpers like `image-proxy`, `favicon-proxy`, `geocode`, `shorten` are the non-trivial ones.
 - `src/lib/services/` — data-fetching + domain logic (`batchService`, `storiesService`, `mediaService`, `chaosIndexService`, `onThisDayService`, search under `services/search/`). `dataService.ts` is a facade + a reload pub/sub (`onReload`/`beforeReload`).
 - `src/lib/stores/*.svelte.ts` — Svelte 5 runes-based state (theme, language, settings, timeTravel, etc.).
@@ -72,12 +74,12 @@ Route params are validated by matchers in `src/params/` (`batchId` accepts UUID,
 - **Gate**: loads only when `VITE_CLARITY_ENABLED=true` at build time — set it on the production environment only (Vercel: the Production environment; Cloudflare: a repository variable read by `deploy-cloudflare.yml`), since preview/CI builds are also `dev === false`. Not a runtime kill-switch: removing the var needs a redeploy.
 - **No cookie-consent gate exists yet.** Do not enable the flag before a consent gate and a privacy notice ship (GDPR Art.6/ePrivacy 5(3), PIPA Art.15/22, 28-8, 30).
 - **Masking**: the `data-clarity-mask="true"` attribute (masks a node and its descendants) is applied to the surfaces enumerated in the `clarity.ts` docstring — that docstring is the canonical list. Add the attribute when introducing UI that renders user input outside a real form field; dashboard masking mode is assumed to be **Strict** and only covers form fields on Balanced.
-- **CSP**: `kit.csp` (hash mode) is built by `src/lib/server/csp.js`. `script-src` allows only same-origin, hashed inline scripts (the `app.html` theme script is hashed automatically at build time) and `*.clarity.ms`. Adding a new third-party script or iframe host means adding it there, or the browser blocks it. Don't switch to nonce mode: SSR pages are CDN-cached (`hooks.server.ts`), so the nonce would be shared across visitors.
+- **CSP**: `kit.csp` (hash mode) is built by `src/lib/server/csp.js`. `script-src` allows only same-origin, hashed inline scripts (the `app.html` theme script is hashed automatically at build time) and `*.clarity.ms`. Adding a new third-party script or iframe host means adding it there, or the browser blocks it. Don't switch to nonce mode: pages are CDN-cached (`hooks.server.ts`), so the nonce would be shared across visitors.
 - **Verifying it is live**: load production and confirm a `clarity.ms/tag/` request in the network panel, then check the Clarity dashboard's live sessions.
 
 ## Deployment
 
-`svelte.config.js` picks the adapter at build time: `DEPLOY_TARGET=cloudflare` (set by `build:cloudflare`) → Cloudflare Workers, else `VERCEL` → Vercel, else node. Vercel is production; Cloudflare deploys stay off until the repository variable `CLOUDFLARE_DEPLOY_ENABLED` is `true`. Runbook: `docs/cloudflare-deployment.md`.
+`svelte.config.js` picks the adapter at build time: `DEPLOY_TARGET=cloudflare` (set by `build:cloudflare`) → Cloudflare Workers, else `VERCEL` → Vercel, else node. Vercel is production; `main` is also deployed to Cloudflare while the repository variable `CLOUDFLARE_DEPLOY_ENABLED` is `true` (on since 2026-12-29). Runbook: `docs/cloudflare-deployment.md`.
 
 - **Cache headers**: lifetimes per path live once in `src/lib/server/cachePolicy.ts`. `hooks.server.ts` turns them into Vercel/node headers, or into Cloudflare ones via `cloudflareCache.ts`. Read the comment there before changing either: on Cloudflare a response without an explicit `no-store` gets cached and shared.
 - **Static file headers** exist twice: `vercel.json` and `_headers`. Keep them in step.

@@ -1,3 +1,4 @@
+import { untrack } from 'svelte';
 import { browser } from '$app/environment';
 import { syncManager } from '$lib/client/sync-manager';
 
@@ -80,6 +81,8 @@ async function loadLocaleData(lang: string) {
 		const response = await fetch(`/api/locale/${lang}`);
 		if (response.ok) {
 			const data = await response.json();
+			// The visitor may have picked another language while this one loaded.
+			if (languageState.current !== lang) return;
 			languageState.currentStrings = data.strings;
 			languageState.currentLocale = data.locale;
 		}
@@ -140,30 +143,25 @@ export const language = {
 		applyLanguage(storedLanguage);
 	},
 
-	initStrings(initialStrings: Record<string, LocaleEntry>) {
+	/** `koreanStrings` ship with the app bundle; every other language is fetched. */
+	initStrings(koreanStrings: Record<string, LocaleEntry>) {
 		if (!browser) return;
 
-		// Initialize with page data (which already comes in the correct language from server)
-		languageState.currentStrings = initialStrings;
+		const useKorean = () => {
+			languageState.currentStrings = koreanStrings;
+			languageState.currentLocale = 'ko';
+		};
+		// Also the fallback while another language loads, or when it fails to.
+		useKorean();
 
-		// If current language is not default, load that language's strings immediately
-		if (languageState.current !== 'default') {
-			loadLocaleData(languageState.current);
-		}
-
-		// Watch for language changes
 		$effect(() => {
 			const lang = languageState.current;
-
-			// For "default", keep using server-provided strings
-			if (lang === 'default') {
-				languageState.currentStrings = initialStrings;
-				languageState.currentLocale = 'ko';
+			if (lang === 'default' || lang === 'ko') {
+				useKorean();
 				return;
 			}
-
-			// For explicit language, load that language's data if it changed
-			if (lang !== languageState.currentLocale) {
+			// Untracked: a reply whose locale differs from `lang` must not trigger a refetch.
+			if (lang !== untrack(() => languageState.currentLocale)) {
 				loadLocaleData(lang);
 			}
 		});
