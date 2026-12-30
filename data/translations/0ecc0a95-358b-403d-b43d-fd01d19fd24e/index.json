@@ -1,7 +1,7 @@
 {
   "version": 1,
   "batchId": "0ecc0a95-358b-403d-b43d-fd01d19fd24e",
-  "updatedAt": "2026-12-30T17:58:30.335Z",
+  "updatedAt": "2026-12-30T18:23:01.368Z",
   "categories": {
     "fcfddaa9-b86f-4dbc-beff-6932eec78a86": {
       "slug": "ai",
@@ -38,7 +38,7 @@
     },
     "cfa0f106-e8b2-49c2-add8-e238125eccba": {
       "slug": "world",
-      "status": "ok",
+      "status": "skipped",
       "storyCount": 12,
       "translated": 12,
       "failed": 0,
@@ -74,7 +74,7 @@
     "status": "skipped"
   },
   "run": {
-    "attempted": 4,
+    "attempted": 3,
     "failed": 3,
     "failureRatePct": null,
     "unresolvedSlugs": []
