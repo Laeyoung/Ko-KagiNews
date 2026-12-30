@@ -79,7 +79,7 @@ Route params are validated by matchers in `src/params/` (`batchId` accepts UUID,
 
 ## Deployment
 
-`svelte.config.js` picks the adapter at build time: `DEPLOY_TARGET=cloudflare` (set by `build:cloudflare`) → Cloudflare Workers, else `VERCEL` → Vercel, else node. Vercel is production; `main` is also deployed to Cloudflare while the repository variable `CLOUDFLARE_DEPLOY_ENABLED` is `true` (on since 2026-12-29). Runbook: `docs/cloudflare-deployment.md`.
+`svelte.config.js` picks the adapter at build time: `DEPLOY_TARGET=cloudflare` (set by `build:cloudflare`) → Cloudflare Workers, else `VERCEL` → Vercel, else node. Cloudflare is production: `main` is deployed there while the repository variable `CLOUDFLARE_DEPLOY_ENABLED` is `true`. Vercel still builds the app as a fallback, but `vercel.json` redirects `ko-kaginews.vercel.app` to Cloudflare. Runbook: `docs/cloudflare-deployment.md`.
 
 - **Cache headers**: lifetimes per path live once in `src/lib/server/cachePolicy.ts`. `hooks.server.ts` turns them into Vercel/node headers, or into Cloudflare ones via `cloudflareCache.ts`. Read the comment there before changing either: on Cloudflare a response without an explicit `no-store` gets cached and shared.
 - **Static file headers** exist twice: `vercel.json` and `_headers`. Keep them in step.
