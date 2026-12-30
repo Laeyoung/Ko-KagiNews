@@ -1,5 +1,6 @@
 <script lang="ts">
 import { onMount } from 'svelte';
+import { continueBootSplash } from '$lib/client/bootSplash';
 import { s } from '$lib/client/localization.svelte';
 import { themeSettings } from '$lib/data/settings.svelte.js';
 
@@ -23,9 +24,12 @@ let {
 // Smooth animated progress counter
 let displayProgress = $state(0);
 let animationFrame: number;
+let root: HTMLElement;
 
 // Animation loop that runs continuously
 onMount(() => {
+	continueBootSplash(root);
+
 	const animate = () => {
 		const diff = progress - displayProgress;
 
@@ -54,7 +58,9 @@ onMount(() => {
 });
 </script>
 
+<!-- src/app.html has a static copy of this for the time before the app mounts. -->
 <div
+  bind:this={root}
   class="fixed inset-0 z-50 flex items-center justify-center bg-white dark:bg-dark-bg"
 >
   <div class="text-center">
