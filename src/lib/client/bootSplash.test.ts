@@ -9,7 +9,11 @@ type Spin = { animationName: string; startTime: number | null };
 function element(id: string, animations?: Spin[]): HTMLElement {
 	const node = document.createElement('div');
 	node.id = id;
-	if (animations) node.getAnimations = () => animations as unknown as Animation[];
+	if (animations) {
+		// The images inside the splash are what turns, not the splash itself.
+		node.getAnimations = (options) =>
+			(options?.subtree ? animations : []) as unknown as Animation[];
+	}
 	document.body.append(node);
 	return node;
 }
