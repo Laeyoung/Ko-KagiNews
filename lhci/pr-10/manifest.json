@@ -1,0 +1,26 @@
+[
+  {
+    "url": "http://127.0.0.1:5173/?skip_intro=1",
+    "isRepresentativeRun": true,
+    "htmlPath": "/home/runner/work/Ko-KagiNews/Ko-KagiNews/.lighthouseci/127_0_0_1--2026_12_30_01_55_17.report.html",
+    "jsonPath": "/home/runner/work/Ko-KagiNews/Ko-KagiNews/.lighthouseci/127_0_0_1--2026_12_30_01_55_17.report.json",
+    "summary": {
+      "performance": 0.68,
+      "accessibility": 0.85,
+      "best-practices": 1,
+      "seo": 0.83
+    }
+  },
+  {
+    "url": "http://127.0.0.1:5173/latest?skip_intro=1",
+    "isRepresentativeRun": true,
+    "htmlPath": "/home/runner/work/Ko-KagiNews/Ko-KagiNews/.lighthouseci/127_0_0_1-latest-2026_12_30_01_55_32.report.html",
+    "jsonPath": "/home/runner/work/Ko-KagiNews/Ko-KagiNews/.lighthouseci/127_0_0_1-latest-2026_12_30_01_55_32.report.json",
+    "summary": {
+      "performance": 0.96,
+      "accessibility": 0.85,
+      "best-practices": 1,
+      "seo": 0.83
+    }
+  }
+]
