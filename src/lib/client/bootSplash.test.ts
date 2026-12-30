@@ -93,5 +93,6 @@ describe('the boot splash in app.html', () => {
 		expect(app.keyframes).toBeTruthy();
 		expect(app.animation).toContain(name);
 		expect(rules(appHtml, `#boot-splash ${part}`)).toEqual(app);
+		expect(splash?.querySelector(part)).not.toBeNull();
 	});
 });
