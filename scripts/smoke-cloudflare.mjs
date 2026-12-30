@@ -13,6 +13,7 @@ const REQUEST_TIMEOUT_MS = 30_000;
 const RATE_LIMIT_WAITS_MS = [5_000, 15_000];
 const EDGE_CACHE_ATTEMPTS = 6;
 const EDGE_CACHE_WAIT_MS = 5_000;
+const SHELL_MAX_BYTES = 20 * 1024;
 
 /** @param {number} ms */
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -95,8 +96,8 @@ export async function runSmoke({
 		}
 	}
 
-	const etag = await check('home', async () => {
-		const { headers } = await getOk('/');
+	const home = await check('home', async () => {
+		const { headers, body } = await getOk('/');
 		const etag = headers.get('etag');
 		assert(headers.get('content-type')?.includes('text/html'), 'not an HTML response');
 		assert(headers.has('content-security-policy'), 'no Content-Security-Policy header');
@@ -105,8 +106,19 @@ export async function runSmoke({
 			const policy = headers.get('cloudflare-cdn-cache-control');
 			assert(policy === FIVE_MIN, `unexpected cloudflare-cdn-cache-control: ${policy}`);
 		}
-		return etag;
+		return { etag, body };
 	});
+
+	// Rendering pages here again would exceed the free plan's 10 ms of CPU.
+	if (home) {
+		await check('shell', async () => {
+			const bytes = Buffer.byteLength(home.body);
+			assert(home.body.includes('id="boot-splash"'), 'no #boot-splash loading screen');
+			// SvelteKit adds these hydration options only to pages it has rendered.
+			assert(!home.body.includes('node_ids'), 'the page was rendered on the server');
+			assert(bytes <= SHELL_MAX_BYTES, `${bytes} bytes of HTML, expected ${SHELL_MAX_BYTES} at most`);
+		});
+	}
 
 	if (local) {
 		// Kept apart from the conditional request below: Node's fetch adds
@@ -118,6 +130,7 @@ export async function runSmoke({
 				'the adapter stored the page in caches.default, where it outlives deploys',
 			);
 		});
+		const etag = home?.etag;
 		if (etag) {
 			await check('conditional', () => getOk('/', { 'if-none-match': etag }));
 		}
@@ -141,6 +154,23 @@ export async function runSmoke({
 		const cacheControl = headers.get('cache-control');
 		assert(status === 404, `expected 404, got ${status}`);
 		assert(cacheControl === 'no-store', `cacheable 404: ${cacheControl}`);
+	});
+
+	await check('missing-data-file', async () => {
+		const { status, headers } = await get('/smoke-test-missing.xml');
+		const contentType = headers.get('content-type');
+		assert(status === 404, `expected 404, got ${status}`);
+		assert(!contentType?.includes('text/html'), `expected a short text, got ${contentType}`);
+	});
+
+	await check('short-link', async () => {
+		const { status, headers } = await get('/s/smoke-test-missing');
+		const location = headers.get('location');
+		assert(status >= 300 && status < 400, `expected a redirect, got ${status}`);
+		assert(
+			location !== null && new URL(location, origin).href === new URL('/', origin).href,
+			`expected a redirect to the home page, got ${location}`,
+		);
 	});
 
 	await check('latest-batch', async () => {
