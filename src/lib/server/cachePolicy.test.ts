@@ -100,7 +100,7 @@ describe('cacheControlFor', () => {
 		}
 	});
 
-	it('caches SSR pages briefly at the CDN while keeping browsers revalidating', () => {
+	it('caches pages briefly at the CDN while keeping browsers revalidating', () => {
 		for (const path of ['/', '/latest', '/2026-07-19.1', '/latest/world/some-story']) {
 			const policy = cacheControlFor('GET', path);
 			expect(policy, path).toContain('max-age=0');

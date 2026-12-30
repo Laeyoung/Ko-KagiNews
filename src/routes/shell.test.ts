@@ -1,6 +1,11 @@
-import { readdirSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { readdirSync, readFileSync } from 'node:fs';
+import { describe, expect, it, vi } from 'vitest';
 import ko from '$lib/locales/ko.json';
+
+// This module pulls all 17 languages into the browser bundle, so the layout must not load it.
+vi.mock('$lib/locales', () => {
+	throw new Error('$lib/locales was imported');
+});
 
 const routeFiles = readdirSync('src/routes', { recursive: true, encoding: 'utf8' });
 
@@ -10,13 +15,18 @@ describe('HTML shell', () => {
 		expect((await import('./+layout')).ssr).toBe(false);
 	});
 
+	it('turns it back on for the short links only', () => {
+		const rendered = routeFiles.filter(
+			(file) =>
+				/\+(layout|page)(\.server)?\.ts$/.test(file) &&
+				/export const ssr\s*=(?!\s*false\b)/.test(readFileSync(`src/routes/${file}`, 'utf8')),
+		);
+		expect(rendered).toEqual(['s/[code]/+page.server.ts']);
+	});
+
 	it('gives the app its Korean strings', async () => {
 		const { load } = await import('./+layout');
 		expect(await load({} as Parameters<typeof load>[0])).toEqual({ locale: 'ko', strings: ko });
-	});
-
-	it('keeps short links on the server', async () => {
-		expect((await import('./s/[code]/+page.server')).ssr).toBe(true);
 	});
 
 	it('answers missing data files with a short 404', async () => {

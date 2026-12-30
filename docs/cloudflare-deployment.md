@@ -56,7 +56,7 @@ Workers Cache를 켜면 캐시에서 나간 응답과 정적 파일도 요청 �
 > | `/api/favicon-proxy` | 191 | 2ms | 12ms | 1 |
 > | `/api/image-proxy` | 22 | 3ms | 9ms | 0 |
 >
-> 이때 오류 1102는 없었습니다. Cloudflare는 가끔 넘는 것은 허용하지만 [계속 넘으면 실행을 중단](https://developers.cloudflare.com/workers/platform/limits/#cpu-time)하므로, 방문자가 늘면 오류가 날 수 있습니다. **P4 전에 페이지를 정적 HTML로 바꿉니다.** 서버가 만드는 홈 HTML에는 기사가 없고 브라우저가 따로 불러옵니다.
+> 이때 오류 1102는 없었습니다. Cloudflare는 가끔 넘는 것은 허용하지만 [계속 넘으면 실행을 중단](https://developers.cloudflare.com/workers/platform/limits/#cpu-time)하므로, 방문자가 늘면 오류가 날 수 있습니다. 그래서 지금은 페이지를 서버에서 렌더링하지 않고, 로딩 화면만 든 작은 HTML을 보냅니다(`src/routes/+layout.ts`의 `ssr = false`). 위 표는 바꾸기 전의 값이며, **P4 전에 새 버전을 다시 측정합니다.**
 
 ## 2. 최초 설정
 
@@ -151,7 +151,7 @@ gh variable set CLOUDFLARE_SITE_URL --body <SITE_URL> -R Laeyoung/Ko-KagiNews
   ```
 - [ ] 위 요청에 429, 오류 1102, 5xx가 없습니다.
 - [ ] 번역 크론이 만든 커밋이 자동으로 한 번 이상 배포됩니다.
-- [ ] Workers 대시보드 → `ko-kaginews` → Metrics에서 CPU 시간 P99가 10ms(무료 플랜)보다 낮고 "Exceeded CPU Limit"이 0건입니다. 2026-12-29 배포본은 이 기준을 통과하지 못합니다([측정값](#1-구성)).
+- [ ] Workers 대시보드 → `ko-kaginews` → Metrics에서 CPU 시간 P99가 10ms(무료 플랜)보다 낮고 "Exceeded CPU Limit"이 0건입니다. 페이지를 서버에서 렌더링하던 2026-12-29 배포본은 이 기준을 통과하지 못했습니다([측정값](#1-구성)).
 
 되돌리기: `gh variable set CLOUDFLARE_DEPLOY_ENABLED --body false -R Laeyoung/Ko-KagiNews`
 
@@ -333,7 +333,7 @@ P4 이후에는 방문자의 설정이 새 주소에 쌓입니다. Vercel로 돌
 
 | 증상 | 원인 | 대응 |
 |---|---|---|
-| 오류 1102 | 요청 하나가 CPU 한도를 초과 | Metrics에서 빈도를 확인합니다. 반복되면 페이지를 정적 HTML로 바꾸거나 Workers Paid로 올립니다. **요금제를 올린 뒤 다시 배포해야** 새 한도가 적용됩니다. |
+| 오류 1102 | 요청 하나가 CPU 한도를 초과 | Metrics에서 빈도를 확인합니다. 스모크 테스트의 `shell` 검사로 페이지가 다시 서버에서 렌더링되는지 보고, Workers Logs에서 오래 걸리는 주소를 찾습니다. 해결되지 않으면 Workers Paid로 올립니다. **요금제를 올린 뒤 다시 배포해야** 새 한도가 적용됩니다. |
 | 오류 1027 | 하루 요청 100,000건 초과 | 09:00 KST에 초기화됩니다. 바로 복구하려면 Workers Paid로 올립니다. |
 | API 응답이 429 | 업스트림(Kagi)이 요청을 제한 | 잠시 뒤 다시 확인합니다. P2에서 계속 발생하면 전환하지 않습니다. |
 | `cf-cache-status`가 계속 `BYPASS`나 `MISS` | 캐시에 저장되지 않는 응답 | 배포 직후라면 1분 뒤 다시 확인합니다. 쿠키나 `Authorization`이 있는 요청, 200이 아닌 응답, 정책이 없는 경로는 저장하지 않는 것이 정상입니다. |

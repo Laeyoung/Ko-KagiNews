@@ -28,8 +28,8 @@ const FEEDS_URL = 'https://raw.githubusercontent.com/kagisearch/kite-public/main
 const CORE_FEEDS_URL =
 	'https://raw.githubusercontent.com/kagisearch/kite-public/main/core_feeds.py';
 
-// Props from +page.server.ts. These fields come from the upstream contribute
-// server load and may be absent in this fork, so they are typed as optional.
+// These fields come from a server load that only the upstream site has. Nothing
+// sets them in this fork, so they are typed as optional.
 let {
 	data,
 }: {
@@ -40,7 +40,7 @@ let {
 	};
 } = $props();
 
-// State: onboarding (SSR-safe via cookie)
+// State: onboarding
 let showOnboarding = $state(!data.hasSeenOnboarding);
 
 // State: data loading

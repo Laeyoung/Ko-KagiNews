@@ -94,7 +94,7 @@ describe('hooks.server handle', () => {
 		expect(response.headers.get('cache-control')).toBe('private');
 	});
 
-	it('does not ignore analytics-named cookies on SSR pages', async () => {
+	it('does not ignore analytics-named cookies on pages', async () => {
 		const response = await run('https://x.test/', new Response('page'), {
 			headers: { cookie: '_clck=value' },
 		});

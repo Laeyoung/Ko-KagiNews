@@ -76,19 +76,22 @@ describe('the boot splash in app.html', () => {
 		expect(splash?.textContent).toContain(ko[key].text);
 	});
 
-	it.each(['spin-slow', 'spin-reverse'])('animates %s like the app', (name) => {
-		const rules = (css: string) => {
+	it.each([
+		['.body', 'spin-slow'],
+		['.circle', 'spin-reverse'],
+	])('turns %s like the app (%s)', (part, name) => {
+		const rules = (css: string, selector: string) => {
 			const flat = css.replace(/\s+/g, ' ');
 			return {
 				keyframes: flat
 					.match(new RegExp(`@keyframes ${name} \\{ ?((?:[^{}]+\\{[^{}]+\\} ?)+)\\}`))?.[1]
 					.trim(),
-				animation: flat.match(new RegExp(`animation: ${name} ([^;]+);`))?.[1],
+				animation: flat.split(`${selector} {`)[1]?.match(/^[^}]*animation: ([^;]+);/)?.[1],
 			};
 		};
-		const app = rules(appCss);
+		const app = rules(appCss, `.animate-${name}`);
 		expect(app.keyframes).toBeTruthy();
-		expect(app.animation).toBeTruthy();
-		expect(rules(appHtml)).toEqual(app);
+		expect(app.animation).toContain(name);
+		expect(rules(appHtml, `#boot-splash ${part}`)).toEqual(app);
 	});
 });
