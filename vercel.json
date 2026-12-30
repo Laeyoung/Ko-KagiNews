@@ -7,9 +7,9 @@
   },
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "ko-kaginews.vercel.app" }],
-      "destination": "https://ko-kaginews.laeyoung.workers.dev/:path*",
+      "destination": "https://ko-kaginews.laeyoung.workers.dev/$1",
       "permanent": false
     }
   ],
