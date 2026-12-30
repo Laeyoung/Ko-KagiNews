@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto';
 
 /**
- * Content-Security-Policy for every SSR page, fed to `kit.csp` in
+ * Content-Security-Policy for every page, fed to `kit.csp` in
  * `svelte.config.js`. Plain JS (not TS) because the config is loaded by Node
  * directly.
  *

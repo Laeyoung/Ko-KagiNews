@@ -2,7 +2,7 @@
 
 Vercel에서 Cloudflare Workers로 옮기고 운영하는 절차입니다. 설계 이유는 [설계 문서](superpowers/specs/2026-12-29-cloudflare-migration-design.md)에 있습니다.
 
-**현재 상태 (2026-12-29):** 방문자는 Vercel을 쓰고 있습니다. Cloudflare에는 로컬에서 한 번 배포한 시험판이 <https://ko-kaginews.laeyoung.workers.dev>에 있습니다. 자동 배포는 저장소 변수 `CLOUDFLARE_DEPLOY_ENABLED`를 `true`로 바꾸기 전까지 꺼져 있으며, 그동안 새 번역은 시험판에 반영되지 않습니다.
+**현재 상태 (2026-12-30):** 방문자는 Vercel을 쓰고 있습니다. Cloudflare에는 시험판이 <https://ko-kaginews.laeyoung.workers.dev>에 있고, 자동 배포가 켜져 있습니다(`CLOUDFLARE_DEPLOY_ENABLED=true`). 실행 기록은 `gh run list --workflow deploy-cloudflare.yml -R Laeyoung/Ko-KagiNews`로 봅니다.
 
 **일정:** 일주일 동안 두 곳을 함께 운영하고, [P2 기준](#p2-cloudflare에-배포하고-검증)을 통과하면 2027-01-05 무렵 Vercel 방문자를 Cloudflare로 보냅니다(P4). 그 뒤 7일 동안 문제가 없으면 Vercel에는 리다이렉트만 남깁니다(P5).
 
@@ -40,9 +40,9 @@ curl -s -o /dev/null -D - <SITE_URL>/ | grep -iE 'cache|etag'
 Workers Cache를 켜면 캐시에서 나간 응답과 정적 파일도 요청 수에 들어갑니다.
 
 > [!WARNING]
-> **첫 방문에 약 75건, 기사를 하나 열 때마다 약 70~100건의 요청이 나갑니다.** 방문자가 기사를 3개씩 연다면 하루 약 300명에서 무료 한도에 닿습니다.
+> **첫 방문에 약 65건, 기사를 하나 열 때마다 약 70~100건의 요청이 나갑니다.** 방문자가 기사를 3개씩 연다면 하루 약 300명에서 무료 한도에 닿습니다.
 >
-> 2026-12-29에 `wrangler dev`와 빈 프로필의 Chrome(1280×900)으로 측정한 값입니다. 기사를 열 때 나가는 요청은 대부분 출처 아이콘입니다. 출처마다 두 화질을 받기 때문입니다(`src/lib/services/faviconService.ts`). 아이콘과 이미지는 브라우저가 하루 동안 보관하므로 같은 날 다시 방문하면 줄어듭니다.
+> 2026-12-30에 `wrangler dev`와 빈 프로필의 Chrome(1280×900)으로 측정한 값입니다(기사를 열 때의 값은 2026-12-29). 기사를 열 때 나가는 요청은 대부분 출처 아이콘입니다. 출처마다 두 화질을 받기 때문입니다(`src/lib/services/faviconService.ts`). 아이콘과 이미지는 브라우저가 하루 동안 보관하므로 같은 날 다시 방문하면 줄어듭니다.
 
 전환하기 전에 [P4의 사전 확인](#p4-방문자-옮기기)에서 실제 요청 수를 확인합니다.
 
@@ -52,7 +52,7 @@ Workers Cache를 켜면 캐시에서 나간 응답과 정적 파일도 요청 �
 > | 요청 | 측정 수 | 중앙값 | 최대 | 10ms 초과 |
 > |---|---|---|---|---|
 > | 페이지 렌더링 | 56 | 24ms | 135ms | 53 |
-> | `/api/sse/batches`(라우트가 없어 404 페이지를 렌더링) | 5 | 38ms | 98ms | 5 |
+> | `/api/sse/batches`(API가 없어 일반 페이지를 렌더링) | 5 | 38ms | 98ms | 5 |
 > | `/api/favicon-proxy` | 191 | 2ms | 12ms | 1 |
 > | `/api/image-proxy` | 22 | 3ms | 9ms | 0 |
 >
@@ -338,6 +338,7 @@ P4 이후에는 방문자의 설정이 새 주소에 쌓입니다. Vercel로 돌
 | API 응답이 429 | 업스트림(Kagi)이 요청을 제한 | 잠시 뒤 다시 확인합니다. P2에서 계속 발생하면 전환하지 않습니다. |
 | `cf-cache-status`가 계속 `BYPASS`나 `MISS` | 캐시에 저장되지 않는 응답 | 배포 직후라면 1분 뒤 다시 확인합니다. 쿠키나 `Authorization`이 있는 요청, 200이 아닌 응답, 정책이 없는 경로는 저장하지 않는 것이 정상입니다. |
 | 스모크 테스트의 `adapter-cache` 또는 `home` 실패 | 캐시 헤더가 Cloudflare용으로 바뀌지 않음 | `src/lib/server/cloudflareCache.ts`와 `hooks.server.ts`를 확인합니다. |
+| 스모크 테스트의 `shell` 실패 | 페이지를 서버에서 다시 렌더링하거나 HTML에 데이터가 들어감. 무료 플랜의 CPU 한도를 넘게 됨 | `src/routes/+layout.ts`의 `ssr = false`를 확인하고, 새로 생긴 서버 `load`를 찾습니다. |
 | 스모크 테스트의 `missing-asset` 실패 | 없는 JS 파일의 404를 브라우저가 저장할 수 있음 | `npm run build:cloudflare`로 빌드했는지 확인하고, `scripts/uncached-missing-assets.mjs`를 확인합니다. |
 | 빌드가 `adapter-cloudflare changed its worker`로 실패 | 어댑터가 업데이트됨 | 새 버전이 404에 `no-store`를 붙이면 `scripts/uncached-missing-assets.mjs`를 제거하고, 아니면 새 코드에 맞게 고칩니다. |
 | `WARN news-manifest: empty` | 정적 뉴스 스냅샷이 없음 | 사이트는 API로 동작합니다. `translate.yml`의 "Generate public news snapshots" 단계를 확인합니다. |
