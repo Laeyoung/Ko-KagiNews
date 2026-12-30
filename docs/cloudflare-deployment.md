@@ -57,7 +57,7 @@ Workers Cache를 켜면 캐시에서 나간 응답과 정적 파일도 요청 �
 > | `/api/favicon-proxy` | 191 | 2ms | 12ms | 1 |
 > | `/api/image-proxy` | 22 | 3ms | 9ms | 0 |
 >
-> 오류 1102는 한 번도 없었습니다. Cloudflare는 가끔 넘는 것은 허용하지만 [계속 넘으면 실행을 중단](https://developers.cloudflare.com/workers/platform/limits/#cpu-time)합니다. 그래서 페이지를 서버에서 렌더링하지 않고, 로딩 화면만 든 작은 HTML을 보냅니다(`src/routes/+layout.ts`의 `ssr = false`). 2026-12-30 값은 임시 Worker에 페이지와 없는 주소를 200건씩 두 번 보낸 결과이며, 느린 요청은 대부분 배포 직후에 나왔습니다.
+> 오류 1102는 한 번도 없었습니다. Cloudflare는 가끔 넘는 것은 허용하지만 [계속 넘으면 실행을 중단](https://developers.cloudflare.com/workers/platform/limits/#cpu-time)합니다. 그래서 페이지를 서버에서 렌더링하지 않고, 로딩 화면만 든 작은 HTML을 보냅니다(`src/routes/+layout.ts`의 `ssr = false`). 2026-12-30 값은 임시 Worker에 페이지와 없는 주소를 200건씩 두 번 보내 로그에 남은 753건을 집계한 것입니다.
 
 ## 2. 최초 설정
 
