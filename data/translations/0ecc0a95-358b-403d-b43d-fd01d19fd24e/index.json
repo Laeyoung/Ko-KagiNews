@@ -1,11 +1,11 @@
 {
   "version": 1,
   "batchId": "0ecc0a95-358b-403d-b43d-fd01d19fd24e",
-  "updatedAt": "2026-12-30T17:53:51.018Z",
+  "updatedAt": "2026-12-30T17:58:30.335Z",
   "categories": {
     "fcfddaa9-b86f-4dbc-beff-6932eec78a86": {
       "slug": "ai",
-      "status": "ok",
+      "status": "skipped",
       "storyCount": 12,
       "translated": 12,
       "failed": 0,
@@ -16,7 +16,7 @@
     },
     "307069e2-ecda-415d-955a-b64fb55065f0": {
       "slug": "usa",
-      "status": "ok",
+      "status": "skipped",
       "storyCount": 11,
       "translated": 11,
       "failed": 0,
@@ -40,16 +40,16 @@
       "slug": "world",
       "status": "ok",
       "storyCount": 12,
-      "translated": 11,
-      "failed": 1,
+      "translated": 12,
+      "failed": 0,
       "tokens": {
-        "in": 15881,
-        "out": 19880
+        "in": 17388,
+        "out": 21636
       }
     },
     "920c35cb-0213-4ca8-8bfd-956b41415925": {
       "slug": "business",
-      "status": "ok",
+      "status": "skipped",
       "storyCount": 12,
       "translated": 12,
       "failed": 0,
@@ -71,12 +71,12 @@
     }
   },
   "chaos": {
-    "status": "ok"
+    "status": "skipped"
   },
   "run": {
-    "attempted": 71,
-    "failed": 4,
-    "failureRatePct": 5.633802816901409,
+    "attempted": 4,
+    "failed": 3,
+    "failureRatePct": null,
     "unresolvedSlugs": []
   }
 }
