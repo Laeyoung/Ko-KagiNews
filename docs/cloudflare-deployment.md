@@ -2,9 +2,9 @@
 
 Vercel에서 Cloudflare Workers로 옮기고 운영하는 절차입니다. 설계 이유는 [설계 문서](superpowers/specs/2026-12-29-cloudflare-migration-design.md)에 있습니다.
 
-**현재 상태 (2026-12-30):** 방문자는 Vercel을 쓰고 있습니다. Cloudflare에는 시험판이 <https://ko-kaginews.laeyoung.workers.dev>에 있고, 자동 배포가 켜져 있습니다(`CLOUDFLARE_DEPLOY_ENABLED=true`). 실행 기록은 `gh run list --workflow deploy-cloudflare.yml -R Laeyoung/Ko-KagiNews`로 봅니다.
+**현재 상태 (2026-12-30):** 운영 주소는 <https://ko-kaginews.laeyoung.workers.dev>입니다. 옛 주소 `ko-kaginews.vercel.app`으로 온 방문자는 이 주소로 보냅니다(P4). 자동 배포가 켜져 있으며(`CLOUDFLARE_DEPLOY_ENABLED=true`), 실행 기록은 `gh run list --workflow deploy-cloudflare.yml -R Laeyoung/Ko-KagiNews`로 봅니다.
 
-**일정:** 일주일 동안 두 곳을 함께 운영하고, [P2 기준](#p2-cloudflare에-배포하고-검증)을 통과하면 2027-01-05 무렵 Vercel 방문자를 Cloudflare로 보냅니다(P4). 그 뒤 7일 동안 문제가 없으면 Vercel에는 리다이렉트만 남깁니다(P5).
+**일정:** P4의 24시간 뒤와 7일 뒤 확인을 통과하면 2027-01-06 이후 Vercel에는 리다이렉트만 남깁니다(P5).
 
 문서의 명령에서 `<SITE_URL>`은 배포된 주소입니다(예: `https://ko-kaginews.<서브도메인>.workers.dev`).
 
@@ -158,7 +158,7 @@ gh variable set CLOUDFLARE_SITE_URL --body <SITE_URL> -R Laeyoung/Ko-KagiNews
 
 ### P3. 최종 도메인 결정
 
-`workers.dev` 주소를 그대로 쓰거나 [커스텀 도메인](#6-커스텀-도메인)을 연결합니다.
+`workers.dev` 주소를 그대로 쓰거나 [커스텀 도메인](#6-커스텀-도메인)을 연결합니다. 2026-12-30에 `ko-kaginews.laeyoung.workers.dev`로 정했습니다.
 
 > [!IMPORTANT]
 > 주소가 바뀌면 방문자의 설정과 읽음 기록(`localStorage`)이 이어지지 않습니다. 이번 이전에서 한 번은 피할 수 없습니다. 나중에 도메인을 또 바꾸면 한 번 더 사라지므로 **P4 전에 최종 주소를 확정합니다.**
@@ -171,12 +171,12 @@ gh variable set CLOUDFLARE_SITE_URL --body <SITE_URL> -R Laeyoung/Ko-KagiNews
 
 ### P4. 방문자 옮기기
 
-**사전 확인** — Vercel 대시보드의 Usage에서 이 프로젝트의 하루 **Edge Requests**를 확인합니다.
+**사전 확인** — Vercel 대시보드의 Usage에서 이 프로젝트의 하루 **CDN Requests**(예전 이름은 Edge Requests)를 확인합니다. 2026-12-22~29에는 하루 평균 약 4,000건, 최대 6,258건이었습니다.
 
 - 70,000건 미만: 무료 플랜으로 진행합니다.
 - 70,000건 이상: Workers Paid(월 $5)로 올리거나 출처 아이콘을 한 화질만 받도록 줄인 뒤 진행합니다.
 
-**1. 리다이렉트 추가** — `vercel.json`을 아래 내용으로 바꾸고 `NEW_HOST`를 최종 도메인으로 바꿉니다. `has` 조건 때문에 PR 프리뷰 주소에는 적용되지 않습니다. `permanent: false`는 307이므로 브라우저가 영구히 기억하지 않습니다.
+**1. 리다이렉트 추가** — `vercel.json`을 아래 내용으로 바꿉니다. 나중에 도메인을 바꾸면 `destination`도 새 도메인으로 고칩니다. `has` 조건 때문에 PR 프리뷰 주소에는 적용되지 않습니다. `permanent: false`는 307이므로 브라우저가 영구히 기억하지 않습니다.
 
 ```json
 {
@@ -190,7 +190,7 @@ gh variable set CLOUDFLARE_SITE_URL --body <SITE_URL> -R Laeyoung/Ko-KagiNews
     {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "ko-kaginews.vercel.app" }],
-      "destination": "https://NEW_HOST/:path*",
+      "destination": "https://ko-kaginews.laeyoung.workers.dev/:path*",
       "permanent": false
     }
   ],
@@ -217,6 +217,8 @@ gh variable set CLOUDFLARE_SITE_URL --body <SITE_URL> -R Laeyoung/Ko-KagiNews
 }
 ```
 
+옛 주소를 이미 열어 둔 탭은 새로고침하면 새 주소로 이동합니다. 그 전에는 기사를 불러오지 못할 수 있습니다.
+
 **2. 확인** — 배포가 끝나면 307과 새 주소가 나와야 합니다.
 
 ```bash
@@ -238,7 +240,7 @@ curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' 'https://ko-kaginews.ve
 
 P4 이후 7일 동안 기준을 지켰을 때 별도 PR로 진행합니다. 옛 주소로 들어오는 방문자를 위해 리다이렉트만 남깁니다.
 
-1. `vercel.json`을 아래 내용으로 바꿉니다. 앱을 빌드하지 않는 설정입니다. `NEW_HOST`는 P4와 같은 값입니다.
+1. `vercel.json`을 아래 내용으로 바꿉니다. 앱을 빌드하지 않는 설정입니다. `destination`은 P4와 같은 값입니다.
 
 ```json
 {
@@ -256,7 +258,7 @@ P4 이후 7일 동안 기준을 지켰을 때 별도 PR로 진행합니다. 옛 
     {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "ko-kaginews.vercel.app" }],
-      "destination": "https://NEW_HOST/:path*",
+      "destination": "https://ko-kaginews.laeyoung.workers.dev/:path*",
       "permanent": false
     }
   ]

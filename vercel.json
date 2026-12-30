@@ -5,6 +5,14 @@
       "gh-pages": false
     }
   },
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "ko-kaginews.vercel.app" }],
+      "destination": "https://ko-kaginews.laeyoung.workers.dev/:path*",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/news/manifest.json",
