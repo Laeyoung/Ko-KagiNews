@@ -188,9 +188,9 @@ gh variable set CLOUDFLARE_SITE_URL --body <SITE_URL> -R Laeyoung/Ko-KagiNews
   },
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "ko-kaginews.vercel.app" }],
-      "destination": "https://ko-kaginews.laeyoung.workers.dev/:path*",
+      "destination": "https://ko-kaginews.laeyoung.workers.dev/$1",
       "permanent": false
     }
   ],
@@ -219,9 +219,12 @@ gh variable set CLOUDFLARE_SITE_URL --body <SITE_URL> -R Laeyoung/Ko-KagiNews
 
 옛 주소를 이미 열어 둔 탭은 새로고침하면 새 주소로 이동합니다. 그 전에는 기사를 불러오지 못할 수 있습니다.
 
-**2. 확인** — 배포가 끝나면 307과 새 주소가 나와야 합니다.
+`source`를 `/:path*`로 쓰면 홈(`/`)이 이동하지 않습니다.
+
+**2. 확인** — 배포가 끝나면 두 주소 모두 307과 새 주소가 나와야 합니다.
 
 ```bash
+curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' 'https://ko-kaginews.vercel.app/'
 curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' 'https://ko-kaginews.vercel.app/world/latest?lang=ko'
 ```
 
@@ -256,9 +259,9 @@ P4 이후 7일 동안 기준을 지켰을 때 별도 PR로 진행합니다. 옛 
   },
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "ko-kaginews.vercel.app" }],
-      "destination": "https://ko-kaginews.laeyoung.workers.dev/:path*",
+      "destination": "https://ko-kaginews.laeyoung.workers.dev/$1",
       "permanent": false
     }
   ]

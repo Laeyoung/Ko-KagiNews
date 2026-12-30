@@ -24,6 +24,17 @@ describe('deploy target', () => {
 	});
 });
 
+describe('Vercel redirect', () => {
+	// `/:path*` looks right, but Vercel does not match it to `/`, the most visited address.
+	const paths = ['/', '/world/latest', '/world/2026122912/%ED%91%B8', '/a/'];
+	it.each(paths)('sends %s to Cloudflare', (path) => {
+		const [{ source, destination }] = JSON.parse(readFileSync('vercel.json', 'utf8')).redirects;
+		expect(path.replace(new RegExp(`^${source}$`), destination)).toBe(
+			`https://ko-kaginews.laeyoung.workers.dev${path}`,
+		);
+	});
+});
+
 describe('Cloudflare _headers', () => {
 	it('mirrors the cache rules in vercel.json', () => {
 		const rules = Object.fromEntries(
