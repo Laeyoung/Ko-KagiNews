@@ -57,8 +57,7 @@ if (browser) {
 }
 
 // Merge base meta tags with page-specific ones
-// Priority order: pageMetadata store (client-side) > page.data (SSR) > base tags
-// page.data contains the data from individual +page.server.ts files
+// Priority order: pageMetadata store > page.data (from load functions) > base tags
 let metaTags = $derived(
 	deepMerge(data.baseMetaTags, deepMerge(page.data?.pageMetaTags || {}, pageMetadata || {})),
 );
