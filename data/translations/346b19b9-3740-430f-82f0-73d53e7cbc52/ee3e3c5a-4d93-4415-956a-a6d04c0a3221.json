@@ -4,7 +4,7 @@
   "categoryUuid": "ee3e3c5a-4d93-4415-956a-a6d04c0a3221",
   "categorySlug": "usa",
   "model": "gemini-3.1-flash-lite",
-  "createdAt": "2026-12-31T17:49:33.316Z",
+  "createdAt": "2026-12-31T18:04:11.096Z",
   "stories": {
     "e02e5329-cc38-477c-9450-33d0a3f5c771": {
       "title": "트럼프, 쿠바 공습 의회 통보… 의원들 답변 요구",
@@ -182,24 +182,42 @@
       "talking_points[2]": "세금 제안: 자동화가 경제에 미치는 영향을 해결하기 위해 술레이만은 AI 컴퓨팅 사용에 대한 세금을 인상하고 노동에 대한 세금을 인하할 것을 제안했다[thehindubusinessline.com#1][vietnamplus.vn#1].",
       "talking_points[3]": "의학 연구: 술레이만은 AI가 실험실에서 테스트할 수 있는 속도보다 더 빠르게 단백질, 항체, 유전자 치료제를 설계할 수 있을 것이라고 예측했다[thehindubusinessline.com#1][nairametrics.com#1].",
       "perspectives[0].text": "무스타파 술레이만 마이크로소프트 AI 책임자: 그는 AI 연구소와 정부가 상업적 및 국가적 이익보다 안전을 우선시할 것을 촉구했다[nairametrics.com#1][vietnamplus.vn#1]."
+    },
+    "56e7b4eb-bd31-4e66-9e10-9d744323da22": {
+      "title": "카빌, 차기 민주당 의회에 트럼프 즉각 탄핵 촉구",
+      "short_summary": "민주당 전략가 제임스 카빌(James Carville)은 일요일 민주당이 의회 주도권을 잡는 즉시 도널드 트럼프 대통령을 탄핵해야 한다고 촉구하며, 또 다른 탄핵 시도는 시간 낭비이며 실패할 가능성이 높다는 기존의 경고를 뒤집었다[thehill.com#1][nypost.com#1]. 그는 트럼프의 행동이 국가에 해를 끼칠 위험이 있다고 주장하며, 상원이 트럼프를 무죄 판결하더라도 민주당이 다시 탄핵해야 한다고 말했다[thehill.com#1][alternet.org#1]. 더 힐(The Hill)에 따르면 민주당은 하원에서 탄핵안을 통과시킬 표를 확보하겠지만, 유죄 판결을 위해서는 최소 11명의 공화당 상원의원이 동참해야 한다[thehill.com#1]. 당 지도부는 탄핵에 대해 확답을 내놓지 않고 있다. 캘리포니아주 하원의원 로 카나(Ro Khanna)는 이란과 쿠바에서의 트럼프의 군사 행동과 관련된 탄핵 소추안을 발의할 계획이라고 밝혔다[thehill.com#1][alternet.org#1].",
+      "quote": "이 나라는 그와 함께 2년을 버틸 수 없다. 그럴 수 없다.",
+      "quote_attribution": "더 힐(The Hill)",
+      "historical_background": "이달 초 카빌은 트럼프가 납세의 날(Tax Day)까지 사임할 것이라고 예측한 바 있다[alternet.org#1]. 트럼프는 이미 두 차례 탄핵당했으나 두 번 모두 상원에서 무죄 판결을 받았다[alternet.org#1].",
+      "talking_points[0]": "트럼프의 방어: 카빌은 민주당이 트럼프가 직접 자신을 변호하도록 허용해야 한다고 말하며, 그가 증언하지 않을 것이라고 예측했다[alternet.org#1].",
+      "talking_points[1]": "이전 하원 표결: 하원은 12월 초 트럼프의 이란 전쟁 대응과 관련된 탄핵 결의안을 232대 149로 상정 보류했다[thehill.com#1][alternet.org#1].",
+      "talking_points[2]": "정치적 반대: 민주당 전략가 줄리안 엡스타인(Julian Epstein)은 탄핵이 설득력 있는 법적 근거가 부족하고 보복처럼 보일 수 있다고 주장하며 정치적으로 해로운 아이디어라고 비판했다[nypost.com#1].",
+      "perspectives[0].text": "민주당 전략가 제임스 카빌: 그는 공화당 상원의원들에게 중간선거 패배 이후 트럼프와 거리를 둘 것을 촉구하며, 그렇게 하는 것이 당의 선거 전망을 구하는 데 도움이 될 수 있다고 주장했다[thehill.com#1].",
+      "perspectives[1].text": "민주당 전략가 줄리안 엡스타인: 그는 탄핵이 민주당의 관심을 물가 문제 해결에서 멀어지게 할 수 있다고 경고했다[nypost.com#1].",
+      "timeline[0].content": "카빌은 탄핵이 시간을 낭비하고 실패할 가능성이 높다고 경고했다[thehill.com#1].",
+      "timeline[1].content": "트럼프가 쿠바에 군사 공격을 감행하면서 새로운 해임 요구가 촉발되었다[thehill.com#1].",
+      "timeline[2].content": "카빌은 자신의 팟캐스트에서 민주당에 트럼프 탄핵을 촉구했다[thehill.com#1][alternet.org#1].",
+      "timeline[3].content": "민주당은 일요일 의회 주도권을 잡을 예정이다[thehill.com#1]."
+    },
+    "9317610e-17c6-4327-a341-b2adfd93b155": {
+      "title": "AI가 사회를 잠식할 것이라는 메타 AI 책임자의 발언에 반발 확산",
+      "short_summary": "뉴욕타임스(The New York Times)가 인용하고 더 인터셉트(The Intercept)가 보도한 녹취록에 따르면, 메타(Meta)의 인공지능 책임자인 알렉산드르 왕(Alexandr Wang)은 지난여름 벤처캐피털 그린옥스(Greenoaks)가 주최한 비공개 행사에서 기업들이 \"인류 사회와 경제 전체를 서서히 잠식할 수 있는\" 미래를 묘사했다[theintercept.com#1]. 이 발언이 이번 주 공개되면서 AI가 사람과 사회에 미치는 영향에 대한 왕의 시각에 비판이 쏟아졌다[theintercept.com#1][talkingpointsmemo.com#1]. 왕은 비속어를 사용한 점에 대해 사과했으나, 해당 발언은 맥락이 생략되었으며 도발적인 의도로 한 말이었다고 해명했다. 메타와 그린옥스 측 대변인들 또한 보도된 발언의 성격에 대해 반박했다[theintercept.com#1]. 마크 저커버그(Mark Zuckerberg) 메타 CEO는 자사의 AI를 개인의 역량 강화를 위한 도구라고 공개적으로 밝혀왔다[theintercept.com#1]. 프랑크푸르터 알게마이네 차이퉁(Frankfurter Allgemeine Zeitung)은 저커버그와 샘 올트먼(Sam Altman) 오픈AI(OpenAI) CEO를 비롯한 업계 인사들이 향후 몇 주 내에 의회 청문회에 출석할 예정이라고 보도했다[faz.net#1].",
+      "quote": "마치 골수를 빨아먹듯 인류 사회와 경제 전체를 서서히 잠식했다",
+      "quote_attribution": "더 인터셉트(The Intercept)",
+      "talking_points[0]": "기업 메시지: 메타의 AI 웹페이지는 \"미래는 모두를 위한 것\"이라고 명시하고 있는데, 더 인터셉트는 이 메시지가 왕의 사적인 발언과 대조된다고 지적했다[theintercept.com#1].",
+      "talking_points[1]": "업계의 옹호: 벤처 투자자 개리 탄(Garry Tan)은 왕이 비속어 사용 대상에 자신을 포함시켰다는 점을 강조했으며, 세라 구오(Sarah Guo)는 뉴욕타임스의 기사를 \"저급한 클릭베이트\"라고 일축했다[theintercept.com#1].",
+      "talking_points[2]": "규제 논쟁: AI 규제 찬성 정치행동위원회인 '투게더 투모로우(Together Tomorrow)'의 공동 설립자 카르틱 가나파티(Karthik Ganapathy)는 왕이 도발적인 발언을 하도록 요청받았다는 식의 변명을 비판했다[theintercept.com#1].",
+      "perspectives[0].text": "우파 기술 인플루언서 @BeffJezos: 해당 계정은 뉴욕타임스의 기사가 왕을 흠집 내고 메타의 오픈소스 거대언어모델(LLM)의 신뢰도를 떨어뜨리려는 시도라고 묘사했다[theintercept.com#1].",
+      "perspectives[1].text": "무기상 파머 러키(Palmer Luckey): 러키는 왕의 발언을 \"거실에서 어울리는 Z세대 형제\"가 할 법한 말에 비유하며 그 심각성을 축소했다[theintercept.com#1]."
     }
   },
   "stats": {
     "storyCount": 12,
-    "translated": 10,
-    "failedStoryIds": [
-      {
-        "id": "56e7b4eb-bd31-4e66-9e10-9d744323da22",
-        "reason": "retry_exhausted"
-      },
-      {
-        "id": "9317610e-17c6-4327-a341-b2adfd93b155",
-        "reason": "retry_exhausted"
-      }
-    ],
+    "translated": 12,
+    "failedStoryIds": [],
     "tokens": {
-      "in": 11815,
-      "out": 14680
+      "in": 13594,
+      "out": 16751
     }
   }
 }

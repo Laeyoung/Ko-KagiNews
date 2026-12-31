@@ -4,7 +4,7 @@
   "categoryUuid": "00cb60ed-c28e-4358-aab7-9767cde6ec0f",
   "categorySlug": "science",
   "model": "gemini-3.1-flash-lite",
-  "createdAt": "2026-12-31T17:53:35.626Z",
+  "createdAt": "2026-12-31T18:05:18.775Z",
   "stories": {
     "b8e65674-e91f-40fb-a7e3-d7bd21ee30b8": {
       "title": "아르테미스 2호와 로만 망원경, 2026년 우주 탐사의 이정표를 세우다",
@@ -163,20 +163,29 @@
       "perspectives[2].text": "셀레스테 사울로(Celeste Saulo) 세계기상기구 사무총장: 사울로는 올해 엘니뇨가 매우 강렬하여 관측 차트의 한계를 넘어섰다고 말했다 [lrt.lt#1].",
       "suggested_qna[0].question": "가뭄 피해를 입은 태평양 섬들에 어떤 지원이 이루어지고 있는가?",
       "suggested_qna[0].answer": "유엔(UN), 적십자사, 세계은행이 구호 활동을 주도하고 있다. 호주는 물을 운송하기 위해 방위군 함정을 보냈으며, 뉴질랜드는 물통, 위생 키트, 방수포를 제공했다 [theguardian.com#1]."
+    },
+    "ebe5bc43-0291-4219-849e-0159c6dc5ded": {
+      "title": "NASA, ISS 냉각 루프 복구 확인… 단계적 장비 재가동 착수",
+      "short_summary": "NASA는 국제우주정거장(ISS)의 두 번째 외부 냉각 루프가 우주비행사들의 고장 난 펌프 수리 이후 정상 작동하고 있다고 확인했으며, 12월 21일 가동 중단 사태 이후 백업 시스템이 복구되었다[phys.org#1][discovermagazine.com#1][newspaceeconomy.ca#1]. NASA 우주비행사 아닐 메논(Anil Menon)과 캐나다우주국(CSA) 우주비행사 조슈아 쿠트릭(Joshua Kutryk)은 12월 29일 교체용 펌프 연결을 완료했으며, 지상 관제소는 이를 가동해 두 냉각 루프 모두 정상 기능함을 보고했다[phys.org#1][newspaceeconomy.ca#1]. 고장 당시 정거장은 나머지 하나의 냉각 루프에 의존해야 했기에 지상 팀은 생명 유지 장치, 핵심 전기 시스템, 연구용 냉동고는 유지하면서 비필수 장비를 끄는 방식으로 부하를 줄였다[discovermagazine.com#1][diepresse.com#1]. NASA는 7명의 승무원이 안전한 상태라고 밝혔다. 해당 기관은 향후 며칠에 걸쳐 영향을 받은 장비와 실험을 점진적으로 복구할 계획이다[phys.org#1][newspaceeconomy.ca#1][diepresse.com#1].",
+      "talking_points[0]": "우주 유영 시간: 12월 29일 진행된 우주 유영은 6시간 27분 동안 이어졌으며, 이는 메논의 8번째이자 쿠트릭의 5번째 우주 유영이었다[phys.org#1][newspaceeconomy.ca#1].",
+      "talking_points[1]": "펌프 규격: 펌프 모듈의 무게는 약 780파운드이며 가장 긴 부분의 길이는 거의 6피트에 달한다[discovermagazine.com#1].",
+      "talking_points[2]": "가동 중단 구역: 냉각 부하를 줄이기 위해 전원이 차단된 장비 대부분은 하모니(Harmony), 콜럼버스(Columbus), 키보(Kibo) 모듈에 위치해 있었다[discovermagazine.com#1][newspaceeconomy.ca#1].",
+      "talking_points[3]": "우주 유영 이정표: 이번 수리는 정거장 건설, 업그레이드 또는 수리를 위해 수행된 289번째 ISS 우주 유영이었다[phys.org#1].",
+      "technical_details[0]": "열전달 체계: 정거장 내부에서 물이 순환하며 열을 수집한 뒤 외부 암모니아 배관으로 전달하며, 암모니아는 이 열을 우주 공간으로 방출하는 방열판으로 운반한다[discovermagazine.com#1][newspaceeconomy.ca#1].",
+      "technical_details[1]": "두 개의 외부 회로는 우주 쓰레기로 인한 손상 위험을 줄이기 위해 물리적으로 분리되어 있다[discovermagazine.com#1].",
+      "timeline[0].content": "외부 냉각 루프 하나가 가동 중단되었으며 재가동에 실패함[phys.org#1][newspaceeconomy.ca#1]",
+      "timeline[1].content": "우주비행사들이 펌프 제거 작업을 시작했으나 고착된 클램프를 분리하지 못함[discovermagazine.com#1][cgtn.com#1]",
+      "timeline[2].content": "두 번째 우주 유영을 통해 클램프를 분리하고 교체용 펌프를 배치함[discovermagazine.com#1][cgtn.com#1]",
+      "timeline[3].content": "우주비행사들이 유체 라인을 연결하고 관제소가 교체용 펌프를 재가동함[phys.org#1][newspaceeconomy.ca#1]"
     }
   },
   "stats": {
     "storyCount": 12,
-    "translated": 11,
-    "failedStoryIds": [
-      {
-        "id": "ebe5bc43-0291-4219-849e-0159c6dc5ded",
-        "reason": "retry_exhausted"
-      }
-    ],
+    "translated": 12,
+    "failedStoryIds": [],
     "tokens": {
-      "in": 11647,
-      "out": 13163
+      "in": 12619,
+      "out": 14260
     }
   }
 }

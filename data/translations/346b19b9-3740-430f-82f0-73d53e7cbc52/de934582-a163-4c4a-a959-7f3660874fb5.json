@@ -4,7 +4,7 @@
   "categoryUuid": "de934582-a163-4c4a-a959-7f3660874fb5",
   "categorySlug": "tech",
   "model": "gemini-3.1-flash-lite",
-  "createdAt": "2026-12-31T17:52:22.029Z",
+  "createdAt": "2026-12-31T18:05:16.673Z",
   "stories": {
     "a3278dbf-8a07-4929-82a8-a9c1dd7dc2a3": {
       "title": "스냅챗, 청소년 피드 제한 및 이미지 보호 기능 추가",
@@ -209,20 +209,40 @@
       "timeline[2].content": "해당 정보 유출자는 티타늄 스페셜 에디션이 약간 더 콤팩트할 것이라고 설명했다[iphoneincanada.ca#1][macrumors.com#1]",
       "timeline[3].content": "20주년 기념 아이폰 디스플레이의 최종 승인이 예상된다[iphone-ticker.de#1]",
       "timeline[4].content": "애플이 차세대 프로 아이폰 모델을 공개할 것으로 예상된다[macrumors.com#1][apfelnews.de#1]"
+    },
+    "8a936f36-e5d1-46c3-9a52-633e9fa68030": {
+      "title": "스페이스X 엔지니어들, 클로드(Claude) 출력물로 그록(Grok) 학습에 활용했다는 보도",
+      "short_summary": "스페이스X(SpaceX) 엔지니어들이 1년 넘게 앤스로픽(Anthropic)의 클로드 AI 모델을 비밀리에 사용하여 자사의 그록 챗봇을 학습시켰다고 뉴욕타임스가 전·현직 직원 인터뷰와 내부 기록을 인용해 12월 30일 보도했다 [nytimes.com#1][engadget.com#1]. 앤스로픽의 이용 약관은 고객이 허가 없이 경쟁 시스템을 개발하기 위해 자사 모델을 사용하는 것을 금지하고 있다. 보도에 따르면 스페이스X 팀은 클로드와 그록의 응답을 비교하고, 때로는 클로드의 답변을 그록에 직접 입력했으며, 접근 제한을 반복적으로 우회했다. 앤스로픽 경영진은 이러한 작업의 규모를 파악한 후 항의했으며, 이후 스페이스X는 수백 명의 직원이 관련된 프로젝트를 중단하고 그록 학습에 관여한 직원들의 클로드 사용을 금지했다 [indianexpress.com#1][firstpost.com#1]. 한 코딩 프로젝트는 클로드로부터 100만 개의 단계별 예시를 수집하려 했으나 10만 개를 수집한 후 중단했다고 보도되었다 [engadget.com#1][thenextweb.com#1]. 일론 머스크 스페이스X 최고경영자(CEO)는 11월 중단 지시를 누가 내렸는지에 대한 설명에 이의를 제기하며, 해당 예시들은 그록의 약 130조 개 학습 토큰에 비하면 '미세한 수준'이라고 주장했다. 그는 클로드 출력물이 사용되었다는 사실을 명시적으로 부인하지는 않았다 [aa.com.tr#1][gulfnews.com#1]. 앤스로픽은 스페이스X의 모델 사용을 감사할 권리를 확보한 것으로 알려졌으며, 테슬라 엔지니어들과 일부 스페이스X 직원은 며칠 내로 접근 권한을 회복했다 [nytimes.com#1][firstpost.com#1]. 앤스로픽은 2029년까지 최대 1,205억 달러 규모의 스페이스X 컴퓨팅 용량을 임대하는 계약을 체결했으며, 용량이 완전히 제공될 경우 월 약 31억 달러의 비용이 발생할 것으로 예상된다 [casrai.org#1][engadget.com#1]. 머스크는 자신의 대응이 있기 일주일 전 테슬라가 앤스로픽과 별도의 장기 계약을 체결했다고 밝혔으며, 앤스로픽은 해당 의혹에 대해 공식적인 입장을 내놓지 않았다 [thenextweb.com#1][engadget.com#1].",
+      "quote": "분명히 말하지만, 그들이 우리를 차단한 것이 아니라 내가 그들을 차단했다.",
+      "quote_attribution": "일론 머스크, X(구 트위터)에서, 더넥스트웹(The Next Web) 인용",
+      "historical_background": "지난 2월, 앤스로픽은 중국 AI 연구소인 딥시크(DeepSeek), 문샷(Moonshot), 미니맥스(MiniMax)가 약 2만 4천 개의 계정과 1,600만 건 이상의 대화를 통해 클로드를 증류(distillation)했다고 비난한 바 있다 [casrai.org#1][engadget.com#1].",
+      "business_angle_text": "첫 번째 해지 불가 기간은 2027년 1월과 3월에 종료되며, 해당 날짜 이후에는 어느 쪽이든 90일 전에 통지하면 관련 계약을 해지할 수 있다 [casrai.org#1].",
+      "talking_points[0]": "우회 수단: 1월에 초기 차단이 발생한 후, 일부 엔지니어들은 개인 클로드 계정을 사용했으며 이후 외부 모델에 대한 암호화된 접근을 제공하는 타사 서비스인 블랙박스 AI(Blackbox AI)를 사용한 것으로 알려졌다 [nytimes.com#1][thenextweb.com#1].",
+      "talking_points[1]": "과거 인정 사례: 지난 4월, 머스크는 xAI가 그록을 학습시키기 위해 오픈AI(OpenAI) 모델을 '부분적으로' 사용했다고 증언했다. 그는 다른 AI 시스템을 사용하여 자사의 모델을 검증하는 것을 표준 관행이라고 설명했다 [casrai.org#1][engadget.com#1].",
+      "talking_points[2]": "도구 제한: 스페이스X는 이번 달 대부분의 직원에게 오픈AI 모델 사용을 경고했으며, 오픈AI나 앤스로픽 도구를 사용하려는 시도는 징계 조치로 이어질 수 있다고 밝혔다 [indianexpress.com#1][thenextweb.com#1].",
+      "technical_details[0]": "모델 증류: 증류는 한 모델의 출력물을 다른 모델의 학습 자료로 사용하는 것을 의미한다. 보도된 스페이스X 프로젝트는 클로드로부터 100만 개의 단계별 코딩 예시를 수집하려 했으나 10만 개에서 중단되었다 [thenextweb.com#1][engadget.com#1].",
+      "technical_details[1]": "탐지 신호: 앤스로픽은 대량의 유사한 프롬프트와 같은 비정상적인 트래픽 패턴이나 IP 주소 등의 단서를 통해 추출 가능성을 식별할 수 있다 [indianexpress.com#1].",
+      "industry_impact[0]": "AI 모델 라이선스: 스페이스X의 고객 약관은 그록 출력물을 사용하여 AI 시스템을 학습시키는 것을 금지하고 있으며, 앤스로픽의 약관은 허가받지 않은 경쟁 모델의 학습을 금지하고 있다 [lawcommentary.com#1][casrai.org#1].",
+      "perspectives[0].text": "일론 머스크 스페이스X 최고경영자: 머스크는 회사 업무를 위해 외부 AI 도구를 사용하는 것이 해당 도구 제공자에게 회사의 데이터나 지적 재산권에 대한 소유권을 부여해서는 안 된다고 주장했다 [aa.com.tr#1][thenextweb.com#1].",
+      "perspectives[1].text": "오픈AI: 스페이스X가 코딩 도구 커서(Cursor)를 인수한 후, 오픈AI는 머스크의 기업들이 계약을 위반한 전례를 언급하며 스페이스X가 서비스 약관 내에서 자사 기술을 사용할 것이라고 확신할 수 없다고 밝혔다 [engadget.com#1].",
+      "timeline[0].content": "앤스로픽이 스페이스X의 기업용 클로드 접근을 차단했고, 이에 직원들이 우회 수단을 사용했다 [indianexpress.com#1].",
+      "timeline[1].content": "스페이스X가 컴퓨팅 용량 임대 계약에 합의했고, 많은 엔지니어가 클로드 접근 권한을 회복했다 [indianexpress.com#1].",
+      "timeline[2].content": "앤스로픽이 스페이스X의 콜로서스 1(Colossus 1) 데이터 센터를 사용하는 계약을 공식 발표했다 [engadget.com#1].",
+      "timeline[3].content": "머스크는 그록 봇(Grok Bot)이 일부 작업을 클로드로 라우팅할 것이라고 말했다 [indianexpress.com#1].",
+      "timeline[4].content": "스페이스X와 테슬라 직원들이 클로드 접근 제한에 대한 즉각적인 통지를 받았다 [indianexpress.com#1].",
+      "timeline[5].content": "머스크는 차단 경위에 대한 보도 내용을 반박하고 예시들의 중요성을 축소했다 [aa.com.tr#1].",
+      "suggested_qna[0].question": "보도에서 테슬라 엔지니어들이 클로드를 사용하여 그록을 학습시켰다고 했는가?",
+      "suggested_qna[0].answer": "아니다. 해당 보도는 스페이스X 엔지니어들이 클로드를 사용하여 그록을 학습시켰다고 설명하며, 테슬라 엔지니어들은 일시적으로 클로드 접근 권한을 상실했다고 언급할 뿐 테슬라 직원이 그록을 학습시켰다고 비난하지는 않는다 [casrai.org#1][electrek.co#1].",
+      "primary_image.caption": "한 AI 모델의 답변을 다른 모델을 학습시키는 데 사용하는 '증류'는 기술 업계에서 널리 퍼진 관행이 되었다. 그러나 대부분 기업의 서비스 약관은 이를 금지하고 있다."
     }
   },
   "stats": {
     "storyCount": 12,
-    "translated": 11,
-    "failedStoryIds": [
-      {
-        "id": "8a936f36-e5d1-46c3-9a52-633e9fa68030",
-        "reason": "retry_exhausted"
-      }
-    ],
+    "translated": 12,
+    "failedStoryIds": [],
     "tokens": {
-      "in": 14558,
-      "out": 17919
+      "in": 16287,
+      "out": 20211
     }
   }
 }

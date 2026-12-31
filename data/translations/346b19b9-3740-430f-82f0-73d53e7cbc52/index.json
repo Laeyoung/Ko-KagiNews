@@ -1,44 +1,44 @@
 {
   "version": 1,
   "batchId": "346b19b9-3740-430f-82f0-73d53e7cbc52",
-  "updatedAt": "2026-12-31T17:54:39.828Z",
+  "updatedAt": "2026-12-31T18:05:18.995Z",
   "categories": {
     "ee3e3c5a-4d93-4415-956a-a6d04c0a3221": {
       "slug": "usa",
       "status": "ok",
       "storyCount": 12,
-      "translated": 10,
-      "failed": 2,
+      "translated": 12,
+      "failed": 0,
       "tokens": {
-        "in": 11815,
-        "out": 14680
+        "in": 13594,
+        "out": 16751
       }
     },
     "00cb60ed-c28e-4358-aab7-9767cde6ec0f": {
       "slug": "science",
       "status": "ok",
       "storyCount": 12,
-      "translated": 11,
-      "failed": 1,
+      "translated": 12,
+      "failed": 0,
       "tokens": {
-        "in": 11647,
-        "out": 13163
+        "in": 12619,
+        "out": 14260
       }
     },
     "de934582-a163-4c4a-a959-7f3660874fb5": {
       "slug": "tech",
       "status": "ok",
       "storyCount": 12,
-      "translated": 11,
-      "failed": 1,
+      "translated": 12,
+      "failed": 0,
       "tokens": {
-        "in": 14558,
-        "out": 17919
+        "in": 16287,
+        "out": 20211
       }
     },
     "a3419a4c-73ea-4bf0-80a2-536ce7a1830f": {
       "slug": "ai",
-      "status": "ok",
+      "status": "skipped",
       "storyCount": 12,
       "translated": 12,
       "failed": 0,
@@ -49,7 +49,7 @@
     },
     "194f2c1d-42f0-4187-9997-c5ce6590ea79": {
       "slug": "world",
-      "status": "ok",
+      "status": "skipped",
       "storyCount": 12,
       "translated": 12,
       "failed": 0,
@@ -62,21 +62,21 @@
       "slug": "business",
       "status": "ok",
       "storyCount": 12,
-      "translated": 9,
-      "failed": 3,
+      "translated": 10,
+      "failed": 2,
       "tokens": {
-        "in": 13256,
-        "out": 17199
+        "in": 15018,
+        "out": 19515
       }
     }
   },
   "chaos": {
-    "status": "ok"
+    "status": "skipped"
   },
   "run": {
-    "attempted": 72,
-    "failed": 7,
-    "failureRatePct": 9.722222222222223,
+    "attempted": 7,
+    "failed": 2,
+    "failureRatePct": null,
     "unresolvedSlugs": []
   }
 }
