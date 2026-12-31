@@ -4,7 +4,7 @@
   "categoryUuid": "0e9c39d9-b43f-4f1b-82e0-a1964589ca87",
   "categorySlug": "business",
   "model": "gemini-3.1-flash-lite",
-  "createdAt": "2026-12-31T18:05:10.157Z",
+  "createdAt": "2026-12-31T18:34:32.853Z",
   "stories": {
     "90862652-ec43-43e3-84b3-1cc77201e44e": {
       "title": "빅테크의 1.2조 달러 규모 AI 인프라 구축, 2027년 수익성 시험대 오른다",
@@ -233,24 +233,41 @@
       "suggested_qna[1].question": "비트코인의 일반적인 4년 주기 패턴을 위협할 수 있는 것은 무엇인가?",
       "suggested_qna[1].answer": "AI와 양자 컴퓨팅의 발전으로 디지털 보안에 대한 우려가 커졌다. 프로토콜 업그레이드가 새로운 위협에 대응하는 데 도움이 될 수 있지만, 단기적인 불확실성이 주요 보유자들을 불안하게 만들 수 있다 [euronews.com#1].",
       "primary_image.caption": "S&P 500 지수는 또 한 해의 상승세를 기록할 전망이지만, 시장 관찰자들은 2027년 더 큰 변동성을 예상하고 있다."
+    },
+    "86176fd2-7b35-466c-b32c-7786de4805ab": {
+      "title": "일본 SMBC, 57억 달러에 인도 예스뱅크 경영권 인수 합의",
+      "short_summary": "스미토모 미쓰이 금융그룹(SMFG)의 은행 부문인 일본 스미토모 미쓰이 은행(SMBC)이 인도 예스뱅크(Yes Bank)에 최대 57억 달러를 투자할 계획이다. 이를 통해 SMBC는 지분율을 기존 24.89%에서 약 62%로 확대하며 예스뱅크의 지배주주가 될 예정이다 [reuters.com#1][ft.com#1][thehindu.com#1]. 이번 계획에는 신주 발행, SMBC 인도 지점 4곳의 예스뱅크 합병, 그리고 일반 주주로부터 발행 주식 총수의 최대 26%를 매입하는 공개 매수가 포함된다 [reuters.com#1][thehindu.com#1]. 예스뱅크는 이번 거래로 순자산이 5,326억 8,000만 루피에서 약 1조 2,000억 루피로 증가하며 자산 기준 인도 5위 민간 은행으로 도약할 것으로 기대하고 있다 [reuters.com#1][firstpost.com#1]. SMBC는 이미 예스뱅크 지분 24.89%를 보유하고 있다 [reuters.com#1][firstpost.com#1]. 이번 거래는 규제 당국의 승인과 주주 동의가 필요하며, 주주 투표는 2027년 1월 23일로 예정되어 있다 [indiatimes.com#3][firstpost.com#1].",
+      "quote": "예스뱅크의 광범위한 국내 네트워크 및 디지털 역량과 SMBC의 글로벌 네트워크, 일본 및 다국적 기업들과의 강력한 관계, 그리고 금융 전문성을 결합하여 더 폭넓은 고객층에게 향상된 금융 솔루션을 제공하고자 한다.",
+      "quote_attribution": "파이낸셜 타임스(Financial Times)",
+      "historical_background": "예스뱅크는 2020년 재무 상태 악화로 붕괴 위기에 처한 뒤 구제금융을 받았다. 당시 인도 국영 인도국립은행(SBI)이 주도하는 대주단이 개입했다 [hindustantimes.com#1].",
+      "talking_points[0]": "제안 가격: SMBC가 제시한 주당 22.10루피의 매수 가격은 12월 29일 예스뱅크 종가 대비 4.2% 높은 수준이며, 2026년 9월 30일 기준 주당 순자산가치의 1.3배로 보고되었다 [bloomberg.com#1][indiatimes.com#1].",
+      "talking_points[1]": "이사회 장악: SMBC가 50% 이상의 지분을 보유하는 동안, SMBC 측 지명자가 상임 이사를 포함한 예스뱅크 이사회의 과반을 구성하게 된다 [hindustantimes.com#1][indiatimes.com#2].",
+      "talking_points[2]": "회복 지표: 예스뱅크의 대출 자산은 2020년 3월 1조 7,000억 루피에서 3조 1,000억 루피로 성장했으며, 총 부실채권 비율은 2020년 3월 분기 16.8%에서 2026년 9월 1.2%로 하락했다 [hindustantimes.com#1].",
+      "talking_points[3]": "SMBC는 예스뱅크에 대한 소수 지분 투자를 넘어 인도 은행을 직접 지배하는 최초의 일본 은행이 될 전망이다 [ft.com#1].",
+      "business_angle_points[0]": "SMBC의 최종 지분율은 공개 매수에 응하는 주주 수와 최종 규제 조건에 따라 달라질 것이며, 거래 완료는 승인 절차에 달려 있다 [firstpost.com#1][indiatimes.com#3].",
+      "industry_impact[0]": "인도 금융권에 대한 외국인 투자: 이번 거래는 MUFG의 슈리람 파이낸스(Shriram Finance) 20% 투자, 에미레이트 NBD의 2026년 RBL 은행 경영권 인수 등 해당 부문에서 이루어진 대규모 외국인 투자 사례 중 하나이다 [firstpost.com#2].",
+      "perspectives[0].text": "스미토모 미쓰이 금융그룹: 토루 나카시마(Toru Nakashima) 그룹 최고경영자(CEO)는 이번 파트너십이 인도의 '빅시트 바라트(Viksit Bharat) 2047' 비전에 기여하고 인도와 일본 간의 경제적 파트너십을 강화할 것이라고 밝혔다 [indiatimes.com#3].",
+      "perspectives[1].text": "예스뱅크 이사회: R. 간디(R. Gandhi) 의장은 다음 단계의 이사회 우선순위로 거버넌스 표준, 재무 규율, 이해관계자를 위한 지속 가능한 가치 창출을 꼽았다 [thehindu.com#1].",
+      "timeline[0].content": "인도 중앙은행이 대주단의 구제금융 마련 과정에서 예스뱅크 이사회를 교체함 [hindustantimes.com#1]",
+      "timeline[1].content": "SMBC가 예스뱅크 구제금융에 참여한 대주단으로부터 초기 지분 20%를 매입함 [firstpost.com#2]",
+      "timeline[2].content": "예스뱅크 이사회가 SMBC의 경영권 투자 제안 및 지점 합병안을 승인함 [reuters.com#1][thehindu.com#1]",
+      "timeline[3].content": "예스뱅크 주주들이 제안된 거래에 대해 투표할 예정임 [indiatimes.com#3][firstpost.com#1]",
+      "suggested_qna[0].question": "주주 투표 이후 어떤 승인 절차가 남아 있는가?",
+      "suggested_qna[0].answer": "이번 제안은 인도 중앙은행(RBI), 정부, 경쟁위원회, 증권 규제 당국 및 증권거래소, 그리고 일본 금융청의 승인이 추가로 필요하다 [indiatimes.com#3]."
     }
   },
   "stats": {
     "storyCount": 12,
-    "translated": 10,
+    "translated": 11,
     "failedStoryIds": [
       {
         "id": "e30f52e5-2657-44c4-8de8-07be3b5c91da",
         "reason": "retry_exhausted"
-      },
-      {
-        "id": "86176fd2-7b35-466c-b32c-7786de4805ab",
-        "reason": "retry_exhausted"
       }
     ],
     "tokens": {
-      "in": 15018,
-      "out": 19515
+      "in": 19473,
+      "out": 24778
     }
   }
 }
